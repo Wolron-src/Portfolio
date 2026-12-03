@@ -33,6 +33,9 @@ export const store = {
   lang: localStorage.getItem(LANG_KEY) || 'fr',
   isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === '1',
 
+  // Les visiteurs (et le propriétaire hors connexion admin) voient toujours la version publiée, jamais un brouillon local.
+  get viewData() { return this.isAdmin || window.__ADMIN_PAGE__ ? this.data : this.publishedData; },
+
   async init() {
     const getJson = async (path) => {
       const res = await fetch(`./${path}?t=${Date.now()}`, { cache: 'no-store' });

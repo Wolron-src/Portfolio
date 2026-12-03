@@ -27,7 +27,7 @@ function applyTheme(theme) {
     localStorage.setItem(THEME_KEY, currentTheme);
   } catch (_) {}
 
-  applyPalette(store.data?.site, currentTheme);
+  applyPalette(store.viewData?.site, currentTheme);
   const btn = document.getElementById('theme-toggle');
   if (btn) {
     if (store.lang === 'en') {
@@ -153,7 +153,7 @@ function bindGlobalInteractions(route) {
 
     document.getElementById('contact-mailto-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = store.data?.contact?.email || 'gregory.jousse.p@gmail.com';
+      const email = store.viewData?.contact?.email || 'gregory.jousse.p@gmail.com';
       const subject = encodeURIComponent(document.getElementById('c-subject').value.trim());
       const body = encodeURIComponent(document.getElementById('c-body').value.trim());
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
@@ -167,10 +167,10 @@ function loadModelViewerIfNeeded() {
 
 function render() {
   const app = document.getElementById('app');
-  if (!app || !store.data) return;
+  if (!app || !store.viewData) return;
 
   const route = parseRoute();
-  const rawData = store.data;
+  const rawData = store.viewData;
   const lang = store.lang;
   const data = route.name === 'admin' ? rawData : localize(rawData, lang);
   const maintEnabled = Boolean(data.site?.maintenance?.enabled);
