@@ -2,6 +2,7 @@ import { store } from './store.js';
 import { parseRoute, navigate } from './router.js';
 import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js';
 import { applyPalette } from './theme.js';
+import { mountShaft } from './views/shaft.js';
 import { renderHomeView } from './views/home.js';
 import { renderAboutView } from './views/about.js';
 import { renderProjectsView } from './views/projects.js';
@@ -72,19 +73,20 @@ function updateChrome(data, lang, routeName) {
   applyTheme(currentTheme);
 
   const banner = document.getElementById('admin-banner');
+  const adminHref = window.__ADMIN_PAGE__ ? '#/admin' : './admin/#/admin';
   const maintActive = Boolean(data.site?.maintenance?.enabled);
   if (banner) {
     if (maintActive && store.isAdmin) {
       banner.classList.remove('hidden');
       banner.innerHTML = `
         <span><strong>Mode maintenance actif</strong> — Aperçu administrateur</span>
-        <a href="#/admin" class="btn btn-secondary btn-sm">Ouvrir Admin</a>
+        <a href="${adminHref}" class="btn btn-secondary btn-sm">Ouvrir Admin</a>
       `;
     } else if (store.hasDraft && store.isAdmin) {
       banner.classList.remove('hidden');
       banner.innerHTML = `
         <span><strong>Brouillon local actif</strong> — Non encore publié sur GitHub</span>
-        <a href="#/admin" class="btn btn-secondary btn-sm">Publier</a>
+        <a href="${adminHref}" class="btn btn-secondary btn-sm">Publier</a>
       `;
     } else {
       banner.classList.add('hidden');
@@ -224,6 +226,7 @@ function render() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   document.documentElement.lang = lang;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
+  if (effectiveRoute === 'home') mountShaft();
 
   bindGlobalInteractions(route);
   if (effectiveRoute === 'admin') {
@@ -267,7 +270,8 @@ function setupShell() {
       toggleDrawer(false);
     }
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-      navigate('/admin');
+      if (window.__ADMIN_PAGE__) navigate('/admin');
+      else window.location.href = './admin/';
     }
   });
 }

@@ -1241,7 +1241,8 @@ export function bindAdminEvents(rerender) {
 function bindAppearance(rerender) {
   const setTheme = (id, light) => {
     const next = structuredClone(store.data);
-    next.site.theme = { id, light, dark: deriveDark(light) };
+    const preset = PRESETS.find((x) => x.id === id);
+    next.site.theme = { id, light, dark: preset?.dark || deriveDark(light) };
     store.saveDraft(next);
     applyPalette(next.site, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     rerender();

@@ -66,3 +66,26 @@ Puis ouvrez `http://localhost:8000` dans votre navigateur.
 - **Vidéos locales** : MP4 H.264, 1280 px, 15 à 25 Mo conseillés (limite GitHub : 100 Mo par fichier).
 - **À propos** : Études / Expériences (logos Ampere et Renault Group) / Compétences transverses / Compétences brutes.
 - Le code d'accès admin par défaut (`gmp2025`) est à changer dans l'onglet GitHub. Il ne protège que l'interface : seul le jeton GitHub protège la publication.
+
+
+---
+
+## Hébergement sur Cloudflare Pages (recommandé)
+
+Le dépôt GitHub reste la source : Cloudflare publie le site à chaque modification poussée sur `main`.
+
+1. Crée un compte gratuit sur cloudflare.com, puis **Workers & Pages → Create → Pages → Connect to Git** et choisis le dépôt.
+2. Réglages de build : preset *None*, commande de build vide, dossier de sortie `/` (racine).
+3. Le site est publié sur `https://<nom-du-projet>.pages.dev`.
+4. Le fichier `_headers` active déjà les en-têtes de sécurité (HTTPS strict via Cloudflare, CSP, anti-iframe). `robots.txt` et `noindex` écartent la page admin des moteurs de recherche.
+
+### Protéger l'administration (`/admin/`)
+
+L'administration est une page séparée : `https://<nom-du-projet>.pages.dev/admin/`. Elle n'est plus accessible depuis le site public.
+
+1. Dashboard Cloudflare → **Zero Trust** → **Access** → **Applications** → **Add an application → Self-hosted**.
+2. Domaine : ton `*.pages.dev`, chemin : `admin`.
+3. Politique : *Allow*, règle *Emails* = ton adresse. Cloudflare t'envoie un code à usage unique à chaque connexion.
+4. Vérifie dans une fenêtre privée que `/admin/` demande bien le code, et que le reste du site reste public.
+
+Limites à connaître : les fichiers du site (dont le code de l'admin) restent publics, seule la page est verrouillée. La publication elle-même reste protégée par le jeton GitHub. Chaque fichier doit faire moins de 25 Mo sur Cloudflare Pages : compresse les vidéos et les modèles 3D.

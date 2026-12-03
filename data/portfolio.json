@@ -6,7 +6,7 @@
     "subtitle": "BUT GMP · Alternant Ampere Energy",
     "taglineFr": "Étudiant en BUT GMP (IUT de Cachan — Paris-Saclay) · Alternant dessinateur projeteur mécatronicien chez Ampere Energy",
     "taglineEn": "Mechanical & Production Engineering student (IUT de Cachan — Paris-Saclay) · Mechatronics design apprentice at Ampere Energy",
-    "heroTitle": "Conception mécanique, usinage CN & systèmes mécatroniques.",
+    "heroTitle": "Concevoir la pièce, savoir la produire.",
     "heroEyebrow": "BUT GMP — IUT de Cachan · Alternant Ampere Energy",
     "heroDescriptionFr": "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay) et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026, sur le Powertrain des véhicules électriques.",
     "heroDescriptionEn": "Mechanical and Production Engineering student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy since September 2026, working on electric vehicle powertrains.",
@@ -33,9 +33,9 @@
         "accent": "#1F4E9E"
       },
       "dark": {
-        "bg": "#0C1220",
-        "ink": "#E8EDF5",
-        "accent": "#5B9BFF"
+        "bg": "#0A1A33",
+        "ink": "#E8EEF8",
+        "accent": "#6EA2FF"
       }
     },
     "glossary": [
@@ -115,7 +115,8 @@
         "fr": "cotation",
         "en": "dimensioning and tolerancing"
       }
-    ]
+    ],
+    "heroTitleEn": "Designing the part, knowing how to make it."
   },
   "profile": {
     "name": "Grégory Jousse",

@@ -1,6 +1,6 @@
 // Palettes : trois couleurs (fond, texte, accent). Le mode sombre est dérivé automatiquement.
 export const PRESETS = [
-  { id: 'marine',   name: 'Marine',        bg: '#F4F6FA', ink: '#0F1B2D', accent: '#1F4E9E' },
+  { id: 'marine',   name: 'Marine',        bg: '#F4F6FA', ink: '#0F1B2D', accent: '#1F4E9E', dark: { bg: '#0A1A33', ink: '#E8EEF8', accent: '#6EA2FF' } },
   { id: 'acier',    name: 'Bleu acier',    bg: '#F3F5F7', ink: '#1B2733', accent: '#2F6F9F' },
   { id: 'cobalt',   name: 'Cobalt',        bg: '#F6F7FB', ink: '#101828', accent: '#2446C8' },
   { id: 'ardoise',  name: 'Ardoise & cuivre', bg: '#F5F4F1', ink: '#1E2530', accent: '#B4572B' },
@@ -22,12 +22,12 @@ export function deriveDark({ bg, ink, accent }) {
   const B = hexToRgb(bg) || [244, 246, 250];
   const I = hexToRgb(ink) || [15, 27, 45];
   const A = hexToRgb(accent) || [31, 78, 158];
-  const darkBg = mix(I, [0, 0, 0], 0.35);
+  const darkBg = mix(mix(A, [0, 0, 0], 0.80), I, 0.2);
   const darkInk = mix(B, [255, 255, 255], 0.35);
   const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   let darkAccent = A;
-  const target = 150;
-  if (lum(A) < target) darkAccent = mix(A, [255, 255, 255], Math.min(0.65, (target - lum(A)) / 160 + 0.22));
+  const target = 140;
+  if (lum(A) < target) darkAccent = mix(A, [255, 255, 255], (target - lum(A)) / (255 - lum(A)));
   return { bg: toHex(...darkBg), ink: toHex(...darkInk), accent: toHex(...darkAccent) };
 }
 

@@ -1,4 +1,5 @@
 import { escapeHtml, t, renderProjectThumb } from '../utils.js';
+import { renderShaft } from './shaft.js';
 
 function getFeaturedProjects(data) {
   const visible = (data.projects || []).filter((p) => p.visible !== false);
@@ -21,15 +22,17 @@ export function renderHomeView(data, lang) {
 
   return `
     <section class="hero">
-      <div class="container">
-        <p class="hero-eyebrow">${escapeHtml(data.site?.heroEyebrow || '')}</p>
-        <h1>${escapeHtml(data.site?.heroTitle || data.site?.brand || 'Grégory Jousse')}</h1>
-        <p class="hero-desc">${escapeHtml(t(lang, data.site?.heroDescriptionFr, data.site?.heroDescriptionEn))}</p>
-        <div class="hero-actions">
-          <a href="#/projets" class="btn btn-primary">${lang === 'en' ? 'View projects' : 'Découvrir les projets'}</a>
-          <a href="#/parcours" class="btn btn-secondary">${lang === 'en' ? 'Background & CV' : 'Parcours & Compétences'}</a>
-          <a href="#/contact" class="btn btn-ghost">${lang === 'en' ? 'Contact' : 'Me contacter'}</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>${escapeHtml(data.site?.heroTitle || '')}</h1>
+          <p class="hero-desc">${escapeHtml(t(lang, data.site?.heroDescriptionFr, data.site?.heroDescriptionEn))}</p>
+          <div class="hero-actions">
+            <a href="#/projets" class="btn btn-primary">${lang === 'en' ? 'See my projects' : 'Voir mes projets'}</a>
+            <a href="#/parcours" class="btn btn-secondary">${lang === 'en' ? 'About me' : 'À propos de moi'}</a>
+            <a href="#/contact" class="btn btn-ghost">${lang === 'en' ? 'Contact' : 'Me contacter'}</a>
+          </div>
         </div>
+        ${renderShaft(lang)}
       </div>
     </section>
 
@@ -37,7 +40,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${lang === 'en' ? 'Featured projects' : 'Sélection de projets mis en avant'}</h2>
-          <a href="#/projets" class="text-link">${lang === 'en' ? 'All projects' : 'Voir tous les projets'} &rarr;</a>
+          <a href="#/projets" class="text-link">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}</a>
         </div>
 
         ${lead ? `
@@ -56,7 +59,7 @@ export function renderHomeView(data, lang) {
               </div>
               <div>
                 <a href="#/projets/${encodeURIComponent(lead.slug)}" class="text-link">
-                  ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'} &rarr;
+                  ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'} 
                 </a>
               </div>
             </div>
@@ -76,7 +79,7 @@ export function renderHomeView(data, lang) {
                   <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>
                   <div style="margin-top:auto;padding-top:6px;">
                     <a href="#/projets/${encodeURIComponent(project.slug)}" class="text-link">
-                      ${lang === 'en' ? 'Open dossier' : 'Consulter le dossier'} &rarr;
+                      ${lang === 'en' ? 'Open dossier' : 'Consulter le dossier'} 
                     </a>
                   </div>
                 </div>
@@ -91,7 +94,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${lang === 'en' ? 'Current position & Education' : 'Situation actuelle & Formation'}</h2>
-          <a href="#/parcours" class="text-link">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'} &rarr;</a>
+          <a href="#/parcours" class="text-link">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}</a>
         </div>
 
         <div class="grid-2">
