@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Grégory Jousse — Étudiant en BUT GMP à l'IUT de Cachan (Université Paris-Saclay) et alternant dessinateur projeteur mécatronicien chez Ampere Energy." />
+  <title>Grégory Jousse — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="admin-banner" class="admin-banner hidden" role="status"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="Accueil Grégory Jousse">
+        <strong id="header-brand">Grégory Jousse</strong>
+        <span id="header-sub">BUT GMP · Ampere Energy</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#/" class="nav-link" data-route="home" data-nav-label="home">Accueil</a>
+        <a href="#/projets" class="nav-link" data-route="projects" data-nav-label="projects">Projets</a>
+        <a href="#/parcours" class="nav-link" data-route="about" data-nav-label="about">Parcours</a>
+        <a href="#/contact" class="nav-link" data-route="contact" data-nav-label="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-utility" id="lang-toggle" title="Changer de langue">FR</button>
+        <button type="button" class="btn-utility" id="theme-toggle" title="Changer de thème">Sombre</button>
+        <button type="button" class="btn-utility mobile-only" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer hidden" aria-hidden="true">
+    <div class="mobile-backdrop" data-close-drawer></div>
+    <nav class="mobile-panel" aria-label="Menu mobile">
+      <div class="mobile-panel-head">
+        <strong>Navigation</strong>
+        <button type="button" class="btn-utility" data-close-drawer>Fermer</button>
+      </div>
+      <div class="mobile-links">
+        <a href="#/" class="mobile-link" data-route="home" data-close-drawer>Accueil</a>
+        <a href="#/projets" class="mobile-link" data-route="projects" data-close-drawer>Projets</a>
+        <a href="#/parcours" class="mobile-link" data-route="about" data-close-drawer>À propos</a>
+        <a href="#/contact" class="mobile-link" data-route="contact" data-close-drawer>Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong id="footer-brand">Grégory Jousse</strong>
+        <p id="footer-tagline">BUT GMP (IUT de Cachan — Paris-Saclay) · Alternant Ampere Energy</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/" data-nav-label="home">Accueil</a>
+        <a href="#/projets" data-nav-label="projects">Projets</a>
+        <a href="#/parcours" data-nav-label="about">Parcours</a>
+        <a href="#/contact" data-nav-label="contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Aperçu image">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer">Fermer</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

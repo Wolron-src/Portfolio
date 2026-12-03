@@ -1,0 +1,113 @@
+import { escapeHtml, t, CATEGORY_EN } from '../utils.js';
+
+export function renderAboutView(data, lang) {
+  const en = lang === 'en';
+  const profile = data.profile || {};
+  const projectsById = Object.fromEntries((data.projects || []).map((p) => [p.id, p]));
+  const bios = en && profile.bioEn?.length ? profile.bioEn : (profile.bioFr || []);
+
+  const skillGroups = {};
+  for (const sk of (profile.skills || [])) {
+    const cat = sk.category || (en ? 'Other' : 'Autres');
+    if (!skillGroups[cat]) skillGroups[cat] = [];
+    skillGroups[cat].push(sk);
+  }
+  const catLabel = (c) => (en ? (CATEGORY_EN[c] || c) : c);
+
+  const renderTimeline = (items) => `
+    <div class="timeline">
+      ${(items || []).filter((i) => i.visible !== false).map((item) => {
+        const linked = (item.relatedProjectIds || [])
+          .map((id) => projectsById[id])
+          .filter((p) => p && p.visible !== false);
+        return `
+          <article class="timeline-card">
+            ${item.period ? `<div class="meta-line">${escapeHtml(item.period)}</div>` : ''}
+            <h3>${escapeHtml(item.title)}</h3>
+            <div class="timeline-place">${escapeHtml(item.company || item.institution || '')}</div>
+            ${(item.logos || []).length ? `<div class="logo-row">${item.logos.map((l) => `<img src="${escapeHtml(l)}" alt="" loading="lazy" />`).join('')}</div>` : ''}
+            ${(t(lang, item.descriptionFr, item.descriptionEn)) ? `<p style="margin:0 0 12px;color:var(--ink-secondary);max-width:var(--measure);">${escapeHtml(t(lang, item.descriptionFr, item.descriptionEn))}</p>` : ''}
+            ${linked.length ? `
+              <div class="tag-row">
+                ${linked.map((p) => `<a href="#/projets/${encodeURIComponent(p.slug)}" class="tag">${en ? 'Project' : 'Projet'} : ${escapeHtml(p.title)}</a>`).join('')}
+              </div>` : ''}
+          </article>`;
+      }).join('')}
+    </div>`;
+
+  const soft = (profile.softSkills || []).filter((s) => s.visible !== false);
+
+  const rawBlock = (cat, list) => {
+    const clickable = cat === 'Logiciels';
+    return `
+      <div class="skill-group">
+        <h3>${escapeHtml(catLabel(cat))}</h3>
+        ${cat === 'Savoir-faire'
+          ? `<ul class="skill-list">${list.map((s) => `<li>${escapeHtml(s.name)}</li>`).join('')}</ul>`
+          : `<div class="tag-row">${list.map((s) => clickable
+              ? `<a href="#/projets?skill=${encodeURIComponent(s.name)}" class="tag">${escapeHtml(s.name)}</a>`
+              : `<span class="tag">${escapeHtml(s.name)}</span>`).join('')}</div>`}
+      </div>`;
+  };
+
+  return `
+    <section class="page-header">
+      <div class="container">
+        <h1>${en ? 'About me' : 'À propos de moi'}</h1>
+        <p>${escapeHtml(t(lang, profile.roleFr, profile.roleEn))} — ${escapeHtml(profile.school || '')}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(profile.name || 'Grégory Jousse')}</h2>
+            <span class="meta-line">${escapeHtml(t(lang, profile.availabilityFr, profile.availabilityEn))}</span>
+          </div>
+          <div class="prose">${bios.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="etudes">
+      <div class="container">
+        <div class="section-head"><h2>${en ? 'Education' : 'Mes études'}</h2></div>
+        ${renderTimeline(data.education)}
+      </div>
+    </section>
+
+    <section class="section" id="experiences">
+      <div class="container">
+        <div class="section-head"><h2>${en ? 'Experience' : 'Mes expériences'}</h2></div>
+        ${renderTimeline(data.experiences)}
+      </div>
+    </section>
+
+    ${soft.length ? `
+    <section class="section" id="transverses">
+      <div class="container">
+        <div class="section-head"><h2>${en ? 'Soft skills' : 'Compétences transverses'}</h2></div>
+        <div class="grid-3">
+          ${soft.map((s) => `
+            <div class="soft-card">
+              <h3>${escapeHtml(t(lang, s.nameFr || s.name, s.nameEn))}</h3>
+              ${t(lang, s.proofFr, s.proofEn) ? `<p>${escapeHtml(t(lang, s.proofFr, s.proofEn))}</p>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>` : ''}
+
+    <section class="section" id="competences">
+      <div class="container">
+        <div class="section-head">
+          <h2>${en ? 'Technical skills' : 'Compétences brutes'}</h2>
+          <span class="meta-line">${en ? 'Click a software to filter projects' : 'Cliquez sur un logiciel pour filtrer les projets'}</span>
+        </div>
+        <div class="grid-3">
+          ${Object.entries(skillGroups).map(([cat, list]) => rawBlock(cat, list)).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}

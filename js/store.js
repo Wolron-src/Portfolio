@@ -1,0 +1,220 @@
+import { FALLBACK_DATA } from './fallbackData.js';
+
+const DRAFT_KEY = 'gj_portfolio_draft_v1';
+const GH_CFG_KEY = 'gj_portfolio_github_cfg_v1';
+const ADMIN_SESSION_KEY = 'gj_portfolio_admin_session_v1';
+const LANG_KEY = 'gj_portfolio_lang_v1';
+const LOCAL_PASS_KEY = 'gj_portfolio_local_pass_v1';
+
+const DEFAULT_PASS = 'gmp2025';
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let bin = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin);
+}
+
+export const store = {
+  publishedData: null,
+  data: null,
+  hasDraft: false,
+  lang: localStorage.getItem(LANG_KEY) || 'fr',
+  isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === '1',
+
+  async init() {
+    try {
+      const res = await fetch(`./data/portfolio.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      this.publishedData = await res.json();
+    } catch (err) {
+      console.warn('Chargement ./data/portfolio.json indisponible (mode fichier local), utilisation de FALLBACK_DATA:', err);
+      this.publishedData = structuredClone(FALLBACK_DATA);
+    }
+
+    const rawDraft = localStorage.getItem(DRAFT_KEY);
+    if (rawDraft) {
+      try {
+        this.data = JSON.parse(rawDraft);
+        this.hasDraft = true;
+      } catch {
+        this.data = structuredClone(this.publishedData);
+        this.hasDraft = false;
+      }
+    } else {
+      this.data = structuredClone(this.publishedData);
+      this.hasDraft = false;
+    }
+
+    if (!localStorage.getItem(LANG_KEY) && this.data?.site?.defaultLang) {
+      this.lang = this.data.site.defaultLang;
+    }
+    return this.data;
+  },
+
+  setLang(lang) {
+    this.lang = lang === 'en' ? 'en' : 'fr';
+    localStorage.setItem(LANG_KEY, this.lang);
+  },
+
+  saveDraft(newData) {
+    this.data = structuredClone(newData);
+    this.data.updatedAt = new Date().toISOString();
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(this.data));
+    this.hasDraft = true;
+  },
+
+  discardDraft() {
+    localStorage.removeItem(DRAFT_KEY);
+    this.data = structuredClone(this.publishedData);
+    this.hasDraft = false;
+  },
+
+  importJson(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    if (!parsed || !parsed.site || !Array.isArray(parsed.projects)) {
+      throw new Error('Format JSON invalide : champs "site" et "projects" requis.');
+    }
+    this.saveDraft(parsed);
+  },
+
+  exportJson() {
+    return JSON.stringify(this.data, null, 2);
+  },
+
+  verifyLocalPass(pass) {
+    const saved = localStorage.getItem(LOCAL_PASS_KEY) || DEFAULT_PASS;
+    return pass === saved;
+  },
+
+  setLocalPass(newPass) {
+    if (newPass && newPass.length >= 4) {
+      localStorage.setItem(LOCAL_PASS_KEY, newPass);
+    }
+  },
+
+  setAdminSession(active) {
+    this.isAdmin = Boolean(active);
+    if (this.isAdmin) {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+    } else {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+  },
+
+  getGithubConfig() {
+    try {
+      return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  },
+
+  saveGithubConfig(cfg) {
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+      owner: (cfg.owner || '').trim(),
+      repo: (cfg.repo || '').trim(),
+      branch: (cfg.branch || 'main').trim() || 'main',
+      token: (cfg.token || '').trim()
+    }));
+  },
+
+  async testGithubConnection(cfgInput) {
+    const cfg = cfgInput || this.getGithubConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      throw new Error('Renseignez owner, repo et token GitHub.');
+    }
+    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, {
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json'
+      }
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.message || `Erreur GitHub HTTP ${res.status}`);
+    }
+    const repoInfo = await res.json();
+    return {
+      fullName: repoInfo.full_name,
+      defaultBranch: repoInfo.default_branch,
+      permissions: repoInfo.permissions
+    };
+  },
+
+  async getGithubFileSha(cfg, path) {
+    const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}?ref=${encodeURIComponent(cfg.branch || 'main')}`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json'
+      }
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Impossible de lire ${path} (HTTP ${res.status})`);
+    const json = await res.json();
+    return json.sha || null;
+  },
+
+  async commitFileToGithub(cfg, path, base64Content, message) {
+    const sha = await this.getGithubFileSha(cfg, path);
+    const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+    const body = {
+      message,
+      content: base64Content,
+      branch: cfg.branch || 'main'
+    };
+    if (sha) body.sha = sha;
+
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.message || `Échec commit ${path} (HTTP ${res.status})`);
+    }
+    return res.json();
+  },
+
+  async publishToGithub(commitMessage = 'Mise à jour du portfolio via Admin') {
+    const cfg = this.getGithubConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      throw new Error('Configuration GitHub incomplète (Paramètres GitHub).');
+    }
+    const payload = JSON.stringify(this.data, null, 2) + '\n';
+    const base64 = utf8ToBase64(payload);
+    await this.commitFileToGithub(cfg, 'data/portfolio.json', base64, commitMessage);
+    this.publishedData = structuredClone(this.data);
+    localStorage.removeItem(DRAFT_KEY);
+    this.hasDraft = false;
+    return true;
+  },
+
+  async uploadImageToGithub(file) {
+    const cfg = this.getGithubConfig();
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      throw new Error('Configurez d’abord votre token GitHub pour téléverser une image sur le dépôt.');
+    }
+    const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+    const targetPath = `assets/uploads/${safeName}`;
+    const buffer = await file.arrayBuffer();
+    const base64 = arrayBufferToBase64(buffer);
+    await this.commitFileToGithub(cfg, targetPath, base64, `Ajout média ${safeName}`);
+    return targetPath;
+  }
+};

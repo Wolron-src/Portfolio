@@ -1,0 +1,68 @@
+# Portfolio — Grégory Jousse
+
+Site portfolio statique, responsive (PC & mobile), interconnecté et administrable sans serveur payant, conçu pour être hébergé gratuitement sur **GitHub Pages**.
+
+## Fonctionnalités principales
+
+- **Pages interconnectées** :
+  - `Accueil` (`#/`) : Présentation, fiche synthèse ingénierie, projets mis en avant, navigation par compétences.
+  - `À propos` (`#/a-propos`) : Biographie bilingue (FR / EN), matrice de compétences cliquables, frise Formation (BUT GMP IUT de Cachan, Bac STI2D) et Expériences liées aux projets.
+  - `Projets` (`#/projets`) : Recherche textuelle, filtrage par catégorie et par compétence (`?skill=...`).
+  - `Dossier Projet` (`#/projets/<slug>`) : Lecture fluide avec barre de progression, sommaire latéral, spécifications techniques, galeries avec zoom, livrables PDF, et liens croisés (formations, expériences, projets connexes, suivant/précédent).
+  - `Contact` (`#/contact`) : Copie d'email en un clic, LinkedIn, composeur mail rapide.
+  - `Administration` (`#/admin` ou raccourci `Ctrl + Shift + A`) :
+    - Activation / désactivation du **Mode Maintenance** (avec aperçu administrateur en direct).
+    - Ajout, modification, réorganisation, masquage et suppression de projets, compétences, formations et expériences.
+    - Publication directe sur GitHub via l'API REST GitHub (ou brouillon local + Export/Import JSON).
+
+---
+
+## Comment héberger gratuitement sur GitHub Pages
+
+1. Créez un nouveau dépôt public sur GitHub (ex. `portfolio`).
+2. Envoyez l'ensemble des fichiers de ce dossier sur la branche `main`.
+3. Sur GitHub, allez dans **Settings → Pages**.
+4. Dans **Build and deployment**, sélectionnez **Deploy from a branch**, choisissez `main` et le dossier `/ (root)`, puis cliquez sur **Save**.
+5. Votre site sera en ligne en ~1 minute à l'adresse `https://<votre-pseudo>.github.io/<nom-du-repo>/`.
+
+---
+
+## Configurer l'espace Administration (`#/admin`)
+
+### 1. Code d'accès local (aperçu navigateur)
+- Code initial par défaut : `gmp2025` (modifiable directement dans l'onglet **GitHub Sync & JSON**).
+- En mode local uniquement, vos modifications sont sauvegardées dans le `localStorage` de votre navigateur.
+
+### 2. Publication réelle pour tous les visiteurs (GitHub Sync)
+Pour que le mode maintenance ou vos nouveaux projets s'affichent pour tout le monde (PC et téléphone) :
+1. Sur GitHub, ouvrez **Settings (de votre compte) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Donnez un nom au token et choisissez **Only select repositories** → sélectionnez uniquement votre dépôt `portfolio`.
+3. Sous **Repository permissions**, réglez **Contents** sur **Read and write**.
+4. Générez le token (`github_pat_...`).
+5. Ouvrez votre site → `#/admin` → onglet **GitHub Sync & JSON** → renseignez votre pseudo GitHub, le nom du dépôt, la branche (`main`) et le token → cliquez sur **Tester la connexion** puis **Enregistrer**.
+6. À chaque modification, cliquez sur **Publier sur GitHub** : `data/portfolio.json` (et vos images téléversées dans `assets/uploads/`) sont commités automatiquement et GitHub Pages met le site à jour.
+
+---
+
+## Aperçu local sur votre PC
+
+Ouvrez un terminal dans ce dossier et lancez :
+
+```bash
+python -m http.server 8000
+```
+
+Puis ouvrez `http://localhost:8000` dans votre navigateur.
+
+
+---
+
+## Nouveautés de cette version
+
+- **Thème bleu** : 6 palettes de trois couleurs (fond, texte, accent) + combinaison libre, dans `#/admin` → *Apparence & Glossaire*. Le mode sombre en est déduit.
+- **Nom encadré** toujours visible en haut de page.
+- **Traduction FR → EN à la saisie** dans l'admin (bouton *Traduire*, remplissage automatique après 1 s sans frappe). Le glossaire technique est imposé. Le résultat est enregistré tel quel : le visiteur reçoit un texte fixe.
+- **Modèles 3D** : bloc *+ Modèle 3D* (fichier `.glb`). La visionneuse (`js/vendor/model-viewer.min.js`, ~0,9 Mo) ne se charge que sur les pages qui en contiennent.
+- **Vidéos locales** : MP4 H.264, 1280 px, 15 à 25 Mo conseillés (limite GitHub : 100 Mo par fichier).
+- **À propos** : Études / Expériences (logos Ampere et Renault Group) / Compétences transverses / Compétences brutes.
+- Le code d'accès admin par défaut (`gmp2025`) est à changer dans l'onglet GitHub. Il ne protège que l'interface : seul le jeton GitHub protège la publication.
