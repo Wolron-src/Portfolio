@@ -23,7 +23,15 @@ function renderBlock(block) {
       <section class="reader-section">
         <h2>${escapeHtml(block.heading || '')}</h2>
         ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-        ${block.src ? `
+        ${/sketchfab\.com|skfb\.ly/i.test(block.src || '') ? (() => {
+          const uid = (String(block.src).match(/([0-9a-f]{32})(?:[/?#]|$)/i) || [])[1];
+          const open = `<a class="btn btn-secondary" href="${escapeHtml(block.src)}" target="_blank" rel="noopener noreferrer">Sketchfab &#8599;</a>`;
+          return uid ? `
+          <div class="model-wrap sketchfab-wrap">
+            <iframe class="sketchfab-frame" title="${escapeHtml(block.caption || block.heading || '3D')}" src="https://sketchfab.com/models/${uid}/embed?autospin=0.4&autostart=0&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="model-hint"><span>${escapeHtml(block.caption || '')}</span><span>3D · Sketchfab</span></div>
+          </div>` : `<p>${open}</p>`;
+        })() : block.src ? `
           <div class="model-wrap">
             <model-viewer src="${escapeHtml(block.src)}" ${block.poster ? `poster="${escapeHtml(block.poster)}"` : ''} alt="${escapeHtml(block.caption || block.heading || '3D')}" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="4000" shadow-intensity="0.6" exposure="1" loading="lazy"></model-viewer>
             <div class="model-hint"><span>${escapeHtml(block.caption || '')}</span><span>3D · glisser / pincer</span></div>

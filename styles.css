@@ -1212,3 +1212,5 @@ body.modal-open { overflow: hidden; }
   .be-view { border-right: 0; border-bottom: 1px solid var(--border-strong); }
   .be-pane model-viewer, .be-pane video, .be-pane img { height: 46vh; }
 }
+
+.sketchfab-frame { display: block; width: 100%; height: min(62vh, 560px); border: 0; background: #0b1730; }
