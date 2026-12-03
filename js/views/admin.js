@@ -651,7 +651,7 @@ function renderGithubTab() {
       <form id="admin-github-form" class="panel" style="display:grid;gap:14px;">
         <h2 style="margin:0;font-size:1.2rem;">Synchronisation GitHub Pages</h2>
         <p style="margin:0;color:var(--ink-secondary);font-size:0.9rem;">
-          Publiez vos modifications directement dans <code>data/portfolio.json</code> sur GitHub avec un Fine-Grained Personal Access Token (droit <code>Contents: Read and write</code> sur ce seul dépôt).
+          Publiez vos modifications directement dans les fichiers de <code>data/</code> sur GitHub (un fichier par page, projet et BE ; seuls ceux modifiés sont republiés) avec un Fine-Grained Personal Access Token (droit <code>Contents: Read and write</code> sur ce seul dépôt).
         </p>
 
         <div class="form-grid">
@@ -715,7 +715,7 @@ export function renderAdminView(data) {
         <div>
           <div class="meta-line">Espace privé (invisible aux visiteurs)</div>
           <h1>Administration du portfolio</h1>
-          <p>${store.hasDraft ? 'Brouillon local actif dans ce navigateur.' : 'Synchronisé avec data/portfolio.json.'}</p>
+          <p>${store.hasDraft ? 'Brouillon local actif dans ce navigateur.' : 'Synchronisé avec les fichiers de data/.'}</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" id="top-publish-btn" class="btn btn-primary btn-sm">Publier sur GitHub</button>

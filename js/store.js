@@ -1,4 +1,5 @@
 import { FALLBACK_DATA } from './fallbackData.js';
+import { splitData, loadSplit } from './dataFiles.js';
 
 const DRAFT_KEY = 'gj_portfolio_draft_v1';
 const GH_CFG_KEY = 'gj_portfolio_github_cfg_v1';
@@ -26,20 +27,25 @@ function arrayBufferToBase64(buffer) {
 
 export const store = {
   publishedData: null,
+  publishedFiles: new Map(),
   data: null,
   hasDraft: false,
   lang: localStorage.getItem(LANG_KEY) || 'fr',
   isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === '1',
 
   async init() {
+    const getJson = async (path) => {
+      const res = await fetch(`./${path}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`${path} : HTTP ${res.status}`);
+      return res.json();
+    };
     try {
-      const res = await fetch(`./data/portfolio.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      this.publishedData = await res.json();
+      this.publishedData = await loadSplit(getJson);
     } catch (err) {
-      console.warn('Chargement ./data/portfolio.json indisponible (mode fichier local), utilisation de FALLBACK_DATA:', err);
+      console.warn('Chargement des fichiers de données indisponible (mode fichier local ?), utilisation de FALLBACK_DATA :', err);
       this.publishedData = structuredClone(FALLBACK_DATA);
     }
+    this.publishedFiles = splitData(this.publishedData);
 
     const rawDraft = localStorage.getItem(DRAFT_KEY);
     if (rawDraft) {
@@ -191,14 +197,39 @@ export const store = {
     return res.json();
   },
 
+  async deleteFileOnGithub(cfg, path, message) {
+    const sha = await this.getGithubFileSha(cfg, path);
+    if (!sha) return;
+    const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+    const res = await fetch(url, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, sha, branch: cfg.branch || 'main' })
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.message || `Échec suppression ${path} (HTTP ${res.status})`);
+    }
+  },
+
   async publishToGithub(commitMessage = 'Mise à jour du portfolio via Admin') {
     const cfg = this.getGithubConfig();
     if (!cfg.owner || !cfg.repo || !cfg.token) {
       throw new Error('Configuration GitHub incomplète (Paramètres GitHub).');
     }
-    const payload = JSON.stringify(this.data, null, 2) + '\n';
-    const base64 = utf8ToBase64(payload);
-    await this.commitFileToGithub(cfg, 'data/portfolio.json', base64, commitMessage);
+    const next = splitData(this.data);
+    const changed = [...next].filter(([path, txt]) => this.publishedFiles.get(path) !== txt);
+    const removed = [...this.publishedFiles.keys()].filter((path) => !next.has(path));
+    // index.json en dernier : le site ne référence jamais un fichier pas encore publié.
+    changed.sort((x, y) => (x[0] === 'data/index.json') - (y[0] === 'data/index.json'));
+    for (const [path, txt] of changed) {
+      await this.commitFileToGithub(cfg, path, utf8ToBase64(txt), commitMessage);
+      this.publishedFiles.set(path, txt);
+    }
+    for (const path of removed) {
+      await this.deleteFileOnGithub(cfg, path, commitMessage);
+      this.publishedFiles.delete(path);
+    }
     this.publishedData = structuredClone(this.data);
     localStorage.removeItem(DRAFT_KEY);
     this.hasDraft = false;

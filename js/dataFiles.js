@@ -1,0 +1,48 @@
+// Découpage du contenu : un fichier JSON par page (accueil, parcours, contact), par projet et par BE.
+// Le site assemble ces fichiers au chargement ; l'admin ne republie que ceux qui ont changé.
+const HOME_KEYS = ['heroTitle', 'heroTitleEn', 'heroEyebrow', 'heroDescriptionFr', 'heroDescriptionEn', 'featuredIds'];
+
+export const fileSafe = (id) => String(id || 'sans-id').replace(/[^a-zA-Z0-9._-]/g, '_');
+const text = (obj) => JSON.stringify(obj, null, 2) + '\n';
+
+export function splitData(d) {
+  const files = new Map();
+  const site = { ...(d.site || {}) };
+  const home = {};
+  HOME_KEYS.forEach((k) => { if (k in site) { home[k] = site[k]; delete site[k]; } });
+  const projects = d.projects || [];
+  const bes = d.bureauxEtudes || [];
+  files.set('data/site.json', text(site));
+  files.set('data/accueil.json', text(home));
+  files.set('data/parcours.json', text({ profile: d.profile || {}, education: d.education || [], experiences: d.experiences || [] }));
+  files.set('data/contact.json', text(d.contact || {}));
+  projects.forEach((p) => files.set(`data/projets/${fileSafe(p.id || p.slug)}.json`, text(p)));
+  bes.forEach((b) => files.set(`data/be/${fileSafe(b.id)}.json`, text(b)));
+  files.set('data/index.json', text({
+    version: d.version || 4,
+    updatedAt: d.updatedAt || '',
+    projets: projects.map((p) => fileSafe(p.id || p.slug)),
+    be: bes.map((b) => fileSafe(b.id))
+  }));
+  return files;
+}
+
+export async function loadSplit(getJson) {
+  const idx = await getJson('data/index.json');
+  const [site, home, parcours, contact] = await Promise.all(
+    ['site', 'accueil', 'parcours', 'contact'].map((n) => getJson(`data/${n}.json`))
+  );
+  const projects = await Promise.all((idx.projets || []).map((id) => getJson(`data/projets/${id}.json`)));
+  const bes = await Promise.all((idx.be || []).map((id) => getJson(`data/be/${id}.json`)));
+  return {
+    version: idx.version,
+    updatedAt: idx.updatedAt,
+    site: { ...site, ...home },
+    profile: parcours.profile,
+    education: parcours.education,
+    experiences: parcours.experiences,
+    projects,
+    contact,
+    bureauxEtudes: bes
+  };
+}

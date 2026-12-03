@@ -1,0 +1,33 @@
+{
+  "id": "be2-testeur-ampoule",
+  "code": "BE2",
+  "year": "2025-2026 · BUT GMP 1",
+  "title": "Testeur d’ampoule halogène",
+  "titleEn": "Halogen bulb tester",
+  "summary": "Conception d'un testeur d'ampoule halogène à couvercle à démontage rapide : notice de calculs Excel avec schémas, dessin d'ensemble avec coupes, jeux et ajustements, éclaté, écorchés couvercle ouvert et fermé, PDF 3D.",
+  "summaryEn": "Design of a halogen bulb tester with a quick-release cover: Excel calculation sheet with diagrams, assembly drawing with sections, fits and clearances, exploded view, cutaways with cover open and closed, 3D PDF.",
+  "skills": [
+    "Jeux et ajustements",
+    "Dessin d’ensemble avec coupes",
+    "Notice de calcul Excel",
+    "Éclaté repéré",
+    "Écorché",
+    "PDF 3D",
+    "SolidWorks"
+  ],
+  "skillsEn": [
+    "Fits and clearances",
+    "Sectioned assembly drawing",
+    "Excel calculation sheet",
+    "Tagged exploded view",
+    "Cutaway view",
+    "3D PDF",
+    "SolidWorks"
+  ],
+  "icon": "assets/uploads/be2-testeur-ampoule-icon.png",
+  "poster": "assets/uploads/be2-testeur-ampoule-poster.png",
+  "model": "",
+  "video": "",
+  "pdf": "assets/uploads/be2-testeur-ampoule.pdf",
+  "visible": true
+}

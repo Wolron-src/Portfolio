@@ -1,0 +1,45 @@
+{
+  "id": "glados-home",
+  "slug": "glados-home",
+  "title": "Glados-Home",
+  "category": "Robotique & Domotique",
+  "year": "2024 — 2025",
+  "status": "En cours",
+  "featured": false,
+  "visible": true,
+  "coverImage": "",
+  "coverCaption": "",
+  "summaryFr": "Projet pluridisciplinaire en programmation, domotique et robotique : un assistant vocal couplé à un bras articulé pouvant interagir avec le monde réel.",
+  "summaryEn": "Multidisciplinary project combining software, home automation, and robotics: a voice assistant paired with an articulated mechanical arm.",
+  "tags": [
+    "Raspberry Pi & Domotique",
+    "Roboguide",
+    "Impression 3D (Ender 3 / Voron)"
+  ],
+  "specs": [
+    {
+      "label": "Architecture",
+      "value": "Assistant vocal logiciel + bras articulé physique"
+    },
+    {
+      "label": "Domaines",
+      "value": "Programmation, domotique, mécanique articulée"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Concept du projet",
+      "body": "Un projet mobilisant des bases en programmation, en domotique et en robotique. Il se décompose en deux parties : une partie assistant vocal, et une partie mécanique reposant sur un bras articulé capable d'interagir avec le monde réel."
+    }
+  ],
+  "deliverables": [],
+  "relatedProjectIds": [
+    "imprimante-3d-ender-3",
+    "roboguide"
+  ],
+  "relatedEducationIds": [
+    "edu-sti2d"
+  ],
+  "relatedExperienceIds": []
+}

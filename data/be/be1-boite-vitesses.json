@@ -1,0 +1,33 @@
+{
+  "id": "be1-boite-vitesses",
+  "code": "BE1 · A2",
+  "year": "2026-2027 · BUT GMP 2",
+  "title": "Commande pneumatique de boîte de vitesses",
+  "titleEn": "Pneumatic gearbox actuator",
+  "summary": "Dossier de définition d'une commande pneumatique à trois positions pour fourchettes de boîte de vitesses : notice de calcul Excel (diamètres selon les efforts et la pression), écorché, éclaté, cinématique, moulage et plan d'ensemble. PDF 3D intégré.",
+  "summaryEn": "Definition file for a three-position pneumatic actuator driving gearbox shift forks: Excel calculation sheet (bore sizing from forces and pressure), cutaway, exploded view, kinematics, casting design and assembly drawing. Embedded 3D PDF.",
+  "skills": [
+    "Dimensionnement pneumatique",
+    "Notice de calcul Excel",
+    "Cinématique",
+    "Conception pour le moulage",
+    "Écorché / éclaté",
+    "PDF 3D",
+    "SolidWorks"
+  ],
+  "skillsEn": [
+    "Pneumatic sizing",
+    "Excel calculation sheet",
+    "Kinematics",
+    "Casting design",
+    "Cutaway / exploded view",
+    "3D PDF",
+    "SolidWorks"
+  ],
+  "icon": "assets/uploads/be1-boite-vitesses-icon.png",
+  "poster": "assets/uploads/be1-boite-vitesses-poster.png",
+  "model": "",
+  "video": "",
+  "pdf": "assets/uploads/be1-boite-vitesses.pdf",
+  "visible": true
+}

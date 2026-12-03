@@ -1,0 +1,41 @@
+{
+  "id": "bureau-detude",
+  "slug": "bureau-detude",
+  "title": "Bureaux d'études — Dossiers CAO",
+  "category": "Bureau d'Étude / CAO",
+  "year": "2025",
+  "status": "Terminé",
+  "featured": true,
+  "visible": true,
+  "coverImage": "assets/uploads/be4-roller-ascenseur-poster.png",
+  "coverCaption": "",
+  "summaryFr": "Cinq dossiers de définition réalisés pendant le BUT GMP : rainureuse Triplex, commande pneumatique de boîte de vitesses, testeur d'ampoule halogène, spin coater et roller d'ascenseur. Clique sur une icône pour ouvrir la fiche et le dossier PDF.",
+  "summaryEn": "Five definition dossiers completed during the BUT GMP: Triplex slotting tool, pneumatic gearbox actuator, halogen bulb tester, spin coater and elevator guide roller. Click an icon to open the sheet and the PDF dossier.",
+  "tags": [
+    "SolidWorks"
+  ],
+  "specs": [
+    {
+      "label": "Domaine",
+      "value": "Conception mécanique & dossiers de définition"
+    },
+    {
+      "label": "Livrables",
+      "value": "5 dossiers PDF (PDF 3D)"
+    }
+  ],
+  "blocks": [],
+  "deliverables": [],
+  "relatedProjectIds": [
+    "fao-topsolid",
+    "roboguide"
+  ],
+  "relatedEducationIds": [
+    "edu-but-gmp"
+  ],
+  "relatedExperienceIds": [
+    "exp-renault",
+    "exp-bony"
+  ],
+  "titleEn": "Engineering design projects — CAD dossiers"
+}

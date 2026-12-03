@@ -1,0 +1,63 @@
+{
+  "id": "fao-topsolid",
+  "slug": "fao-topsolid",
+  "title": "FAO TopSolid — Tournage & Fraisage CN",
+  "category": "Usinage & FAO",
+  "year": "2025 — 2026",
+  "status": "Académique",
+  "featured": true,
+  "visible": true,
+  "coverImage": "",
+  "coverCaption": "",
+  "summaryFr": "Programmation FAO sous TopSolid sur tours et fraiseuses à commande numérique (Siemens, Fagor, Haas), dont un travail notable sur tour à broche motorisée (2.5 axes).",
+  "summaryEn": "CAM programming in TopSolid for CNC lathes and mills (Siemens, Fagor, Haas), including a notable 2.5-axis live-tooling lathe project.",
+  "tags": [
+    "TopSolid",
+    "SolidWorks"
+  ],
+  "specs": [
+    {
+      "label": "Logiciel FAO",
+      "value": "TopSolid'Cam"
+    },
+    {
+      "label": "Machines",
+      "value": "Tours & fraiseuses CN"
+    },
+    {
+      "label": "Commandes numériques",
+      "value": "Siemens, Fagor, Haas"
+    },
+    {
+      "label": "Travail notable",
+      "value": "Tour avec broche motorisée (2.5 axes)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Machines et commandes numériques pratiquées",
+      "body": "Réalisation de gammes d'usinage sous TopSolid pour des tours et des fraiseuses équipés de directeurs de commande Siemens, Fagor et Haas.\n\nUn projet notable porte sur la programmation d'un tour à broche motorisée (2.5 axes), permettant d'enchaîner des phases de tournage et des opérations de fraisage/perçage indexées sans démontage de la pièce."
+    },
+    {
+      "type": "subproject",
+      "heading": "Tour à broche motorisée (2.5 axes)",
+      "description": "Programmation d'une gamme combinée tournage + outils tournants motorisés sous TopSolid. Espace prévu pour ajouter vos captures d'écran TopSolid, vidéos de simulation et fichiers gammes depuis l'Admin.",
+      "videoUrl": "",
+      "image": "",
+      "caption": "",
+      "files": []
+    }
+  ],
+  "deliverables": [],
+  "relatedProjectIds": [
+    "bureau-detude",
+    "roboguide"
+  ],
+  "relatedEducationIds": [
+    "edu-but-gmp"
+  ],
+  "relatedExperienceIds": [
+    "exp-bony"
+  ]
+}

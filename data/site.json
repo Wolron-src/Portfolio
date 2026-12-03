@@ -1,0 +1,275 @@
+{
+  "brand": "Grégory Jousse",
+  "subtitle": "BUT GMP · Alternant Ampere Energy",
+  "taglineFr": "Étudiant en BUT GMP (IUT de Cachan — Paris-Saclay) · Alternant dessinateur projeteur mécatronicien chez Ampere Energy",
+  "taglineEn": "Mechanical & Production Engineering student (IUT de Cachan — Paris-Saclay) · Mechatronics design apprentice at Ampere Energy",
+  "defaultLang": "fr",
+  "maintenance": {
+    "enabled": false,
+    "titleFr": "Portfolio en cours de mise à jour",
+    "titleEn": "Portfolio under maintenance",
+    "messageFr": "De nouveaux dossiers techniques et captures CAO/FAO sont en cours d'ajout. Le site sera de nouveau accessible très prochainement.",
+    "messageEn": "New technical dossiers and CAD/CAM captures are being added. The portfolio will be back online shortly.",
+    "eta": "",
+    "showContact": true
+  },
+  "theme": {
+    "id": "marine",
+    "light": {
+      "bg": "#F4F6FA",
+      "ink": "#0F1B2D",
+      "accent": "#1F4E9E"
+    },
+    "dark": {
+      "bg": "#0A1A33",
+      "ink": "#E8EEF8",
+      "accent": "#6EA2FF"
+    }
+  },
+  "glossary": [
+    {
+      "fr": "mise en plan",
+      "en": "technical drawing"
+    },
+    {
+      "fr": "dessinateur projeteur",
+      "en": "design draughtsman"
+    },
+    {
+      "fr": "alternant",
+      "en": "work-study apprentice"
+    },
+    {
+      "fr": "usinage conventionnel",
+      "en": "manual machining"
+    },
+    {
+      "fr": "usinage",
+      "en": "machining"
+    },
+    {
+      "fr": "conversationnel",
+      "en": "conversational programming"
+    },
+    {
+      "fr": "jauges outils",
+      "en": "tool offsets"
+    },
+    {
+      "fr": "jauge outil",
+      "en": "tool offset"
+    },
+    {
+      "fr": "cellule d'usinage",
+      "en": "machining cell"
+    },
+    {
+      "fr": "métrologie",
+      "en": "metrology"
+    },
+    {
+      "fr": "fabrication additive",
+      "en": "additive manufacturing"
+    },
+    {
+      "fr": "fraiseuse",
+      "en": "milling machine"
+    },
+    {
+      "fr": "FAO",
+      "en": "CAM"
+    },
+    {
+      "fr": "CAO",
+      "en": "CAD"
+    },
+    {
+      "fr": "porte-outil",
+      "en": "tool holder"
+    },
+    {
+      "fr": "plaquette",
+      "en": "insert"
+    },
+    {
+      "fr": "gamme d'usinage",
+      "en": "machining process plan"
+    },
+    {
+      "fr": "cotation",
+      "en": "dimensioning and tolerancing"
+    },
+    {
+      "fr": "bureaux d'études",
+      "en": "engineering design projects"
+    },
+    {
+      "fr": "bureaux d’études",
+      "en": "engineering design projects"
+    },
+    {
+      "fr": "bureau d’étude",
+      "en": "engineering design project"
+    },
+    {
+      "fr": "dossier de définition",
+      "en": "definition dossier"
+    },
+    {
+      "fr": "dessin d'ensemble",
+      "en": "assembly drawing"
+    },
+    {
+      "fr": "dessin de définition",
+      "en": "part drawing"
+    },
+    {
+      "fr": "dessins de définition",
+      "en": "part drawings"
+    },
+    {
+      "fr": "écorché",
+      "en": "cutaway view"
+    },
+    {
+      "fr": "éclaté",
+      "en": "exploded view"
+    },
+    {
+      "fr": "nomenclature",
+      "en": "bill of materials"
+    },
+    {
+      "fr": "jeux et ajustements",
+      "en": "fits and clearances"
+    },
+    {
+      "fr": "ajustement",
+      "en": "fit"
+    },
+    {
+      "fr": "schéma cinématique",
+      "en": "kinematic diagram"
+    },
+    {
+      "fr": "cinématique",
+      "en": "kinematics"
+    },
+    {
+      "fr": "conception préliminaire",
+      "en": "preliminary design"
+    },
+    {
+      "fr": "notice de calcul",
+      "en": "calculation sheet"
+    },
+    {
+      "fr": "PDF 3D",
+      "en": "3D PDF"
+    },
+    {
+      "fr": "palier lisse",
+      "en": "plain bearing"
+    },
+    {
+      "fr": "roulement",
+      "en": "bearing"
+    },
+    {
+      "fr": "courroie",
+      "en": "belt"
+    },
+    {
+      "fr": "ressort",
+      "en": "spring"
+    },
+    {
+      "fr": "tournage",
+      "en": "turning"
+    },
+    {
+      "fr": "fraisage",
+      "en": "milling"
+    },
+    {
+      "fr": "vue en coupe",
+      "en": "section view"
+    },
+    {
+      "fr": "coupe",
+      "en": "section view"
+    },
+    {
+      "fr": "compétences acquises",
+      "en": "skills gained"
+    },
+    {
+      "fr": "tuteur",
+      "en": "tutor"
+    },
+    {
+      "fr": "moulage",
+      "en": "casting"
+    },
+    {
+      "fr": "tolérance",
+      "en": "tolerance"
+    },
+    {
+      "fr": "édition dynamique",
+      "en": "dynamic edit"
+    },
+    {
+      "fr": "simulation de cellule",
+      "en": "cell simulation"
+    },
+    {
+      "fr": "programmation robot",
+      "en": "robot programming"
+    },
+    {
+      "fr": "impression 3D",
+      "en": "3D printing"
+    },
+    {
+      "fr": "pièce usinée",
+      "en": "machined part"
+    },
+    {
+      "fr": "arbre",
+      "en": "shaft"
+    },
+    {
+      "fr": "alésage",
+      "en": "bore"
+    },
+    {
+      "fr": "filetage",
+      "en": "thread"
+    },
+    {
+      "fr": "tôlerie",
+      "en": "sheet metal work"
+    },
+    {
+      "fr": "soudure",
+      "en": "welding"
+    },
+    {
+      "fr": "surfaçage",
+      "en": "facing"
+    },
+    {
+      "fr": "perçage",
+      "en": "drilling"
+    },
+    {
+      "fr": "taraudage",
+      "en": "tapping"
+    },
+    {
+      "fr": "bureau d'étude",
+      "en": "engineering design project"
+    }
+  ]
+}

@@ -40,7 +40,7 @@ Pour que le mode maintenance ou vos nouveaux projets s'affichent pour tout le mo
 3. Sous **Repository permissions**, réglez **Contents** sur **Read and write**.
 4. Générez le token (`github_pat_...`).
 5. Ouvrez votre site → `#/admin` → onglet **GitHub Sync & JSON** → renseignez votre pseudo GitHub, le nom du dépôt, la branche (`main`) et le token → cliquez sur **Tester la connexion** puis **Enregistrer**.
-6. À chaque modification, cliquez sur **Publier sur GitHub** : `data/portfolio.json` (et vos images téléversées dans `assets/uploads/`) sont commités automatiquement et GitHub Pages met le site à jour.
+6. À chaque modification, cliquez sur **Publier sur GitHub** : les fichiers de `data/` modifiés (et vos images téléversées dans `assets/uploads/`) sont commités automatiquement et GitHub Pages met le site à jour.
 
 ---
 
@@ -102,3 +102,20 @@ Ajout : `/admin/` → onglet **Bureaux d'études** → *Ajouter*. Fichiers conse
 - **Vidéo** (si l'assemblage est trop lourd) : MP4 H.264, 1280 px, moins de 25 Mo.
 - **PDF** : un PDF classique s'ouvre dans le navigateur. Un PDF 3D (Acrobat) ne s'affiche en 3D que dans Adobe Reader : le bouton le télécharge dans ce cas.
 - Une image d'aperçu sert d'icône et de repli.
+
+
+## Où se trouve le contenu
+
+Un fichier par page, par projet et par bureau d'études :
+
+| Fichier | Contenu |
+| --- | --- |
+| `data/accueil.json` | Page d'accueil (titre, description, projets mis en avant) |
+| `data/parcours.json` | Page À propos : profil, études, expériences, compétences |
+| `data/contact.json` | Page Contact |
+| `data/projets/<id>.json` | Une page de projet |
+| `data/be/<id>.json` | Une fiche de bureau d'études |
+| `data/site.json` | Réglages globaux : nom, thème, glossaire, maintenance |
+| `data/index.json` | Liste et ordre des projets et des BE |
+
+L'admin ne republie que les fichiers modifiés. `js/fallbackData.js` n'est qu'une copie de secours pour l'ouverture locale sans serveur.

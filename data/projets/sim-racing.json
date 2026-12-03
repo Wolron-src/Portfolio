@@ -1,0 +1,39 @@
+{
+  "id": "sim-racing",
+  "slug": "sim-racing",
+  "title": "Sim - Racing — Levier de vitesse mécanique",
+  "category": "Mécatronique",
+  "year": "2024",
+  "status": "En cours",
+  "featured": false,
+  "visible": true,
+  "coverImage": "",
+  "coverCaption": "",
+  "summaryFr": "Conception mécanique et fabrication d'un levier de vitesse dédié pour simulateur de course, en complément d'un poste volant et siège baquet.",
+  "summaryEn": "Mechanical design and DIY build of a dedicated sim-racing shifter.",
+  "tags": [
+    "SolidWorks",
+    "Impression 3D (Ender 3 / Voron)"
+  ],
+  "specs": [
+    {
+      "label": "Sous-ensemble",
+      "value": "Levier de vitesse dédié pour simulateur"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Démarche de conception",
+      "body": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris."
+    }
+  ],
+  "deliverables": [],
+  "relatedProjectIds": [
+    "imprimante-3d-ender-3"
+  ],
+  "relatedEducationIds": [],
+  "relatedExperienceIds": [
+    "exp-garden"
+  ]
+}

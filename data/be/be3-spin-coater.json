@@ -1,0 +1,33 @@
+{
+  "id": "be3-spin-coater",
+  "code": "BE3",
+  "year": "2025-2026 · BUT GMP 1",
+  "title": "Spin Coater",
+  "titleEn": "Spin coater",
+  "summary": "Conception d'un spin coater : calculs préliminaires, choix de composants du commerce (paliers lisses, courroie Hutchinson, galet tendeur, joints), écorché, éclatés, nomenclature, dessins de définition, schémas cinématiques 2D et 3D, PDF 3D.",
+  "summaryEn": "Design of a spin coater: preliminary calculations, selection of off-the-shelf components (plain bearings, Hutchinson belt, tensioner, seals), cutaway, exploded views, bill of materials, part drawings, 2D and 3D kinematic diagrams, 3D PDF.",
+  "skills": [
+    "Choix de composants (datasheets)",
+    "Transmission par courroie",
+    "Paliers lisses",
+    "Schéma cinématique",
+    "Nomenclature",
+    "PDF 3D",
+    "SolidWorks"
+  ],
+  "skillsEn": [
+    "Component selection (datasheets)",
+    "Belt drive",
+    "Plain bearings",
+    "Kinematic diagram",
+    "Bill of materials",
+    "3D PDF",
+    "SolidWorks"
+  ],
+  "icon": "assets/uploads/be3-spin-coater-icon.png",
+  "poster": "assets/uploads/be3-spin-coater-poster.png",
+  "model": "",
+  "video": "",
+  "pdf": "assets/uploads/be3-spin-coater.pdf",
+  "visible": true
+}

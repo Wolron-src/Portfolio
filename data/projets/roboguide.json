@@ -1,0 +1,53 @@
+{
+  "id": "roboguide",
+  "slug": "roboguide",
+  "title": "Roboguide — Projets de simulation robotisée",
+  "category": "Robotique & Automatisme",
+  "year": "2025 — 2026",
+  "status": "Académique",
+  "featured": false,
+  "visible": true,
+  "coverImage": "",
+  "coverCaption": "",
+  "summaryFr": "Projets d'implantation et de trajectoires de cellules robotisées sous FANUC ROBOGUIDE, avec intégration de vidéos de simulation (MP4 / WebM) et documents PDF / Word.",
+  "summaryEn": "Robotic workcell simulation projects in FANUC ROBOGUIDE with embedded simulation videos (MP4 / WebM) and PDF / Word deliverables.",
+  "tags": [
+    "Roboguide"
+  ],
+  "specs": [
+    {
+      "label": "Logiciel",
+      "value": "FANUC ROBOGUIDE"
+    },
+    {
+      "label": "Formats intégrables",
+      "value": "Vidéos MP4 / WebM, dossiers PDF et Word (.docx)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Présentation des projets Roboguide",
+      "body": "Cette page centralise les différents projets réalisés sous Roboguide. Chaque projet peut intégrer une vidéo MP4/WebM de simulation 3D ainsi que des comptes-rendus PDF ou Word, ajoutables directement depuis l'interface d'administration."
+    },
+    {
+      "type": "subproject",
+      "heading": "Cellule robotisée — Projet 01 (à compléter)",
+      "description": "Ajoutez ici la description de votre cellule Roboguide, sa vidéo MP4/WebM exportée et ses pièces jointes PDF ou Word via l'éditeur Admin.",
+      "videoUrl": "",
+      "image": "",
+      "caption": "",
+      "files": []
+    }
+  ],
+  "deliverables": [],
+  "relatedProjectIds": [
+    "fao-topsolid",
+    "glados-home",
+    "bureau-detude"
+  ],
+  "relatedEducationIds": [
+    "edu-but-gmp"
+  ],
+  "relatedExperienceIds": []
+}

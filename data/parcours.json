@@ -1,0 +1,238 @@
+{
+  "profile": {
+    "name": "Grégory Jousse",
+    "roleFr": "Alternant dessinateur projeteur mécatronicien · Étudiant BUT GMP",
+    "roleEn": "Mechatronics Design Apprentice · B.Tech GMP Student",
+    "school": "IUT de Cachan — Université Paris-Saclay",
+    "company": "Ampere Energy",
+    "location": "Île-de-France, France",
+    "availabilityFr": "En alternance chez Ampere Energy depuis septembre 2026",
+    "availabilityEn": "Apprentice at Ampere Energy since September 2026",
+    "bioFr": [
+      "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay), parcours SNRV, et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026.",
+      "J'y travaille sur le Powertrain des véhicules électriques. En parallèle, je me forme à la conception assistée par ordinateur, à l'usinage à commande numérique, à la simulation robotique et à la fabrication additive. Mon objectif du moment : savoir mettre en place seul une cellule d'usinage complète."
+    ],
+    "bioEn": [
+      "Mechanical and Production Engineering student at IUT de Cachan (Université Paris-Saclay), SNRV track, and mechatronics design apprentice at Ampere Energy since September 2026.",
+      "I work on electric vehicle powertrains. Alongside, I train in computer-aided design, CNC machining, robotics simulation and additive manufacturing. My current goal: being able to set up a complete machining cell on my own."
+    ],
+    "skills": [
+      {
+        "name": "SolidWorks",
+        "category": "Logiciels"
+      },
+      {
+        "name": "3DEXPERIENCE",
+        "category": "Logiciels"
+      },
+      {
+        "name": "TopSolid",
+        "category": "Logiciels"
+      },
+      {
+        "name": "Roboguide",
+        "category": "Logiciels"
+      },
+      {
+        "name": "Fusion 360",
+        "category": "Logiciels"
+      },
+      {
+        "name": "Word",
+        "category": "Logiciels"
+      },
+      {
+        "name": "PowerPoint",
+        "category": "Logiciels"
+      },
+      {
+        "name": "Excel",
+        "category": "Logiciels"
+      },
+      {
+        "name": "Jade 500",
+        "category": "Machines"
+      },
+      {
+        "name": "Tour Somab",
+        "category": "Machines"
+      },
+      {
+        "name": "Fraiseuse 3 axes Haas",
+        "category": "Machines"
+      },
+      {
+        "name": "UMC500 Haas 5 axes",
+        "category": "Machines"
+      },
+      {
+        "name": "Diam 300",
+        "category": "Machines"
+      },
+      {
+        "name": "Programmation conversationnelle (tours Somab et Diam 300)",
+        "nameEn": "Conversational programming (Somab and Diam 300 lathes)",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "Gestion et correction des jauges outils",
+        "nameEn": "Tool offset management and correction",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "Métrologie des pièces",
+        "nameEn": "Part metrology",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "Acquis de première année de BUT GMP",
+        "nameEn": "First-year BUT GMP core skills",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "En cours : mise en place complète d'une cellule d'usinage",
+        "nameEn": "In progress: full machining cell setup",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "À venir : usinage conventionnel",
+        "nameEn": "Next: manual machining",
+        "category": "Savoir-faire"
+      },
+      {
+        "name": "Impression 3D (Ender 3 / Voron)",
+        "category": "Fabrication additive & électronique"
+      },
+      {
+        "name": "Klipper & KlipperScreen",
+        "category": "Fabrication additive & électronique"
+      },
+      {
+        "name": "OrcaSlicer & Calibration",
+        "category": "Fabrication additive & électronique"
+      },
+      {
+        "name": "Raspberry Pi & Domotique",
+        "category": "Fabrication additive & électronique"
+      }
+    ],
+    "softSkills": [
+      {
+        "nameFr": "Esprit analytique",
+        "nameEn": "Analytical mindset",
+        "proofFr": "",
+        "proofEn": ""
+      },
+      {
+        "nameFr": "Fiabilité et respect des délais",
+        "nameEn": "Reliability and meeting deadlines",
+        "proofFr": "",
+        "proofEn": ""
+      },
+      {
+        "nameFr": "Débrouillardise",
+        "nameEn": "Resourcefulness",
+        "proofFr": "",
+        "proofEn": ""
+      },
+      {
+        "nameFr": "Coopération inter-services",
+        "nameEn": "Cross-team cooperation",
+        "proofFr": "",
+        "proofEn": ""
+      },
+      {
+        "nameFr": "Capacité à travailler seul",
+        "nameEn": "Working independently",
+        "proofFr": "",
+        "proofEn": ""
+      },
+      {
+        "nameFr": "Capacité à recevoir des critiques",
+        "nameEn": "Receptiveness to feedback",
+        "proofFr": "",
+        "proofEn": ""
+      }
+    ]
+  },
+  "education": [
+    {
+      "id": "edu-but-gmp",
+      "period": "Depuis 2025",
+      "title": "BUT Génie Mécanique et Productique (GMP) — parcours SNRV",
+      "institution": "IUT de Cachan — Université Paris-Saclay",
+      "descriptionFr": "Cursus universitaire et technologique centré sur la conception mécanique (bureau d'étude CAO), la fabrication sur machines-outils à commande numérique (tours, fraiseuses), la métrologie et l'automatisation robotisée.",
+      "descriptionEn": "Engineering program focused on mechanical CAD design, CNC machining (lathes and mills), metrology, and robotic automation.",
+      "tags": [
+        "SolidWorks",
+        "TopSolid",
+        "Roboguide"
+      ],
+      "relatedProjectIds": [
+        "bureau-detude",
+        "fao-topsolid",
+        "roboguide"
+      ],
+      "titleEn": "B.Tech in Mechanical and Production Engineering (GMP) — SNRV track",
+      "periodEn": "Since 2025"
+    },
+    {
+      "id": "edu-sti2d",
+      "period": "2023 - 2025",
+      "title": "Baccalauréat STI2D, option ITEC",
+      "institution": "Lycée Christophe Colomb — Sucy-en-Brie",
+      "descriptionFr": "Mention : félicitations du jury. Ingénierie des systèmes, innovation technologique et éco-conception, prototypage rapide.",
+      "descriptionEn": "Honours: congratulations of the jury. Systems engineering, technological innovation and eco-design, rapid prototyping.",
+      "tags": [
+        "Impression 3D (Ender 3 / Voron)",
+        "Raspberry Pi & Domotique"
+      ],
+      "relatedProjectIds": [
+        "imprimante-3d-ender-3",
+        "glados-home"
+      ],
+      "titleEn": "STI2D Technological Baccalaureate, ITEC option",
+      "periodEn": "2023 – 2025"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-ampere",
+      "period": "Depuis septembre 2026",
+      "title": "Alternant dessinateur projeteur mécatronicien",
+      "titleEn": "Mechatronics design apprentice",
+      "company": "Ampere Energy",
+      "logos": [
+        "assets/logos/ampere.png",
+        "assets/logos/renault-group.png"
+      ],
+      "descriptionFr": "Travail sur le Powertrain des véhicules électriques.",
+      "descriptionEn": "Work on electric vehicle powertrains.",
+      "tags": [
+        "SolidWorks"
+      ],
+      "relatedProjectIds": [],
+      "periodEn": "Since September 2026"
+    },
+    {
+      "id": "exp-bony",
+      "period": "",
+      "title": "Stage",
+      "company": "Ateliers Bony",
+      "descriptionFr": "",
+      "descriptionEn": "",
+      "visible": false,
+      "relatedProjectIds": []
+    },
+    {
+      "id": "exp-perigny",
+      "period": "",
+      "title": "Stage",
+      "company": "Périgny Garden",
+      "descriptionFr": "",
+      "descriptionEn": "",
+      "visible": false,
+      "relatedProjectIds": []
+    }
+  ]
+}
