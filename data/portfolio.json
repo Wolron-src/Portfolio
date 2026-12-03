@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-12-02T22:55:00Z",
+  "updatedAt": "2026-12-03T19:10:00Z",
   "site": {
     "brand": "Grégory Jousse",
     "subtitle": "BUT GMP · Alternant Ampere Energy",
@@ -776,5 +776,169 @@
     "linkedin": "https://www.linkedin.com/in/gregory-jousse",
     "github": ""
   },
-  "bureauxEtudes": []
+  "bureauxEtudes": [
+    {
+      "id": "be1-triplex",
+      "code": "BE1 · A1",
+      "year": "2025-2026 · BUT GMP 1",
+      "title": "Rainureuse « Triplex »",
+      "titleEn": "“Triplex” slotting tool",
+      "summary": "Dossier de définition d'une rainureuse : dessins de définition cotés, dessin d'ensemble repéré, écorché, éclaté, nomenclature et simulation du mécanisme sous SolidWorks.",
+      "summaryEn": "Definition file for a slotting tool: dimensioned part drawings, ID-tagged assembly drawing, cutaway, exploded view, bill of materials and mechanism simulation in SolidWorks.",
+      "skills": [
+        "Dessin de définition",
+        "Dessin d’ensemble",
+        "Écorché",
+        "Éclaté",
+        "Nomenclature",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Part drawings",
+        "Assembly drawing",
+        "Cutaway view",
+        "Exploded view",
+        "Bill of materials",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be1-triplex-icon.png",
+      "poster": "assets/uploads/be1-triplex-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be1-triplex.pdf",
+      "visible": true
+    },
+    {
+      "id": "be1-boite-vitesses",
+      "code": "BE1 · A2",
+      "year": "2026-2027 · BUT GMP 2",
+      "title": "Commande pneumatique de boîte de vitesses",
+      "titleEn": "Pneumatic gearbox actuator",
+      "summary": "Dossier de définition d'une commande pneumatique à trois positions pour fourchettes de boîte de vitesses : notice de calcul Excel (diamètres selon les efforts et la pression), écorché, éclaté, cinématique, moulage et plan d'ensemble. PDF 3D intégré.",
+      "summaryEn": "Definition file for a three-position pneumatic actuator driving gearbox shift forks: Excel calculation sheet (bore sizing from forces and pressure), cutaway, exploded view, kinematics, casting design and assembly drawing. Embedded 3D PDF.",
+      "skills": [
+        "Dimensionnement pneumatique",
+        "Notice de calcul Excel",
+        "Cinématique",
+        "Conception pour le moulage",
+        "Écorché / éclaté",
+        "PDF 3D",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Pneumatic sizing",
+        "Excel calculation sheet",
+        "Kinematics",
+        "Casting design",
+        "Cutaway / exploded view",
+        "3D PDF",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be1-boite-vitesses-icon.png",
+      "poster": "assets/uploads/be1-boite-vitesses-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be1-boite-vitesses.pdf",
+      "visible": true
+    },
+    {
+      "id": "be2-testeur-ampoule",
+      "code": "BE2",
+      "year": "2025-2026 · BUT GMP 1",
+      "title": "Testeur d’ampoule halogène",
+      "titleEn": "Halogen bulb tester",
+      "summary": "Conception d'un testeur d'ampoule halogène à couvercle à démontage rapide : notice de calculs Excel avec schémas, dessin d'ensemble avec coupes, jeux et ajustements, éclaté, écorchés couvercle ouvert et fermé, PDF 3D.",
+      "summaryEn": "Design of a halogen bulb tester with a quick-release cover: Excel calculation sheet with diagrams, assembly drawing with sections, fits and clearances, exploded view, cutaways with cover open and closed, 3D PDF.",
+      "skills": [
+        "Jeux et ajustements",
+        "Dessin d’ensemble avec coupes",
+        "Notice de calcul Excel",
+        "Éclaté repéré",
+        "Écorché",
+        "PDF 3D",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Fits and clearances",
+        "Sectioned assembly drawing",
+        "Excel calculation sheet",
+        "Tagged exploded view",
+        "Cutaway view",
+        "3D PDF",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be2-testeur-ampoule-icon.png",
+      "poster": "assets/uploads/be2-testeur-ampoule-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be2-testeur-ampoule.pdf",
+      "visible": true
+    },
+    {
+      "id": "be3-spin-coater",
+      "code": "BE3",
+      "year": "2025-2026 · BUT GMP 1",
+      "title": "Spin Coater",
+      "titleEn": "Spin coater",
+      "summary": "Conception d'un spin coater : calculs préliminaires, choix de composants du commerce (paliers lisses, courroie Hutchinson, galet tendeur, joints), écorché, éclatés, nomenclature, dessins de définition, schémas cinématiques 2D et 3D, PDF 3D.",
+      "summaryEn": "Design of a spin coater: preliminary calculations, selection of off-the-shelf components (plain bearings, Hutchinson belt, tensioner, seals), cutaway, exploded views, bill of materials, part drawings, 2D and 3D kinematic diagrams, 3D PDF.",
+      "skills": [
+        "Choix de composants (datasheets)",
+        "Transmission par courroie",
+        "Paliers lisses",
+        "Schéma cinématique",
+        "Nomenclature",
+        "PDF 3D",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Component selection (datasheets)",
+        "Belt drive",
+        "Plain bearings",
+        "Kinematic diagram",
+        "Bill of materials",
+        "3D PDF",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be3-spin-coater-icon.png",
+      "poster": "assets/uploads/be3-spin-coater-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be3-spin-coater.pdf",
+      "visible": true
+    },
+    {
+      "id": "be4-roller-ascenseur",
+      "code": "BE4",
+      "year": "2025-2026 · BUT GMP 1",
+      "title": "Roller d’ascenseur",
+      "titleEn": "Elevator guide roller",
+      "summary": "Dossier de définition d'un roller de guidage de cabine d'ascenseur : implantation dans la gaine, calcul de la charge sur les galets et de l'effort sur le ressort de suspension, écorché, éclatés, nomenclature, dessin d'ensemble et de définition, PDF 3D.",
+      "summaryEn": "Definition file for an elevator cabin guide roller: installation in the shaft, roller load and suspension spring force calculations, cutaway, exploded views, bill of materials, assembly and part drawings, 3D PDF.",
+      "skills": [
+        "Calcul des efforts",
+        "Ressort de suspension",
+        "Roulements",
+        "Implantation",
+        "Dessin d’ensemble",
+        "PDF 3D",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Load calculations",
+        "Suspension spring",
+        "Bearings",
+        "Installation layout",
+        "Assembly drawing",
+        "3D PDF",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be4-roller-ascenseur-icon.png",
+      "poster": "assets/uploads/be4-roller-ascenseur-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be4-roller-ascenseur.pdf",
+      "visible": true
+    }
+  ]
 }
