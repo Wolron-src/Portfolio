@@ -3,6 +3,7 @@ import { escapeHtml, slugify, showToast } from '../utils.js';
 import { renderAdminGraph, bindAdminGraphEvents } from './adminGraph.js';
 import { PRESETS, deriveDark, getPalette, applyPalette } from '../theme.js';
 import { translateFrToEn } from '../translate.js';
+import { renderBeTab, bindBeEvents } from './adminBe.js';
 
 let activeTab = 'general';
 let editingProjectId = null;
@@ -729,6 +730,7 @@ export function renderAdminView(data) {
         <div class="admin-tabs" role="tablist">
           <button type="button" class="admin-tab ${activeTab === 'general' ? 'active' : ''}" data-admin-tab="general">Accueil, 3 Favoris &amp; Maintenance</button>
           <button type="button" class="admin-tab ${activeTab === 'projects' ? 'active' : ''}" data-admin-tab="projects">Projets &amp; Blocs (Mini-Wix)</button>
+          <button type="button" class="admin-tab ${activeTab === 'be' ? 'active' : ''}" data-admin-tab="be">Bureaux d’études</button>
           <button type="button" class="admin-tab ${activeTab === 'profile' ? 'active' : ''}" data-admin-tab="profile">Parcours &amp; Compétences</button>
           <button type="button" class="admin-tab ${activeTab === 'appearance' ? 'active' : ''}" data-admin-tab="appearance">Apparence &amp; Glossaire</button>
           <button type="button" class="admin-tab ${activeTab === 'graph' ? 'active' : ''}" data-admin-tab="graph">Graphe des liens (Obsidian)</button>
@@ -737,6 +739,7 @@ export function renderAdminView(data) {
 
         ${activeTab === 'general' ? renderGeneralTab(data) : ''}
         ${activeTab === 'projects' ? renderProjectsTab(data) : ''}
+        ${activeTab === 'be' ? renderBeTab(data) : ''}
         ${activeTab === 'profile' ? renderProfileTab(data) : ''}
         ${activeTab === 'appearance' ? renderAppearanceTab(data) : ''}
         ${activeTab === 'graph' ? renderAdminGraph(data) : ''}
@@ -833,6 +836,7 @@ export function bindAdminEvents(rerender) {
 
   bindAppearance(rerender);
   bindTranslation();
+  bindBeEvents(rerender);
 
   document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {

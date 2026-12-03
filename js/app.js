@@ -3,6 +3,8 @@ import { parseRoute, navigate } from './router.js';
 import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js';
 import { applyPalette } from './theme.js';
 import { mountShaft } from './views/shaft.js';
+import { renderBeView, bindBe, visibleBes } from './views/be.js';
+import { ensureModelViewer } from './modelviewer.js';
 import { renderHomeView } from './views/home.js';
 import { renderAboutView } from './views/about.js';
 import { renderProjectsView } from './views/projects.js';
@@ -57,8 +59,11 @@ function updateChrome(data, lang, routeName) {
     home: lang === 'en' ? 'Home' : 'Accueil',
     projects: lang === 'en' ? 'Projects' : 'Projets',
     about: lang === 'en' ? 'About' : 'À propos',
-    contact: 'Contact'
+    contact: 'Contact',
+    be: lang === 'en' ? 'Design office' : 'Bureaux d’études'
   };
+  const hasBe = visibleBes(data).length > 0;
+  document.querySelectorAll('[data-be-link]').forEach((el) => el.classList.toggle('hidden', !hasBe));
   document.querySelectorAll('[data-nav-label]').forEach((el) => {
     const key = el.dataset.navLabel;
     if (labels[key]) el.textContent = labels[key];
@@ -159,19 +164,8 @@ function bindGlobalInteractions(route) {
   }
 }
 
-let modelViewerLoading = null;
 function loadModelViewerIfNeeded() {
-  if (!document.querySelector('model-viewer') || customElements.get('model-viewer')) return;
-  if (!modelViewerLoading) {
-    modelViewerLoading = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.type = 'module';
-      s.src = './js/vendor/model-viewer.min.js';
-      s.onload = resolve;
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
+  if (document.querySelector('model-viewer')) ensureModelViewer().catch(() => {});
 }
 
 function render() {
@@ -202,6 +196,9 @@ function render() {
     case 'maintenance':
       html = renderMaintenanceView(data, lang);
       break;
+    case 'be':
+      html = renderBeView(data, lang, route.params.id);
+      break;
     case 'about':
       html = renderAboutView(data, lang);
       break;
@@ -227,6 +224,8 @@ function render() {
   document.documentElement.lang = lang;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountShaft();
+  if (effectiveRoute === 'be') bindBe(route, data, lang);
+  else document.body.classList.remove('modal-open');
 
   bindGlobalInteractions(route);
   if (effectiveRoute === 'admin') {

@@ -775,5 +775,6 @@ export const FALLBACK_DATA = {
     "email": "gregory.jousse.p@gmail.com",
     "linkedin": "https://www.linkedin.com/in/gregory-jousse",
     "github": ""
-  }
+  },
+  "bureauxEtudes": []
 };

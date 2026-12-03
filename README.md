@@ -89,3 +89,16 @@ L'administration est une page séparée : `https://<nom-du-projet>.pages.dev/adm
 4. Vérifie dans une fenêtre privée que `/admin/` demande bien le code, et que le reste du site reste public.
 
 Limites à connaître : les fichiers du site (dont le code de l'admin) restent publics, seule la page est verrouillée. La publication elle-même reste protégée par le jeton GitHub. Chaque fichier doit faire moins de 25 Mo sur Cloudflare Pages : compresse les vidéos et les modèles 3D.
+
+
+---
+
+## Bureaux d'études
+
+La page `#/be` affiche une rangée d'icônes ; chacune ouvre une grande fiche (modèle 3D qui tourne ou vidéo, compétences acquises, bouton PDF). Le lien n'apparaît dans le menu que si au moins un bureau d'études est visible.
+
+Ajout : `/admin/` → onglet **Bureaux d'études** → *Ajouter*. Fichiers conseillés :
+- **3D** : un `.glb` de moins de 10 Mo (SolidWorks : *Enregistrer sous*, format glTF/GLB s'il est proposé ; sinon passer par Fusion 360 ou Blender). Le modèle tourne seul et se manipule à la souris ou au doigt.
+- **Vidéo** (si l'assemblage est trop lourd) : MP4 H.264, 1280 px, moins de 25 Mo.
+- **PDF** : un PDF classique s'ouvre dans le navigateur. Un PDF 3D (Acrobat) ne s'affiche en 3D que dans Adobe Reader : le bouton le télécharge dans ce cas.
+- Une image d'aperçu sert d'icône et de repli.

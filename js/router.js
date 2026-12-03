@@ -9,6 +9,9 @@ export function parseRoute() {
   if (segments.length === 0) {
     return { name: 'home', sheet: 'FEUILLE 1/4', num: '01', params: {}, query };
   }
+  if (segments[0] === 'be' || segments[0] === 'bureaux-etudes') {
+    return { name: 'be', params: { id: segments[1] ? decodeURIComponent(segments[1]) : '' }, query };
+  }
   if (segments[0] === 'projets' && segments[1]) {
     return { name: 'projectDetail', sheet: 'FEUILLE 2/4', num: '02', params: { slug: decodeURIComponent(segments[1]) }, query };
   }
