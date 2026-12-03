@@ -3,7 +3,7 @@ import { parseRoute, navigate } from './router.js';
 import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js';
 import { applyPalette } from './theme.js';
 import { mountShaft } from './views/shaft.js';
-import { renderBeView, bindBe, visibleBes } from './views/be.js';
+import { renderBeView, bindBe, visibleBes, BE_SLUG } from './views/be.js';
 import { ensureModelViewer } from './modelviewer.js';
 import { renderHomeView } from './views/home.js';
 import { renderAboutView } from './views/about.js';
@@ -59,11 +59,8 @@ function updateChrome(data, lang, routeName) {
     home: lang === 'en' ? 'Home' : 'Accueil',
     projects: lang === 'en' ? 'Projects' : 'Projets',
     about: lang === 'en' ? 'About' : 'À propos',
-    contact: 'Contact',
-    be: lang === 'en' ? 'Design office' : 'Bureaux d’études'
+    contact: 'Contact'
   };
-  const hasBe = visibleBes(data).length > 0;
-  document.querySelectorAll('[data-be-link]').forEach((el) => el.classList.toggle('hidden', !hasBe));
   document.querySelectorAll('[data-nav-label]').forEach((el) => {
     const key = el.dataset.navLabel;
     if (labels[key]) el.textContent = labels[key];
@@ -191,13 +188,12 @@ function render() {
   header?.classList.toggle('hidden', hideChrome);
   footer?.classList.toggle('hidden', hideChrome);
 
+  const isBePage = effectiveRoute === 'projectDetail' && route.params.slug === BE_SLUG && visibleBes(data).length > 0
+    && (data.projects || []).some((p) => (p.slug || p.id) === BE_SLUG);
   let html = '';
   switch (effectiveRoute) {
     case 'maintenance':
       html = renderMaintenanceView(data, lang);
-      break;
-    case 'be':
-      html = renderBeView(data, lang, route.params.id);
       break;
     case 'about':
       html = renderAboutView(data, lang);
@@ -206,7 +202,11 @@ function render() {
       html = renderProjectsView(data, lang, route.query);
       break;
     case 'projectDetail':
-      html = renderProjectDetailView(data, lang, route.params.slug);
+      if (isBePage) {
+        html = renderBeView(data, lang, route.params.sub, data.projects.find((p) => (p.slug || p.id) === BE_SLUG));
+      } else {
+        html = renderProjectDetailView(data, lang, route.params.slug);
+      }
       break;
     case 'contact':
       html = renderContactView(data, lang);
@@ -224,7 +224,7 @@ function render() {
   document.documentElement.lang = lang;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountShaft();
-  if (effectiveRoute === 'be') bindBe(route, data, lang);
+  if (isBePage) bindBe(route, data, lang);
   else document.body.classList.remove('modal-open');
 
   bindGlobalInteractions(route);

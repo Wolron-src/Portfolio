@@ -504,58 +504,31 @@ export const FALLBACK_DATA = {
     {
       "id": "bureau-detude",
       "slug": "bureau-detude",
-      "title": "Bureau d'étude — Dossiers CAO",
+      "title": "Bureaux d'études — Dossiers CAO",
       "category": "Bureau d'Étude / CAO",
       "year": "2025",
       "status": "Terminé",
       "featured": true,
       "visible": true,
-      "coverImage": "",
+      "coverImage": "assets/uploads/be4-roller-ascenseur-poster.png",
       "coverCaption": "",
-      "summaryFr": "Quatre dossiers techniques complets avec modélisation CAO 3D et rapports PDF téléchargeables : Rainureuse Triplex, Testeur d'ampoule halogène, Spin coater et Roller d'ascenseur.",
-      "summaryEn": "Four complete mechanical design dossiers with 3D CAD models and downloadable PDF reports: Triplex grooving machine, Halogen bulb tester, Spin coater, and Elevator roller.",
+      "summaryFr": "Cinq dossiers de définition réalisés pendant le BUT GMP : rainureuse Triplex, commande pneumatique de boîte de vitesses, testeur d'ampoule halogène, spin coater et roller d'ascenseur. Clique sur une icône pour ouvrir la fiche et le dossier PDF.",
+      "summaryEn": "Five definition dossiers completed during the BUT GMP: Triplex slotting tool, pneumatic gearbox actuator, halogen bulb tester, spin coater and elevator guide roller. Click an icon to open the sheet and the PDF dossier.",
       "tags": [
         "SolidWorks"
       ],
       "specs": [
         {
           "label": "Domaine",
-          "value": "Conception mécanique & dossiers techniques"
+          "value": "Conception mécanique & dossiers de définition"
         },
         {
           "label": "Livrables",
-          "value": "4 dossiers PDF complets"
+          "value": "5 dossiers PDF (PDF 3D)"
         }
       ],
-      "blocks": [
-        {
-          "type": "text",
-          "heading": "Présentation des quatre études",
-          "body": "Chaque projet regroupe l'analyse fonctionnelle, la conception volumique CAO des sous-ensembles et le dossier technique final au format PDF consultable ci-dessous."
-        }
-      ],
-      "deliverables": [
-        {
-          "label": "Rainureuse Triplex — Dossier technique",
-          "url": "https://b37ed6d3-99f2-402b-8670-a3cd51024282.filesusr.com/ugd/a10b79_5f3bafd44b6b4b5f8f06514b57311b61.pdf",
-          "kind": "PDF"
-        },
-        {
-          "label": "Testeur d'ampoule halogène — Dossier technique",
-          "url": "https://b37ed6d3-99f2-402b-8670-a3cd51024282.filesusr.com/ugd/a10b79_3e97d2002f8e4312a143fb4cb70dff6b.pdf",
-          "kind": "PDF"
-        },
-        {
-          "label": "Spin coater — Dossier technique",
-          "url": "https://b37ed6d3-99f2-402b-8670-a3cd51024282.filesusr.com/ugd/a10b79_8ef3db1b44a943f9936d5d366f64df6a.pdf",
-          "kind": "PDF"
-        },
-        {
-          "label": "Roller d'ascenseur (CAO RLR_Roller) — Dossier technique",
-          "url": "https://b37ed6d3-99f2-402b-8670-a3cd51024282.filesusr.com/ugd/a10b79_21efaba4f0df4da796ffeaff505c1a1e.pdf",
-          "kind": "PDF"
-        }
-      ],
+      "blocks": [],
+      "deliverables": [],
       "relatedProjectIds": [
         "fao-topsolid",
         "roboguide"
@@ -566,7 +539,8 @@ export const FALLBACK_DATA = {
       "relatedExperienceIds": [
         "exp-renault",
         "exp-bony"
-      ]
+      ],
+      "titleEn": "Design office — CAD dossiers"
     },
     {
       "id": "fao-topsolid",

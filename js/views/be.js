@@ -5,6 +5,9 @@ import { navigate } from '../router.js';
 const GLYPH = `<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
   <circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="M4 24h6M38 24h6M24 4v6M24 38v6" stroke-dasharray="4 2"/></svg>`;
 
+export const BE_SLUG = 'bureau-detude';
+export const BE_BASE = `#/projets/${BE_SLUG}`;
+
 export function visibleBes(data) {
   return (data.bureauxEtudes || []).filter((b) => b.visible !== false);
 }
@@ -16,15 +19,16 @@ function iconHtml(b) {
   return src ? `<img src="${escapeHtml(src)}" alt="" width="64" height="64" loading="lazy" />` : GLYPH;
 }
 
-export function renderBeView(data, lang, id) {
+export function renderBeView(data, lang, id, project = {}) {
   const en = lang === 'en';
   const list = visibleBes(data);
   const current = list.find((b) => b.id === id);
   return `
     <section class="page-header">
       <div class="container">
-        <h1>${en ? 'Design office projects' : 'Bureaux d’études'}</h1>
-        <p>${en ? 'Each icon opens a project sheet: 3D model, skills gained and the PDF dossier.' : 'Chaque icône ouvre la fiche d’un bureau d’études : maquette 3D, compétences acquises et dossier PDF.'}</p>
+        <a href="#/projets" class="breadcrumb">&larr; ${en ? 'All projects' : 'Tous les projets'}</a>
+        <h1>${escapeHtml(project.title || (en ? 'Design office' : 'Bureaux d’études'))}</h1>
+        <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>
       </div>
     </section>
     <section class="section">
@@ -33,7 +37,7 @@ export function renderBeView(data, lang, id) {
           <ul class="be-rail" role="list">
             ${list.map((b) => `
               <li>
-                <a class="be-icon" href="#/be/${encodeURIComponent(b.id)}" data-be-id="${escapeHtml(b.id)}" ${current && current.id === b.id ? 'aria-current="true"' : ''}>
+                <a class="be-icon" href="${BE_BASE}/${encodeURIComponent(b.id)}" data-be-id="${escapeHtml(b.id)}" ${current && current.id === b.id ? 'aria-current="true"' : ''}>
                   <span class="be-thumb">${iconHtml(b)}</span>
                   <span class="be-label">${escapeHtml(b.code ? `${b.code}` : '')}${b.code ? ' · ' : ''}${escapeHtml(b.title || '')}</span>
                 </a>
@@ -85,8 +89,8 @@ function renderModal(b, list, lang) {
           <h2 id="be-title">${escapeHtml(b.title || '')}</h2>
           <div class="be-nav">
             ${list.length > 1 ? `
-              <a class="be-btn" href="#/be/${encodeURIComponent(prev.id)}" aria-label="${en ? 'Previous project' : 'Projet précédent'}">${chev('M15 5l-7 7 7 7')}</a>
-              <a class="be-btn" href="#/be/${encodeURIComponent(next.id)}" aria-label="${en ? 'Next project' : 'Projet suivant'}">${chev('M9 5l7 7-7 7')}</a>` : ''}
+              <a class="be-btn" href="${BE_BASE}/${encodeURIComponent(prev.id)}" aria-label="${en ? 'Previous project' : 'Projet précédent'}">${chev('M15 5l-7 7 7 7')}</a>
+              <a class="be-btn" href="${BE_BASE}/${encodeURIComponent(next.id)}" aria-label="${en ? 'Next project' : 'Projet suivant'}">${chev('M9 5l7 7-7 7')}</a>` : ''}
             <button type="button" class="be-btn" data-be-close aria-label="${en ? 'Close' : 'Fermer'}">${chev('M6 6l12 12M18 6L6 18')}</button>
           </div>
         </header>
@@ -121,7 +125,7 @@ export function bindBe(route, data, lang) {
   const b = visibleBes(data).find((x) => x.id === route.params.id);
   if (b?.model) ensureModelViewer().catch(() => {});
 
-  const close = () => navigate('/be');
+  const close = () => navigate(`/projets/${BE_SLUG}`);
   modal.querySelectorAll('[data-be-close]').forEach((el) => el.addEventListener('click', close));
   modal.querySelectorAll('[data-be-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
