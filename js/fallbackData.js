@@ -40,10 +40,6 @@ export const FALLBACK_DATA = {
     },
     "glossary": [
       {
-        "fr": "bureau d'étude",
-        "en": "design office"
-      },
-      {
         "fr": "mise en plan",
         "en": "technical drawing"
       },
@@ -114,6 +110,178 @@ export const FALLBACK_DATA = {
       {
         "fr": "cotation",
         "en": "dimensioning and tolerancing"
+      },
+      {
+        "fr": "bureaux d'études",
+        "en": "engineering design projects"
+      },
+      {
+        "fr": "bureaux d’études",
+        "en": "engineering design projects"
+      },
+      {
+        "fr": "bureau d’étude",
+        "en": "engineering design project"
+      },
+      {
+        "fr": "dossier de définition",
+        "en": "definition dossier"
+      },
+      {
+        "fr": "dessin d'ensemble",
+        "en": "assembly drawing"
+      },
+      {
+        "fr": "dessin de définition",
+        "en": "part drawing"
+      },
+      {
+        "fr": "dessins de définition",
+        "en": "part drawings"
+      },
+      {
+        "fr": "écorché",
+        "en": "cutaway view"
+      },
+      {
+        "fr": "éclaté",
+        "en": "exploded view"
+      },
+      {
+        "fr": "nomenclature",
+        "en": "bill of materials"
+      },
+      {
+        "fr": "jeux et ajustements",
+        "en": "fits and clearances"
+      },
+      {
+        "fr": "ajustement",
+        "en": "fit"
+      },
+      {
+        "fr": "schéma cinématique",
+        "en": "kinematic diagram"
+      },
+      {
+        "fr": "cinématique",
+        "en": "kinematics"
+      },
+      {
+        "fr": "conception préliminaire",
+        "en": "preliminary design"
+      },
+      {
+        "fr": "notice de calcul",
+        "en": "calculation sheet"
+      },
+      {
+        "fr": "PDF 3D",
+        "en": "3D PDF"
+      },
+      {
+        "fr": "palier lisse",
+        "en": "plain bearing"
+      },
+      {
+        "fr": "roulement",
+        "en": "bearing"
+      },
+      {
+        "fr": "courroie",
+        "en": "belt"
+      },
+      {
+        "fr": "ressort",
+        "en": "spring"
+      },
+      {
+        "fr": "tournage",
+        "en": "turning"
+      },
+      {
+        "fr": "fraisage",
+        "en": "milling"
+      },
+      {
+        "fr": "vue en coupe",
+        "en": "section view"
+      },
+      {
+        "fr": "coupe",
+        "en": "section view"
+      },
+      {
+        "fr": "compétences acquises",
+        "en": "skills gained"
+      },
+      {
+        "fr": "tuteur",
+        "en": "tutor"
+      },
+      {
+        "fr": "moulage",
+        "en": "casting"
+      },
+      {
+        "fr": "tolérance",
+        "en": "tolerance"
+      },
+      {
+        "fr": "édition dynamique",
+        "en": "dynamic edit"
+      },
+      {
+        "fr": "simulation de cellule",
+        "en": "cell simulation"
+      },
+      {
+        "fr": "programmation robot",
+        "en": "robot programming"
+      },
+      {
+        "fr": "impression 3D",
+        "en": "3D printing"
+      },
+      {
+        "fr": "pièce usinée",
+        "en": "machined part"
+      },
+      {
+        "fr": "arbre",
+        "en": "shaft"
+      },
+      {
+        "fr": "alésage",
+        "en": "bore"
+      },
+      {
+        "fr": "filetage",
+        "en": "thread"
+      },
+      {
+        "fr": "tôlerie",
+        "en": "sheet metal work"
+      },
+      {
+        "fr": "soudure",
+        "en": "welding"
+      },
+      {
+        "fr": "surfaçage",
+        "en": "facing"
+      },
+      {
+        "fr": "perçage",
+        "en": "drilling"
+      },
+      {
+        "fr": "taraudage",
+        "en": "tapping"
+      },
+      {
+        "fr": "bureau d'étude",
+        "en": "engineering design project"
       }
     ],
     "heroTitleEn": "Designing the part, knowing how to make it."
@@ -540,7 +708,7 @@ export const FALLBACK_DATA = {
         "exp-renault",
         "exp-bony"
       ],
-      "titleEn": "Design office — CAD dossiers"
+      "titleEn": "Engineering design projects — CAD dossiers"
     },
     {
       "id": "fao-topsolid",

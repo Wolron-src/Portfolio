@@ -2,6 +2,7 @@
 // 1) API de traduction intégrée au navigateur (Chrome récent, hors ligne) si disponible.
 // 2) Sinon service public MyMemory. Le résultat est une proposition : l'admin la relit, puis la publie.
 let nativeTranslator = null;
+export let lastEngine = '';
 
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
@@ -37,6 +38,18 @@ async function viaNative(text) {
   } catch { return null; }
 }
 
+async function viaWorker(text, glossary) {
+  try {
+    const r = await fetch(new URL('api/translate', document.baseURI), {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text, glossary })
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return typeof j.text === 'string' && j.text ? j.text : null;
+  } catch { return null; }
+}
+
 async function viaMyMemory(text) {
   const chunks = text.match(/[^.!?\n]+[.!?]*\s*|\n+/g) || [text];
   const parts = [];
@@ -65,9 +78,17 @@ export async function translateFrToEn(text, glossary) {
   const out = [];
   for (const para of paras) {
     const { out: protectedText, map } = protect(para, glossary);
-    let tr = await viaNative(protectedText);
-    if (tr == null) tr = await viaMyMemory(protectedText);
+    let tr = await viaWorker(protectedText, glossary);
+    const intact = (x) => x != null && map.every((_, i) => new RegExp(`QZ\\s?${i}\\s?ZQ`, 'i').test(x));
+    if (intact(tr)) lastEngine = 'IA Cloudflare';
+    else {
+      tr = await viaNative(protectedText);
+      if (tr != null) lastEngine = 'traducteur Chrome';
+      else { tr = await viaMyMemory(protectedText); lastEngine = 'MyMemory (basique)'; }
+    }
     out.push(restore(tr, map));
   }
   return out.join('\n\n');
 }
+
+export const getLastEngine = () => lastEngine;

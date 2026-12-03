@@ -2,7 +2,7 @@ import { store } from '../store.js';
 import { escapeHtml, slugify, showToast } from '../utils.js';
 import { renderAdminGraph, bindAdminGraphEvents } from './adminGraph.js';
 import { PRESETS, deriveDark, getPalette, applyPalette } from '../theme.js';
-import { translateFrToEn } from '../translate.js';
+import { translateFrToEn, getLastEngine } from '../translate.js';
 import { renderBeTab, bindBeEvents } from './adminBe.js';
 
 let activeTab = 'general';
@@ -1313,7 +1313,7 @@ function bindTranslation() {
         const out = await translateFrToEn(src.value, store.data?.site?.glossary || []);
         dst.value = out;
         dst.dataset.auto = '1';
-        status.textContent = 'À relire';
+        status.textContent = `À relire · ${getLastEngine()}`;
       } catch (err) {
         status.textContent = err.message || 'Échec de la traduction';
       }

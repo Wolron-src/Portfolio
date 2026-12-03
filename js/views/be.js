@@ -27,7 +27,7 @@ export function renderBeView(data, lang, id, project = {}) {
     <section class="page-header">
       <div class="container">
         <a href="#/projets" class="breadcrumb">&larr; ${en ? 'All projects' : 'Tous les projets'}</a>
-        <h1>${escapeHtml(project.title || (en ? 'Design office' : 'Bureaux d’études'))}</h1>
+        <h1>${escapeHtml(project.title || (en ? 'Engineering design projects' : 'Bureaux d’études'))}</h1>
         <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>
       </div>
     </section>
@@ -42,7 +42,7 @@ export function renderBeView(data, lang, id, project = {}) {
                   <span class="be-label">${escapeHtml(b.code ? `${b.code}` : '')}${b.code ? ' · ' : ''}${escapeHtml(b.title || '')}</span>
                 </a>
               </li>`).join('')}
-          </ul>` : `<p class="empty">${en ? 'No design office project published yet.' : 'Aucun bureau d’études publié pour le moment.'}</p>`}
+          </ul>` : `<p class="empty">${en ? 'No engineering design project published yet.' : 'Aucun bureau d’études publié pour le moment.'}</p>`}
       </div>
     </section>
     <div id="be-modal-root">${current ? renderModal(current, list, lang) : ''}</div>`;
