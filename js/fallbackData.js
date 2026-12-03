@@ -6,16 +6,7 @@ export const FALLBACK_DATA = {
     "subtitle": "BUT GMP · Alternant Ampere Energy",
     "taglineFr": "Étudiant en BUT GMP (IUT de Cachan — Paris-Saclay) · Alternant dessinateur projeteur mécatronicien chez Ampere Energy",
     "taglineEn": "Mechanical & Production Engineering student (IUT de Cachan — Paris-Saclay) · Mechatronics design apprentice at Ampere Energy",
-    "heroTitle": "Concevoir la pièce, savoir la produire.",
-    "heroEyebrow": "BUT GMP — IUT de Cachan · Alternant Ampere Energy",
-    "heroDescriptionFr": "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay) et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026, sur le Powertrain des véhicules électriques.",
-    "heroDescriptionEn": "Mechanical and Production Engineering student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy since September 2026, working on electric vehicle powertrains.",
     "defaultLang": "fr",
-    "featuredIds": [
-      "imprimante-3d-ender-3",
-      "bureau-detude",
-      "roboguide"
-    ],
     "maintenance": {
       "enabled": false,
       "titleFr": "Portfolio en cours de mise à jour",
@@ -284,7 +275,16 @@ export const FALLBACK_DATA = {
         "en": "engineering design project"
       }
     ],
-    "heroTitleEn": "Designing the part, knowing how to make it."
+    "heroTitle": "Concevoir la pièce, savoir la produire.",
+    "heroTitleEn": "Designing the part, knowing how to make it.",
+    "heroEyebrow": "BUT GMP — IUT de Cachan · Alternant Ampere Energy",
+    "heroDescriptionFr": "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay) et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026, sur le Powertrain des véhicules électriques.",
+    "heroDescriptionEn": "Mechanical and Production Engineering student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy since September 2026, working on electric vehicle powertrains.",
+    "featuredIds": [
+      "imprimante-3d-ender-3",
+      "bureau-detude",
+      "roboguide"
+    ]
   },
   "profile": {
     "name": "Grégory Jousse",
@@ -580,18 +580,37 @@ export const FALLBACK_DATA = {
           "headingEn": "New mainboard and firmware: switching to Klipper",
           "src": "",
           "caption": "",
-          "body": "La carte mère d'origine émettait un sifflement électrique très désagréable : le problème est réglé. Le passage sur Klipper apporte aussi un meilleur contrôle des moteurs et une consommation électrique plus faible.",
-          "bodyEn": "The original mainboard produced an unpleasant electrical whine; the problem is now solved. Switching to Klipper also gives better motor control and lower power consumption."
+          "body": "La carte mère avait ce son très désagréable de courant électrique qui circule, ce qui a été réglé.\n\nIl y a un meilleur contrôle des moteurs et également une consommation électrique plus faible.",
+          "bodyEn": "The mainboard made an unpleasant electrical humming sound, which has been fixed.\n\nThere is better motor control and also lower power consumption.",
+          "links": [
+            {
+              "label": "Lien vers le projet Klipper",
+              "labelEn": "Klipper project",
+              "url": "https://www.klipper3d.org/"
+            }
+          ]
         },
         {
           "type": "figure",
           "heading": "Raspberry Pi 3 et écran TFT50",
           "src": "assets/projects/ender-3/TFT50.png",
           "caption": "Écran tactile BigTreeTech TFT50 sous KlipperScreen monté sur l'imprimante",
-          "body": "Le petit écran LCD d'origine, avec sa molette, laisse la place à un écran tactile TFT50.\nLa Raspberry Pi est un ordinateur de la taille d'une carte de crédit : c'est grâce à elle que KlipperScreen pilote l'imprimante depuis l'écran tactile. Elle a aussi permis de mettre l'imprimante sur le réseau de la maison, pour la contrôler à distance depuis un ordinateur, voire un téléphone.",
+          "body": "Remplacement du petit écran LCD d'origine, avec une molette, par un bel écran tactile TFT50.\n\nQuant à la Raspberry Pi, il s'agit d'un ordinateur de la taille d'une carte de crédit : grâce à lui, il a été possible de rajouter KlipperScreen pour contrôler l'imprimante à partir de l'écran tactile.\n\nDe plus, on a pu mettre l'imprimante sur le réseau de la maison, permettant de la contrôler à distance depuis un ordinateur voire un téléphone !",
           "headingEn": "Raspberry Pi 3 and TFT50 screen",
           "captionEn": "BigTreeTech TFT50 touchscreen running KlipperScreen, mounted on the printer",
-          "bodyEn": "The small original LCD screen with its dial has been replaced by a TFT50 touchscreen.\nThe Raspberry Pi is a credit-card-sized computer: it is what lets KlipperScreen drive the printer from the touchscreen. It also put the printer on the home network, so it can be controlled remotely from a computer or even a phone."
+          "bodyEn": "The small original LCD screen with its dial has been replaced by a nice TFT50 touchscreen.\n\nAs for the Raspberry Pi, it is a credit-card-sized computer: thanks to it, KlipperScreen could be added to control the printer from the touchscreen.\n\nIt also made it possible to put the printer on the home network, so it can be controlled remotely from a computer or even a phone!",
+          "links": [
+            {
+              "label": "Lien vers Raspberry Pi",
+              "labelEn": "Raspberry Pi",
+              "url": "https://www.raspberrypi.com/"
+            },
+            {
+              "label": "Lien vers BigTreeTech",
+              "labelEn": "BigTreeTech",
+              "url": "https://bigtree-tech.com/fr"
+            }
+          ]
         },
         {
           "type": "figure",
@@ -608,10 +627,10 @@ export const FALLBACK_DATA = {
           "heading": "BLTouch",
           "src": "assets/projects/ender-3/BL_Touch.png",
           "caption": "Sonde BLTouch montée sur le chariot d'impression",
-          "body": "Le BLTouch est un capteur de nivellement automatique du plateau : il garantit une première couche parfaite à chaque impression. Simple à utiliser et compatible avec de nombreuses imprimantes, il supprime les soucis du nivellement manuel.",
+          "body": "Le BL-Touch est un capteur de nivellement automatique qui transforme l'expérience d'impression 3D.\n\nIl permet un nivellement précis du plateau, garantissant une première couche parfaite à chaque impression.\n\nGrâce à sa simplicité d'utilisation et à sa compatibilité avec de nombreuses imprimantes, il élimine les soucis liés au nivellement manuel.",
           "headingEn": "BLTouch",
           "captionEn": "BLTouch probe mounted on the print head",
-          "bodyEn": "The BLTouch is an automatic bed-levelling sensor: it guarantees a perfect first layer on every print. Easy to use and compatible with many printers, it removes the hassle of manual levelling."
+          "bodyEn": "The BL-Touch is an automatic levelling sensor that transforms the 3D printing experience.\n\nIt allows precise bed levelling, guaranteeing a perfect first layer on every print.\n\nThanks to its ease of use and compatibility with many printers, it removes the hassle of manual levelling."
         },
         {
           "type": "figure",
@@ -619,8 +638,8 @@ export const FALLBACK_DATA = {
           "headingEn": "Belt tensioners",
           "src": "",
           "caption": "",
-          "body": "D'origine, les courroies de l'imprimante sont légèrement détendues, ce qui dégrade sensiblement la qualité d'impression. Une tension correcte est indispensable pour obtenir des impressions nettes et précises : il faut vérifier régulièrement l'état des courroies et les ajuster si le rendu se dégrade.",
-          "bodyEn": "Out of the box, the printer's belts are slightly slack, which noticeably degrades print quality. Correct tension is essential for sharp, accurate prints: check the belts regularly and adjust them whenever the result starts to degrade."
+          "body": "D'origine, les courroies de l'imprimante sont légèrement détendues. Ce problème est particulièrement important car il peut considérablement affecter la qualité d'impression.\n\nUne tension adéquate des courroies est essentielle pour garantir des impressions nettes et précises. Il est donc recommandé de vérifier régulièrement leur état et de les ajuster si nécessaire en cas de dégradation du rendu final.",
+          "bodyEn": "Out of the box, the printer's belts are slightly slack. This is a particularly important issue because it can considerably affect print quality.\n\nProper belt tension is essential for sharp, accurate prints. It is therefore recommended to check their condition regularly and adjust them if needed whenever the final result degrades."
         },
         {
           "type": "model3d",
@@ -630,8 +649,15 @@ export const FALLBACK_DATA = {
           "poster": "",
           "caption": "Modèle interactif « 3D Benchy Boat Free » par Henjo, sur Sketchfab",
           "captionEn": "Interactive model “3D Benchy Boat Free” by Henjo, on Sketchfab",
-          "body": "Après ces modifications, une phase de test est nécessaire pour garantir la qualité des impressions. Quoi de plus emblématique que le Benchy, le petit bateau de référence ?\nCe modèle révèle toutes les erreurs d'impression possibles : sous-extrusion, sur-extrusion, décalage en Z, etc.\nVoici un modèle interactif pour en observer les détails. Je vous invite aussi à visiter le site du projet, avec des explications approfondies et des informations sur les compétitions d'impression les plus rapides.",
-          "bodyEn": "After these modifications, a test phase is needed to make sure print quality is up to standard. What could be more emblematic than the Benchy, the reference little boat?\nThis model reveals every possible printing flaw: under-extrusion, over-extrusion, Z offset and more.\nHere is an interactive model to explore its details. I also encourage you to visit the project website, which has in-depth explanations and information on speed-printing competitions."
+          "body": "Avec les modifications apportées, une phase de test est nécessaire pour garantir la qualité des impressions.\n\nQuoi de plus emblématique pour l'impression 3D que le modèle du Benchy Boat ?\n\nLe Benchy Boat est un modèle qui permet d'identifier toutes les erreurs possibles en impression 3D, telles que la sous-extrusion, la sur-extrusion, le décalage Z, etc.\n\nJe vous propose également un modèle interactif qui permet de visualiser en détail les caractéristiques du Benchy Boat.\n\nJe vous encourage vivement à visiter le site du projet, où vous trouverez des explications approfondies sur les aspects ainsi que des informations sur les compétitions d'impression les plus rapides.",
+          "bodyEn": "With the modifications made, a test phase is needed to guarantee print quality.\n\nWhat could be more emblematic of 3D printing than the Benchy Boat model?\n\nThe Benchy Boat is a model that reveals every possible 3D printing error, such as under-extrusion, over-extrusion, Z offset, and so on.\n\nI also offer an interactive model that lets you explore the Benchy Boat's features in detail.\n\nI strongly encourage you to visit the project website, where you will find in-depth explanations of its features as well as information about the fastest printing competitions.",
+          "links": [
+            {
+              "label": "Lien vers le projet Benchy",
+              "labelEn": "Benchy project",
+              "url": "https://www.3dbenchy.com"
+            }
+          ]
         },
         {
           "type": "checklist",

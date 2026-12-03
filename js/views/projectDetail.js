@@ -1,5 +1,9 @@
 import { escapeHtml, t, splitParagraphs } from '../utils.js';
 
+function renderLinks(block) {
+  return (block.links || []).length ? `<p class="block-links">${block.links.map((l) => `<a class="text-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)} &#8599;</a>`).join(' · ')}</p>` : '';
+}
+
 function renderBlock(block) {
   if (block.type === 'figure') {
     const paragraphs = splitParagraphs(block.body || '');
@@ -7,6 +11,7 @@ function renderBlock(block) {
       <section class="reader-section">
         <h2>${escapeHtml(block.heading || '')}</h2>
         ${paragraphs.length ? `<div class="prose">${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>` : ''}
+        ${renderLinks(block)}
         ${block.src ? `
           <figure class="figure-block">
             <img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.caption || block.heading || '')}" loading="lazy" data-lightbox-src="${escapeHtml(block.src)}" data-lightbox-caption="${escapeHtml(block.caption || '')}" />
@@ -23,6 +28,7 @@ function renderBlock(block) {
       <section class="reader-section">
         <h2>${escapeHtml(block.heading || '')}</h2>
         ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        ${renderLinks(block)}
         ${/sketchfab\.com|skfb\.ly/i.test(block.src || '') ? (() => {
           const uid = (String(block.src).match(/([0-9a-f]{32})(?:[/?#]|$)/i) || [])[1];
           const open = `<a class="btn btn-secondary" href="${escapeHtml(block.src)}" target="_blank" rel="noopener noreferrer">Sketchfab &#8599;</a>`;
