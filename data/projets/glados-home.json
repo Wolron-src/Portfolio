@@ -246,9 +246,7 @@
     "imprimante-3d-ender-3",
     "roboguide"
   ],
-  "relatedEducationIds": [
-    "edu-sti2d"
-  ],
+  "relatedEducationIds": [],
   "relatedExperienceIds": [],
   "categoryEn": "Robotics & Home automation",
   "statusEn": "In progress",
