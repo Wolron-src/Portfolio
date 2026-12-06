@@ -12,7 +12,11 @@
   "summaryFr": "Projets d'implantation et de trajectoires de cellules robotisées sous FANUC ROBOGUIDE, avec intégration de vidéos de simulation (MP4 / WebM) et documents PDF / Word.",
   "summaryEn": "Robotic workcell simulation projects in FANUC ROBOGUIDE with embedded simulation videos (MP4 / WebM) and PDF / Word deliverables.",
   "tags": [
-    "Roboguide"
+    "Roboguide",
+    "SolidWorks",
+    "PowerPoint",
+    "Excel",
+    "Word"
   ],
   "specs": [
     {
