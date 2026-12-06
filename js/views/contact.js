@@ -5,6 +5,7 @@ export function renderContactView(data, lang) {
   return `
     <section class="page-header">
       <div class="container">
+        <p class="page-eyebrow">${lang === 'en' ? 'Work-study · Internship · Questions' : 'Alternance · Stage · Questions'}</p>
         <h1>Contact</h1>
         <p>${escapeHtml(t(lang, contact.introFr, contact.introEn))}</p>
       </div>
@@ -14,7 +15,7 @@ export function renderContactView(data, lang) {
       <div class="container">
         <div class="grid-2">
           <div class="panel" style="display:grid;gap:14px;align-content:start;">
-            <h2 style="margin:0;font-size:1.2rem;">${lang === 'en' ? 'Direct channels' : 'Coordonnées directes'}</h2>
+            <h2 class="panel-title">${lang === 'en' ? 'Direct channels' : 'Coordonnées directes'}</h2>
 
             <div class="resource-item">
               <div>
@@ -43,6 +44,14 @@ export function renderContactView(data, lang) {
               </div>
             ` : ''}
 
+            <div class="resource-item" data-cv>
+              <div>
+                <div class="meta-line">${lang === 'en' ? 'Résumé' : 'CV'}</div>
+                <strong>${lang === 'en' ? 'Résumé (PDF)' : 'Mon CV (PDF)'}</strong>
+              </div>
+              <a href="assets/cv/CV-Gregory-Jousse.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">${lang === 'en' ? 'Download' : 'Télécharger'}</a>
+            </div>
+
             ${contact.github ? `
               <div class="resource-item">
                 <div>
@@ -57,7 +66,7 @@ export function renderContactView(data, lang) {
           </div>
 
           <div class="panel">
-            <h2 style="margin:0 0 8px;font-size:1.2rem;">${lang === 'en' ? 'Send a message' : 'Préparer un message'}</h2>
+            <h2 class="panel-title" style="margin-bottom:8px;">${lang === 'en' ? 'Send a message' : 'Préparer un message'}</h2>
             <p style="margin:0 0 16px;color:var(--ink-secondary);font-size:0.92rem;">
               ${lang === 'en'
                 ? 'Compose your message below to open it pre-filled in your mail application.'

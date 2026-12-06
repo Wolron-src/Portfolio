@@ -22,6 +22,7 @@ export function renderProjectsView(data, lang, query = {}) {
   return `
     <section class="page-header">
       <div class="container">
+        <p class="page-eyebrow">${lang === 'en' ? 'Technical dossiers' : 'Dossiers techniques'}</p>
         <h1>${lang === 'en' ? 'Projects' : 'Projets'}</h1>
         <p>
           ${lang === 'en'

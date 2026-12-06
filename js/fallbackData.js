@@ -618,7 +618,7 @@ export const FALLBACK_DATA = {
           "type": "figure",
           "heading": "Changement de la carte mère et du firmware : passage sur Klipper",
           "headingEn": "New mainboard and firmware: switching to Klipper",
-          "src": "",
+          "src": "assets/projects/ender-3/carte-mere-klipper.jpg",
           "caption": "",
           "body": "La carte mère avait ce son très désagréable de courant électrique qui circule, ce qui a été réglé.\n\nIl y a un meilleur contrôle des moteurs et également une consommation électrique plus faible.",
           "bodyEn": "The mainboard made an unpleasant electrical humming sound, which has been fixed.\n\nThere is better motor control and also lower power consumption.",
@@ -676,7 +676,7 @@ export const FALLBACK_DATA = {
           "type": "figure",
           "heading": "Tendeurs de courroie",
           "headingEn": "Belt tensioners",
-          "src": "",
+          "src": "assets/projects/ender-3/tendeurs-courroie.jpg",
           "caption": "",
           "body": "D'origine, les courroies de l'imprimante sont légèrement détendues. Ce problème est particulièrement important car il peut considérablement affecter la qualité d'impression.\n\nUne tension adéquate des courroies est essentielle pour garantir des impressions nettes et précises. Il est donc recommandé de vérifier régulièrement leur état et de les ajuster si nécessaire en cas de dégradation du rendu final.",
           "bodyEn": "Out of the box, the printer's belts are slightly slack. This is a particularly important issue because it can considerably affect print quality.\n\nProper belt tension is essential for sharp, accurate prints. It is therefore recommended to check their condition regularly and adjust them if needed whenever the final result degrades."
@@ -864,7 +864,7 @@ export const FALLBACK_DATA = {
       "status": "Académique",
       "featured": true,
       "visible": true,
-      "coverImage": "",
+      "coverImage": "assets/projects/fao-topsolid/cover.jpg",
       "coverCaption": "",
       "summaryFr": "Programmation FAO sous TopSolid sur tours et fraiseuses à commande numérique (Siemens, Fagor, Haas), dont un travail notable sur tour à broche motorisée (2.5 axes).",
       "summaryEn": "CAM programming in TopSolid for CNC lathes and mills (Siemens, Fagor, Haas), including a notable 2.5-axis live-tooling lathe project.",
@@ -921,8 +921,8 @@ export const FALLBACK_DATA = {
           "type": "subproject",
           "heading": "Tour à broche motorisée (2.5 axes)",
           "description": "Programmation d'une gamme combinée tournage + outils tournants motorisés sous TopSolid. Espace prévu pour ajouter vos captures d'écran TopSolid, vidéos de simulation et fichiers gammes depuis l'Admin.",
-          "videoUrl": "",
-          "image": "",
+          "videoUrl": "assets/projects/fao-topsolid/tour-broche-motorisee.mp4",
+          "image": "assets/projects/fao-topsolid/tour-broche-motorisee.jpg",
           "caption": "",
           "files": [],
           "headingEn": "Live-tooling lathe (2.5 axes)",
@@ -953,7 +953,7 @@ export const FALLBACK_DATA = {
       "status": "Académique",
       "featured": false,
       "visible": true,
-      "coverImage": "",
+      "coverImage": "assets/projects/roboguide/cover.jpg",
       "coverCaption": "",
       "summaryFr": "Projets d'implantation et de trajectoires de cellules robotisées sous FANUC ROBOGUIDE, avec intégration de vidéos de simulation (MP4 / WebM) et documents PDF / Word.",
       "summaryEn": "Robotic workcell simulation projects in FANUC ROBOGUIDE with embedded simulation videos (MP4 / WebM) and PDF / Word deliverables.",
@@ -985,8 +985,8 @@ export const FALLBACK_DATA = {
           "type": "subproject",
           "heading": "Cellule robotisée — Projet 01 (à compléter)",
           "description": "Ajoutez ici la description de votre cellule Roboguide, sa vidéo MP4/WebM exportée et ses pièces jointes PDF ou Word via l'éditeur Admin.",
-          "videoUrl": "",
-          "image": "",
+          "videoUrl": "assets/projects/roboguide/cellule-projet-01.mp4",
+          "image": "assets/projects/roboguide/cellule-projet-01.jpg",
           "caption": "",
           "files": [],
           "headingEn": "Robotic cell — Project 01 (coming soon)",
@@ -1272,7 +1272,7 @@ export const FALLBACK_DATA = {
       "status": "En cours",
       "featured": false,
       "visible": true,
-      "coverImage": "",
+      "coverImage": "assets/projects/sim-racing/cover.jpg",
       "coverCaption": "",
       "summaryFr": "Un projet qui évolue avec moi : d'abord un convertisseur GIMX (Raspberry Pi, Pro Micro, adaptateur UART) pour utiliser mon volant sur console, puis la conception d'un levier de vitesse dédié.",
       "summaryEn": "A project that grows with me: first a GIMX adapter (Raspberry Pi, Pro Micro, UART converter) to use my wheel on a console, then the design of a dedicated gear shifter.",
@@ -1315,8 +1315,8 @@ export const FALLBACK_DATA = {
           "headingEn": "Step 1 — GIMX adapter (my first project)",
           "description": "Mon premier vrai projet technique : faire fonctionner mon volant Logitech G923 sur une console de jeu qui ne le reconnaissait pas. Pour cela, j'ai utilisé GIMX, un logiciel libre qui traduit les commandes d'un périphérique (volant, pédalier) en commandes de manette que la console comprend.\n\nLe montage repose sur trois éléments : un Raspberry Pi 3 sous Raspbian qui fait tourner GIMX et lit le volant en USB, un adaptateur USB-UART qui transmet les commandes en liaison série, et une carte Pro Micro (microcontrôleur ATmega32U4) flashée avec le firmware GIMX, branchée sur la console où elle se présente comme une manette.\n\nJ'ai volontairement choisi une Pro Micro en USB-C plutôt qu'en mini-USB : un projet qui fonctionne, c'est bien, mais un projet qui pense à son utilisateur et à ses ressources, c'est mieux. Un connecteur réversible, plus robuste, et un câble que l'on a déjà tous chez soi.",
           "descriptionEn": "My first real technical project: making my Logitech G923 steering wheel work on a game console that did not recognise it. To do this, I used GIMX, open-source software that translates the inputs of a device (wheel, pedals) into controller inputs the console understands.\n\nThe setup relies on three parts: a Raspberry Pi 3 running Raspbian, which runs GIMX and reads the wheel over USB; a USB-UART adapter, which sends the commands over a serial link; and a Pro Micro board (ATmega32U4 microcontroller) flashed with the GIMX firmware, plugged into the console where it shows up as a controller.\n\nI deliberately chose a USB-C Pro Micro rather than a mini-USB one: a project that works is good, but a project that thinks about its user and its resources is better. A reversible, sturdier connector, and a cable everyone already has at home.",
-          "videoUrl": "",
-          "image": "",
+          "videoUrl": "assets/projects/sim-racing/gimx-demo.mp4",
+          "image": "assets/projects/sim-racing/gimx-montage.jpg",
           "caption": "",
           "files": []
         },
@@ -1372,8 +1372,8 @@ export const FALLBACK_DATA = {
           "headingEn": "Step 2 — Mechanical gear shifter (in progress)",
           "description": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
           "descriptionEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter.",
-          "videoUrl": "",
-          "image": "",
+          "videoUrl": "assets/projects/sim-racing/levier-vitesse.mp4",
+          "image": "assets/projects/sim-racing/levier-vitesse.jpg",
           "caption": "",
           "files": []
         }
@@ -1433,7 +1433,7 @@ export const FALLBACK_DATA = {
       "icon": "assets/uploads/be1-triplex-icon.png",
       "poster": "assets/uploads/be1-triplex-poster.png",
       "model": "",
-      "video": "",
+      "video": "assets/uploads/be1-triplex.mp4",
       "pdf": "assets/uploads/be1-triplex.pdf",
       "visible": true
     },
@@ -1466,7 +1466,7 @@ export const FALLBACK_DATA = {
       "icon": "assets/uploads/be2-testeur-ampoule-icon.png",
       "poster": "assets/uploads/be2-testeur-ampoule-poster.png",
       "model": "",
-      "video": "",
+      "video": "assets/uploads/be2-testeur-ampoule.mp4",
       "pdf": "assets/uploads/be2-testeur-ampoule.pdf",
       "visible": true
     },
@@ -1499,7 +1499,7 @@ export const FALLBACK_DATA = {
       "icon": "assets/uploads/be3-spin-coater-icon.png",
       "poster": "assets/uploads/be3-spin-coater-poster.png",
       "model": "",
-      "video": "",
+      "video": "assets/uploads/be3-spin-coater.mp4",
       "pdf": "assets/uploads/be3-spin-coater.pdf",
       "visible": true
     },
@@ -1532,7 +1532,7 @@ export const FALLBACK_DATA = {
       "icon": "assets/uploads/be4-roller-ascenseur-icon.png",
       "poster": "assets/uploads/be4-roller-ascenseur-poster.png",
       "model": "",
-      "video": "",
+      "video": "assets/uploads/be4-roller-ascenseur.mp4",
       "pdf": "assets/uploads/be4-roller-ascenseur.pdf",
       "visible": true
     },
@@ -1565,7 +1565,7 @@ export const FALLBACK_DATA = {
       "icon": "assets/uploads/be5-boite-vitesses-icon.png",
       "poster": "assets/uploads/be5-boite-vitesses-poster.png",
       "model": "",
-      "video": "",
+      "video": "assets/uploads/be1-boite-vitesses.mp4",
       "pdf": "assets/uploads/be1-boite-vitesses.pdf",
       "visible": true
     }
@@ -1584,7 +1584,7 @@ export const FALLBACK_DATA = {
         "axesEn": "X · Y · Z + B · C (trunnion table)",
         "description": "Usinage de pièces complexes en une seule prise grâce aux deux axes rotatifs de la table.",
         "descriptionEn": "Machining complex parts in a single setup thanks to the table's two rotary axes.",
-        "image": ""
+        "image": "assets/atelier/haas-umc500.jpg"
       },
       {
         "id": "haas-3axes",
@@ -1596,7 +1596,7 @@ export const FALLBACK_DATA = {
         "axes": "X · Y · Z",
         "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
         "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
-        "image": ""
+        "image": "assets/atelier/haas-3axes.jpg"
       },
       {
         "id": "somab",
@@ -1608,7 +1608,7 @@ export const FALLBACK_DATA = {
         "axes": "X · Z",
         "description": "Tournage de pièces de révolution, programmé en conversationnel au pied de la machine.",
         "descriptionEn": "Turning of rotational parts, programmed conversationally at the machine.",
-        "image": ""
+        "image": "assets/atelier/somab.jpg"
       },
       {
         "id": "diam300",
@@ -1619,7 +1619,7 @@ export const FALLBACK_DATA = {
         "axes": "X · Z",
         "description": "Tournage, programmé en conversationnel au pied de la machine.",
         "descriptionEn": "Turning, programmed conversationally at the machine.",
-        "image": ""
+        "image": "assets/atelier/diam300.jpg"
       },
       {
         "id": "jade500",
@@ -1628,7 +1628,7 @@ export const FALLBACK_DATA = {
         "dcn": "",
         "axes": "",
         "description": "",
-        "image": ""
+        "image": "assets/atelier/jade500.jpg"
       }
     ],
     "skills": [
@@ -1792,7 +1792,7 @@ export const FALLBACK_DATA = {
           "count": "× 2",
           "description": "Palpage de points sur la pièce pour reconstruire les surfaces et contrôler les cotes et les tolérances géométriques.",
           "descriptionEn": "Probing points on the part to rebuild its surfaces and check dimensions and geometric tolerances.",
-          "image": ""
+          "image": "assets/atelier/mmt.jpg"
         },
         {
           "id": "marbre",
@@ -1801,7 +1801,7 @@ export const FALLBACK_DATA = {
           "count": "",
           "description": "Le marbre sert de surface de référence ; le comparateur mesure les écarts : planéité, parallélisme, hauteurs, faux-rond.",
           "descriptionEn": "The surface plate is the reference plane; the dial indicator measures deviations: flatness, parallelism, heights, runout.",
-          "image": ""
+          "image": "assets/atelier/marbre.jpg"
         },
         {
           "id": "sinus",
@@ -1810,7 +1810,7 @@ export const FALLBACK_DATA = {
           "count": "",
           "description": "Contrôle précis des angles et des cônes à l'aide de cales étalons.",
           "descriptionEn": "Accurate inspection of angles and tapers using gauge blocks.",
-          "image": ""
+          "image": "assets/atelier/sinus.jpg"
         },
         {
           "id": "scanner3d",
@@ -1819,7 +1819,7 @@ export const FALLBACK_DATA = {
           "count": "",
           "description": "Numérisation de la pièce en nuage de points, comparé au modèle CAO pour visualiser les écarts sur toute la surface.",
           "descriptionEn": "Digitising the part into a point cloud, compared with the CAD model to visualise deviations across the whole surface.",
-          "image": ""
+          "image": "assets/atelier/scanner3d.jpg"
         }
       ]
     }

@@ -1,4 +1,4 @@
-import { escapeHtml, t, renderProjectThumb } from '../utils.js';
+import { escapeHtml, t, renderProjectThumb, sectionCounter } from '../utils.js';
 import { mountCarousel, carouselControls } from '../carousel.js';
 
 function getFeaturedProjects(data) {
@@ -15,6 +15,7 @@ function getFeaturedProjects(data) {
 
 export function renderHomeView(data, lang) {
   const featured = getFeaturedProjects(data);
+  const num = sectionCounter();
   const latestExp = (data.experiences || [])[0];
   const latestEdu = (data.education || [])[0];
 
@@ -28,13 +29,13 @@ export function renderHomeView(data, lang) {
             <p class="hero-desc">${escapeHtml(t(lang, data.site?.heroDescriptionFr, data.site?.heroDescriptionEn))}</p>
             <div class="hero-actions">
               <a href="#/projets" class="btn btn-primary">${lang === 'en' ? 'See my projects' : 'Voir mes projets'}</a>
-              <a href="#/parcours" class="btn btn-secondary">${lang === 'en' ? 'About me' : 'À propos de moi'}</a>
+              <a href="#/parcours" class="btn btn-secondary">${lang === 'en' ? 'My background' : 'Mon parcours'}</a>
+              <a href="assets/cv/CV-Gregory-Jousse.pdf" class="btn btn-ghost" data-cv target="_blank" rel="noopener">${lang === 'en' ? 'Résumé (PDF)' : 'Mon CV (PDF)'}</a>
               <a href="#/contact" class="btn btn-ghost">${lang === 'en' ? 'Contact' : 'Me contacter'}</a>
             </div>
           </div>
           <figure class="hero-photo">
-            <img src="${escapeHtml(data.site?.heroPhoto || 'assets/photo-profil.jpg')}" alt="${escapeHtml(data.profile?.name || 'Grégory Jousse')}" onerror="this.remove()" />
-            <figcaption class="hero-photo-empty">${lang === 'en' ? 'Photo' : 'Photo'}</figcaption>
+            <img src="${escapeHtml(data.site?.heroPhoto || 'assets/photo-profil.jpg')}" alt="${escapeHtml(data.profile?.name || 'Grégory Jousse')}" onerror="this.closest('figure').remove()" />
           </figure>
         </div>
       </div>
@@ -43,7 +44,7 @@ export function renderHomeView(data, lang) {
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>${lang === 'en' ? 'Featured projects' : 'Sélection de projets mis en avant'}</h2>
+          <h2>${num()}${lang === 'en' ? 'Featured projects' : 'Projets mis en avant'}</h2>
           <a href="#/projets" class="text-link">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}</a>
         </div>
 
@@ -81,10 +82,10 @@ export function renderHomeView(data, lang) {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-band">
       <div class="container">
         <div class="section-head">
-          <h2>${lang === 'en' ? 'Current position & Education' : 'Situation actuelle & Formation'}</h2>
+          <h2>${num()}${lang === 'en' ? 'Current position & Education' : 'Situation actuelle & Formation'}</h2>
           <a href="#/parcours" class="text-link">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}</a>
         </div>
 

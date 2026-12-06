@@ -12,7 +12,7 @@
       "axesEn": "X · Y · Z + B · C (trunnion table)",
       "description": "Usinage de pièces complexes en une seule prise grâce aux deux axes rotatifs de la table.",
       "descriptionEn": "Machining complex parts in a single setup thanks to the table's two rotary axes.",
-      "image": ""
+      "image": "assets/atelier/haas-umc500.jpg"
     },
     {
       "id": "haas-3axes",
@@ -24,7 +24,7 @@
       "axes": "X · Y · Z",
       "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
       "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
-      "image": ""
+      "image": "assets/atelier/haas-3axes.jpg"
     },
     {
       "id": "somab",
@@ -36,7 +36,7 @@
       "axes": "X · Z",
       "description": "Tournage de pièces de révolution, programmé en conversationnel au pied de la machine.",
       "descriptionEn": "Turning of rotational parts, programmed conversationally at the machine.",
-      "image": ""
+      "image": "assets/atelier/somab.jpg"
     },
     {
       "id": "diam300",
@@ -47,7 +47,7 @@
       "axes": "X · Z",
       "description": "Tournage, programmé en conversationnel au pied de la machine.",
       "descriptionEn": "Turning, programmed conversationally at the machine.",
-      "image": ""
+      "image": "assets/atelier/diam300.jpg"
     },
     {
       "id": "jade500",
@@ -56,7 +56,7 @@
       "dcn": "",
       "axes": "",
       "description": "",
-      "image": ""
+      "image": "assets/atelier/jade500.jpg"
     }
   ],
   "skills": [
@@ -220,7 +220,7 @@
         "count": "× 2",
         "description": "Palpage de points sur la pièce pour reconstruire les surfaces et contrôler les cotes et les tolérances géométriques.",
         "descriptionEn": "Probing points on the part to rebuild its surfaces and check dimensions and geometric tolerances.",
-        "image": ""
+        "image": "assets/atelier/mmt.jpg"
       },
       {
         "id": "marbre",
@@ -229,7 +229,7 @@
         "count": "",
         "description": "Le marbre sert de surface de référence ; le comparateur mesure les écarts : planéité, parallélisme, hauteurs, faux-rond.",
         "descriptionEn": "The surface plate is the reference plane; the dial indicator measures deviations: flatness, parallelism, heights, runout.",
-        "image": ""
+        "image": "assets/atelier/marbre.jpg"
       },
       {
         "id": "sinus",
@@ -238,7 +238,7 @@
         "count": "",
         "description": "Contrôle précis des angles et des cônes à l'aide de cales étalons.",
         "descriptionEn": "Accurate inspection of angles and tapers using gauge blocks.",
-        "image": ""
+        "image": "assets/atelier/sinus.jpg"
       },
       {
         "id": "scanner3d",
@@ -247,7 +247,7 @@
         "count": "",
         "description": "Numérisation de la pièce en nuage de points, comparé au modèle CAO pour visualiser les écarts sur toute la surface.",
         "descriptionEn": "Digitising the part into a point cloud, compared with the CAD model to visualise deviations across the whole surface.",
-        "image": ""
+        "image": "assets/atelier/scanner3d.jpg"
       }
     ]
   }

@@ -17,27 +17,36 @@ import { renderMaintenanceView } from './views/maintenance.js';
 import { renderAdminView, bindAdminEvents } from './views/admin.js';
 
 const THEME_KEY = 'gj_theme';
-let currentTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+// Thème : choix enregistré du visiteur, sinon réglage clair/sombre du système (voir aussi js/theme-init.js).
+const savedTheme = () => { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } };
+const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+let currentTheme = ['dark', 'light'].includes(savedTheme()) ? savedTheme() : (systemDark?.matches ? 'dark' : 'light');
+systemDark?.addEventListener?.('change', (e) => { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light'); });
 
-function applyTheme(theme) {
+const ICON_SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const ICON_MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+function applyTheme(theme, persist = false) {
   currentTheme = theme === 'dark' ? 'dark' : 'light';
   if (currentTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   } else {
     document.documentElement.removeAttribute('data-theme');
   }
-  try {
-    localStorage.setItem(THEME_KEY, currentTheme);
-  } catch (_) {}
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, currentTheme); } catch (_) {}
+  }
 
   applyPalette(store.viewData?.site, currentTheme);
   const btn = document.getElementById('theme-toggle');
   if (btn) {
-    if (store.lang === 'en') {
-      btn.textContent = currentTheme === 'dark' ? 'Light' : 'Dark';
-    } else {
-      btn.textContent = currentTheme === 'dark' ? 'Clair' : 'Sombre';
-    }
+    const en = store.lang === 'en';
+    const label = currentTheme === 'dark'
+      ? (en ? 'Switch to light theme' : 'Passer en thème clair')
+      : (en ? 'Switch to dark theme' : 'Passer en thème sombre');
+    btn.innerHTML = currentTheme === 'dark' ? ICON_SUN : ICON_MOON;
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
   }
 }
 
@@ -56,13 +65,16 @@ function updateChrome(data, lang, routeName) {
   }
   if (footerBrand) footerBrand.textContent = data.site?.brand || 'Grégory Jousse';
   if (footerTagline) footerTagline.textContent = t(lang, data.site?.taglineFr, data.site?.taglineEn);
-  if (langBtn) langBtn.textContent = lang.toUpperCase();
+  if (langBtn) {
+    langBtn.innerHTML = ['fr', 'en'].map((l) => `<span class="lang-opt${l === lang ? ' is-on' : ''}">${l.toUpperCase()}</span>`).join('');
+    langBtn.setAttribute('aria-label', lang === 'en' ? 'Passer le site en français' : 'Switch the site to English');
+  }
 
   const labels = {
     home: lang === 'en' ? 'Home' : 'Accueil',
     projects: lang === 'en' ? 'Projects' : 'Projets',
     atelier: lang === 'en' ? 'Workshop' : 'Atelier',
-    about: lang === 'en' ? 'About' : 'À propos',
+    about: lang === 'en' ? 'Background' : 'Parcours',
     contact: 'Contact'
   };
   // Libellés et attributs fixes de l'interface (en-tête, menu mobile, visionneuse)
@@ -71,7 +83,7 @@ function updateChrome(data, lang, routeName) {
     ['.brand', 'aria-label', en ? 'Grégory Jousse home page' : 'Accueil Grégory Jousse'],
     ['.nav-desktop', 'aria-label', en ? 'Main navigation' : 'Navigation principale'],
     ['#lang-toggle', 'title', en ? 'Passer en français' : 'Switch to English'],
-    ['#theme-toggle', 'title', en ? 'Change theme' : 'Changer de thème'],
+    ['#cv-link', 'aria-label', en ? 'Download my résumé (PDF)' : 'Télécharger mon CV (PDF)'],
     ['#mobile-menu-btn', 'text', 'Menu'],
     ['.mobile-panel', 'aria-label', en ? 'Mobile menu' : 'Menu mobile'],
     ['.mobile-panel-head strong', 'text', 'Navigation'],
@@ -83,6 +95,17 @@ function updateChrome(data, lang, routeName) {
   ui.forEach(([sel, attr, val]) => document.querySelectorAll(sel).forEach((el) => {
     if (attr === 'text') el.textContent = val; else el.setAttribute(attr, val);
   }));
+  // Pied de page : coordonnées directes
+  const social = document.getElementById('footer-social');
+  if (social) {
+    const c = data.contact || {};
+    social.innerHTML = [
+      c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : '',
+      c.linkedin ? `<a href="${c.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : '',
+      `<a href="assets/cv/CV-Gregory-Jousse.pdf" target="_blank" rel="noopener" data-cv>${en ? 'Résumé (PDF)' : 'CV (PDF)'}</a>`,
+    ].filter(Boolean).join('');
+  }
+
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
     if (!metaDesc.dataset.fr) metaDesc.dataset.fr = metaDesc.content;
@@ -195,6 +218,28 @@ function loadModelViewerIfNeeded() {
   if (document.querySelector('model-viewer')) ensureModelViewer().catch(() => {});
 }
 
+let lastPath = null;
+const BRAND = 'Grégory Jousse';
+function pageTitle(routeName, data, route, lang, isBePage) {
+  const en = lang === 'en';
+  const find = (slug) => (data.projects || []).find((p) => (p.slug || p.id) === slug);
+  const names = {
+    projects: en ? 'Projects' : 'Projets',
+    atelier: en ? 'Workshop' : 'Atelier',
+    about: en ? 'Background' : 'Parcours',
+    contact: 'Contact',
+    admin: 'Administration',
+    maintenance: en ? 'Maintenance' : 'Maintenance',
+  };
+  let name = names[routeName];
+  if (routeName === 'projectDetail') {
+    const p = find(route.params.slug);
+    const be = isBePage && route.params.sub ? (data.bureauxEtudes || []).find((b) => b.id === route.params.sub) : null;
+    name = be ? `${be.code ? be.code + ' · ' : ''}${be.title}` : (p ? p.title : (en ? 'Project not found' : 'Projet introuvable'));
+  }
+  return name ? `${name} — ${BRAND}` : `${BRAND} — Portfolio`;
+}
+
 function render() {
   const app = document.getElementById('app');
   if (!app || !store.viewData) return;
@@ -255,6 +300,16 @@ function render() {
   app.innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'instant' });
   document.documentElement.lang = lang;
+  document.title = pageTitle(effectiveRoute, data, route, lang, isBePage);
+  // Après un changement de page (pas au premier affichage ni au changement de langue),
+  // le focus va au titre : clavier et lecteurs d'écran repartent du nouveau contenu.
+  // Les filtres (?q=, ?skill=) et la fenêtre d'un BE ne comptent pas comme un changement de page.
+  const path = isBePage ? `#/projets/${BE_SLUG}` : location.hash.split('?')[0];
+  if (lastPath !== null && path !== lastPath) {
+    const h1 = app.querySelector('h1');
+    if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  }
+  lastPath = path;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountFeaturedCarousel();
   if (effectiveRoute === 'atelier') bindAtelier();
@@ -295,7 +350,7 @@ function setupShell() {
   });
 
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
   });
 
   document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
@@ -317,6 +372,9 @@ function setupShell() {
 
 (async function bootstrap() {
   setupShell();
+  fetch('assets/cv/CV-Gregory-Jousse.pdf', { method: 'HEAD', cache: 'no-store' })
+    .then((r) => { if (r.ok && !/html/.test(r.headers.get('content-type') || '')) document.documentElement.classList.add('has-cv'); })
+    .catch(() => {});
   await store.init();
   window.addEventListener('hashchange', render);
   render();

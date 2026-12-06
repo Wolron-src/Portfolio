@@ -37,7 +37,7 @@ function renderBlock(block, lang) {
         ${renderLinks(block)}
         ${block.src ? `
           <figure class="figure-block">
-            <img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.caption || block.heading || '')}" loading="lazy" data-lightbox-src="${escapeHtml(block.src)}" data-lightbox-caption="${escapeHtml(block.caption || '')}" />
+            <img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.caption || block.heading || '')}" loading="lazy" data-lightbox-src="${escapeHtml(block.src)}" data-lightbox-caption="${escapeHtml(block.caption || '')}" onerror="this.closest('figure').remove()" />
             ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
           </figure>
         ` : ''}
@@ -98,7 +98,7 @@ function renderBlock(block, lang) {
           ${block.videoUrl ? `
             <figure class="figure-block">
               <video controls preload="metadata" playsinline>
-                <source src="${escapeHtml(block.videoUrl)}" />
+                <source src="${escapeHtml(block.videoUrl)}" onerror="this.closest('figure').remove()" />
               </video>
               ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
             </figure>
@@ -106,7 +106,7 @@ function renderBlock(block, lang) {
 
           ${block.image ? `
             <figure class="figure-block">
-              <img src="${escapeHtml(block.image)}" alt="${escapeHtml(block.caption || block.heading || '')}" loading="lazy" data-lightbox-src="${escapeHtml(block.image)}" data-lightbox-caption="${escapeHtml(block.caption || '')}" />
+              <img src="${escapeHtml(block.image)}" alt="${escapeHtml(block.caption || block.heading || '')}" loading="lazy" data-lightbox-src="${escapeHtml(block.image)}" data-lightbox-caption="${escapeHtml(block.caption || '')}" onerror="this.closest('figure').remove()" />
               ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}
             </figure>
           ` : ''}
@@ -137,7 +137,7 @@ function renderBlock(block, lang) {
         <div class="grid-2">
           ${images.map((img) => `
             <figure class="figure-block" style="margin:0;">
-              <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || '')}" loading="lazy" data-lightbox-src="${escapeHtml(img.src)}" data-lightbox-caption="${escapeHtml(img.caption || '')}" />
+              <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || '')}" loading="lazy" data-lightbox-src="${escapeHtml(img.src)}" data-lightbox-caption="${escapeHtml(img.caption || '')}" onerror="this.closest('figure').remove()" />
               ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ''}
             </figure>
           `).join('')}
@@ -238,7 +238,7 @@ export function renderProjectDetailView(data, lang, slug) {
 
       ${project.coverImage ? `
         <figure class="figure-block" style="margin-top:0;">
-          <img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.coverCaption || project.title)}" data-lightbox-src="${escapeHtml(project.coverImage)}" data-lightbox-caption="${escapeHtml(project.coverCaption || project.title)}" />
+          <img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.coverCaption || project.title)}" data-lightbox-src="${escapeHtml(project.coverImage)}" data-lightbox-caption="${escapeHtml(project.coverCaption || project.title)}" onerror="this.closest('figure').remove()" />
           ${project.coverCaption ? `<figcaption>${escapeHtml(project.coverCaption)}</figcaption>` : ''}
         </figure>
       ` : ''}

@@ -1,9 +1,10 @@
-import { escapeHtml, t, CATEGORY_EN } from '../utils.js';
+import { escapeHtml, t, CATEGORY_EN, sectionCounter } from '../utils.js';
 
 export function renderAboutView(data, lang) {
   const en = lang === 'en';
   const profile = data.profile || {};
   const projectsById = Object.fromEntries((data.projects || []).map((p) => [p.id, p]));
+  const num = sectionCounter();
   const bios = en && profile.bioEn?.length ? profile.bioEn : (profile.bioFr || []);
 
   const skillGroups = {};
@@ -66,7 +67,8 @@ export function renderAboutView(data, lang) {
   return `
     <section class="page-header">
       <div class="container">
-        <h1>${en ? 'About me' : 'À propos de moi'}</h1>
+        <p class="page-eyebrow">${en ? 'Education · Experience' : 'Formation · Expériences'}</p>
+        <h1>${en ? 'Background' : 'Parcours'}</h1>
         <p>${escapeHtml(t(lang, profile.roleFr, profile.roleEn))} — ${escapeHtml(profile.school || '')}</p>
       </div>
     </section>
@@ -75,7 +77,7 @@ export function renderAboutView(data, lang) {
       <div class="container">
         <div class="panel">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-            <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(profile.name || 'Grégory Jousse')}</h2>
+            <h2 class="panel-title">${escapeHtml(profile.name || 'Grégory Jousse')}</h2>
             <span class="meta-line">${escapeHtml(t(lang, profile.availabilityFr, profile.availabilityEn))}</span>
           </div>
           <div class="prose">${bios.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
@@ -85,14 +87,14 @@ export function renderAboutView(data, lang) {
 
     <section class="section" id="etudes">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'Education' : 'Mes études'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Education' : 'Mes études'}</h2></div>
         ${renderTimeline(data.education)}
       </div>
     </section>
 
-    <section class="section" id="experiences">
+    <section class="section section-band" id="experiences">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'Experience' : 'Mes expériences'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Experience' : 'Mes expériences'}</h2></div>
         ${renderTimeline(data.experiences)}
       </div>
     </section>
@@ -100,7 +102,7 @@ export function renderAboutView(data, lang) {
     ${soft.length ? `
     <section class="section" id="transverses">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'Soft skills' : 'Compétences transverses'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Soft skills' : 'Compétences transverses'}</h2></div>
         <div class="grid-3">
           ${soft.map((s) => `
             <div class="soft-card">
@@ -111,10 +113,10 @@ export function renderAboutView(data, lang) {
       </div>
     </section>` : ''}
 
-    <section class="section" id="competences">
+    <section class="section section-band" id="competences">
       <div class="container">
         <div class="section-head">
-          <h2>${en ? 'Technical skills' : 'Compétences brutes'}</h2>
+          <h2>${num()}${en ? 'Technical skills' : 'Compétences techniques'}</h2>
           <span class="meta-line">${en ? 'Click a software to filter projects' : 'Cliquez sur un logiciel pour filtrer les projets'}</span>
         </div>
         <div class="grid-3">

@@ -63,7 +63,7 @@
       "type": "figure",
       "heading": "Changement de la carte mère et du firmware : passage sur Klipper",
       "headingEn": "New mainboard and firmware: switching to Klipper",
-      "src": "",
+      "src": "assets/projects/ender-3/carte-mere-klipper.jpg",
       "caption": "",
       "body": "La carte mère avait ce son très désagréable de courant électrique qui circule, ce qui a été réglé.\n\nIl y a un meilleur contrôle des moteurs et également une consommation électrique plus faible.",
       "bodyEn": "The mainboard made an unpleasant electrical humming sound, which has been fixed.\n\nThere is better motor control and also lower power consumption.",
@@ -121,7 +121,7 @@
       "type": "figure",
       "heading": "Tendeurs de courroie",
       "headingEn": "Belt tensioners",
-      "src": "",
+      "src": "assets/projects/ender-3/tendeurs-courroie.jpg",
       "caption": "",
       "body": "D'origine, les courroies de l'imprimante sont légèrement détendues. Ce problème est particulièrement important car il peut considérablement affecter la qualité d'impression.\n\nUne tension adéquate des courroies est essentielle pour garantir des impressions nettes et précises. Il est donc recommandé de vérifier régulièrement leur état et de les ajuster si nécessaire en cas de dégradation du rendu final.",
       "bodyEn": "Out of the box, the printer's belts are slightly slack. This is a particularly important issue because it can considerably affect print quality.\n\nProper belt tension is essential for sharp, accurate prints. It is therefore recommended to check their condition regularly and adjust them if needed whenever the final result degrades."

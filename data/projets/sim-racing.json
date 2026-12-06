@@ -7,7 +7,7 @@
   "status": "En cours",
   "featured": false,
   "visible": true,
-  "coverImage": "",
+  "coverImage": "assets/projects/sim-racing/cover.jpg",
   "coverCaption": "",
   "summaryFr": "Un projet qui évolue avec moi : d'abord un convertisseur GIMX (Raspberry Pi, Pro Micro, adaptateur UART) pour utiliser mon volant sur console, puis la conception d'un levier de vitesse dédié.",
   "summaryEn": "A project that grows with me: first a GIMX adapter (Raspberry Pi, Pro Micro, UART converter) to use my wheel on a console, then the design of a dedicated gear shifter.",
@@ -50,8 +50,8 @@
       "headingEn": "Step 1 — GIMX adapter (my first project)",
       "description": "Mon premier vrai projet technique : faire fonctionner mon volant Logitech G923 sur une console de jeu qui ne le reconnaissait pas. Pour cela, j'ai utilisé GIMX, un logiciel libre qui traduit les commandes d'un périphérique (volant, pédalier) en commandes de manette que la console comprend.\n\nLe montage repose sur trois éléments : un Raspberry Pi 3 sous Raspbian qui fait tourner GIMX et lit le volant en USB, un adaptateur USB-UART qui transmet les commandes en liaison série, et une carte Pro Micro (microcontrôleur ATmega32U4) flashée avec le firmware GIMX, branchée sur la console où elle se présente comme une manette.\n\nJ'ai volontairement choisi une Pro Micro en USB-C plutôt qu'en mini-USB : un projet qui fonctionne, c'est bien, mais un projet qui pense à son utilisateur et à ses ressources, c'est mieux. Un connecteur réversible, plus robuste, et un câble que l'on a déjà tous chez soi.",
       "descriptionEn": "My first real technical project: making my Logitech G923 steering wheel work on a game console that did not recognise it. To do this, I used GIMX, open-source software that translates the inputs of a device (wheel, pedals) into controller inputs the console understands.\n\nThe setup relies on three parts: a Raspberry Pi 3 running Raspbian, which runs GIMX and reads the wheel over USB; a USB-UART adapter, which sends the commands over a serial link; and a Pro Micro board (ATmega32U4 microcontroller) flashed with the GIMX firmware, plugged into the console where it shows up as a controller.\n\nI deliberately chose a USB-C Pro Micro rather than a mini-USB one: a project that works is good, but a project that thinks about its user and its resources is better. A reversible, sturdier connector, and a cable everyone already has at home.",
-      "videoUrl": "",
-      "image": "",
+      "videoUrl": "assets/projects/sim-racing/gimx-demo.mp4",
+      "image": "assets/projects/sim-racing/gimx-montage.jpg",
       "caption": "",
       "files": []
     },
@@ -107,8 +107,8 @@
       "headingEn": "Step 2 — Mechanical gear shifter (in progress)",
       "description": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
       "descriptionEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter.",
-      "videoUrl": "",
-      "image": "",
+      "videoUrl": "assets/projects/sim-racing/levier-vitesse.mp4",
+      "image": "assets/projects/sim-racing/levier-vitesse.jpg",
       "caption": "",
       "files": []
     }

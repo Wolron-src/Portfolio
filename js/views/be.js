@@ -28,6 +28,7 @@ export function renderBeView(data, lang, id, project = {}) {
     <section class="page-header">
       <div class="container">
         <a href="#/projets" class="breadcrumb">&larr; ${en ? 'All projects' : 'Tous les projets'}</a>
+        <p class="page-eyebrow">${en ? 'CAD · Engineering design' : 'CAO · Bureaux d’études'}</p>
         <h1>${escapeHtml(project.title || (en ? 'Engineering design projects' : 'Bureaux d’études'))}</h1>
         <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>
       </div>
@@ -59,7 +60,9 @@ export function renderBeView(data, lang, id, project = {}) {
 // Carrousel : une diapositive par BE. Média = vidéo (rotation 3D en MP4/WebM) si renseignée, sinon l'image de présentation.
 function slideMedia(b) {
   if (b.video) {
-    return `<video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline preload="metadata" aria-label="${escapeHtml(b.title || '')}"></video>`;
+    // Vidéo pas encore déposée : onerror la retire et l'image de présentation qui suit s'affiche.
+    return `<video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline preload="metadata" aria-label="${escapeHtml(b.title || '')}" onerror="this.remove()"></video>${
+      b.poster ? `<img class="media-fallback" src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" loading="lazy" />` : `<span class="be-slide-glyph media-fallback">${GLYPH}</span>`}`;
   }
   if (b.poster) return `<img src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" loading="lazy" />`;
   return `<span class="be-slide-glyph">${GLYPH}</span>`;
@@ -103,7 +106,8 @@ function viewer(b, lang) {
       camera-controls ${reduce ? '' : 'auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"'} interaction-prompt="none"
       environment-image="neutral" shadow-intensity="0.7" exposure="1.05" touch-action="pan-y"></model-viewer>` : '';
   const video = b.video ? `
-    <video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline controls ${reduce ? '' : 'autoplay'} preload="metadata"></video>` : '';
+    <video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline controls ${reduce ? '' : 'autoplay'} preload="metadata" onerror="this.remove()"></video>${
+      b.poster ? `<img class="media-fallback" src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" />` : `<span class="media-fallback">${en ? 'Preview coming soon' : 'Aperçu à venir'}</span>`}` : '';
   if (b.model && b.video) {
     return `
       <div class="be-tabs" role="tablist">

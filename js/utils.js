@@ -59,11 +59,12 @@ export function closeLightbox() {
 }
 
 export function renderProjectThumb(project) {
-  if (project.coverImage) {
-    return `<img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.title)}" loading="lazy" />`;
-  }
-  return `
-    <div class="thumb-placeholder">
+  // Image absente (pas encore déposée) : onerror retire l'image et le bloc de remplacement s'affiche.
+  const img = project.coverImage
+    ? `<img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.title)}" loading="lazy" onerror="this.remove()" />`
+    : '';
+  return `${img}
+    <div class="thumb-placeholder media-fallback">
       <span>${escapeHtml(project.category || '')}</span>
       <strong>${escapeHtml(project.title)}</strong>
     </div>
@@ -94,3 +95,9 @@ export const CATEGORY_EN = {
   'Savoir-faire': 'Know-how',
   'Fabrication additive & électronique': 'Additive manufacturing & electronics'
 };
+
+// Numérotation des titres de section (« 01 », « 02 »…), un compteur par page.
+export function sectionCounter() {
+  let n = 0;
+  return () => `<span class="section-num" aria-hidden="true">${String(++n).padStart(2, '0')}</span>`;
+}

@@ -1,12 +1,15 @@
 // Page « Atelier » : machines (et leur DCN), savoir-faire au pied de la machine, pièces usinées.
 // Contenu dans data/atelier.json (bilingue via les champs …En).
-import { escapeHtml, t, splitParagraphs } from '../utils.js';
+import { escapeHtml, t, splitParagraphs, sectionCounter } from '../utils.js';
 
 const GLYPH = `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
   <rect x="8" y="8" width="32" height="26" rx="2"/><path d="M14 40h20M24 34v6M16 16h10M16 22h16"/></svg>`;
 
 const METRO_GLYPH = `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
   <path d="M6 38h36M10 38V30h28v8"/><circle cx="30" cy="16" r="7"/><path d="M30 23v7M30 16l3-3"/></svg>`;
+
+// Pictogramme affiché tant que la photo n'est pas déposée (masqué en CSS dès qu'une image le précède).
+const glyph = (svg) => `<span class="media-fallback">${svg}</span>`;
 
 export function renderAtelierView(data, lang) {
   const en = lang === 'en';
@@ -15,13 +18,22 @@ export function renderAtelierView(data, lang) {
   const skills = (a.skills || []).filter((s) => s.visible !== false);
   const parts = (a.parts || []).filter((p) => p.visible !== false);
   const metro = a.metrology;
+  const metroList = (metro && metro.equipment) || [];
+  const num = sectionCounter();
+  const stats = [
+    [machines.length, en ? 'CNC machines' : 'machines CN'],
+    [metroList.length, en ? 'metrology tools' : 'moyens de métrologie'],
+    [skills.length, en ? 'hands-on skills' : 'savoir-faire'],
+  ].filter(([v]) => v);
 
   return `
     <section class="page-header">
       <div class="container">
+        <p class="page-eyebrow">${en ? 'Machining · Metrology' : 'Usinage · Métrologie'}</p>
         <h1>${en ? 'Workshop' : 'Atelier'}</h1>
         <p>${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
-        <nav class="atelier-toc" aria-label="${en ? 'On this page' : 'Sur cette page'}">
+        ${stats.length ? `<dl class="page-stats">${stats.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+        <nav class="atelier-toc" id="atelier-toc" aria-label="${en ? 'On this page' : 'Sur cette page'}">
           ${machines.length ? `<a href="#/atelier" data-scroll="atelier-machines" class="tag">${en ? 'Machines' : 'Machines'}</a>` : ''}
           ${metro && (metro.equipment || []).length ? `<a href="#/atelier" data-scroll="atelier-metrologie" class="tag">${en ? 'Metrology' : 'Métrologie'}</a>` : ''}
           ${skills.map((s) => `<a href="#/atelier" data-scroll="atelier-${escapeHtml(s.id)}" class="tag">${escapeHtml(s.title)}</a>`).join('')}
@@ -34,11 +46,11 @@ export function renderAtelierView(data, lang) {
     ${machines.length ? `
     <section class="section" id="atelier-machines">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'The machines' : 'Les machines'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'The machines' : 'Les machines'}</h2></div>
         <div class="grid-3">
           ${machines.map((m) => `
             <article class="machine-card">
-              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" />` : GLYPH}</div>
+              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" onerror="this.remove()" />` : ''}${glyph(GLYPH)}</div>
               <div class="machine-body">
                 ${m.type ? `<div class="meta-line">${escapeHtml(m.type)}</div>` : ''}
                 <h3>${escapeHtml(m.name)}</h3>
@@ -53,15 +65,15 @@ export function renderAtelierView(data, lang) {
       </div>
     </section>` : ''}
 
-    ${metro && (metro.equipment || []).length ? `
-    <section class="section" id="atelier-metrologie">
+    ${metroList.length ? `
+    <section class="section section-band" id="atelier-metrologie">
       <div class="container">
-        <div class="section-head"><h2>${escapeHtml(metro.title || '')}</h2></div>
+        <div class="section-head"><h2>${num()}${escapeHtml(metro.title || '')}</h2></div>
         ${metro.intro ? `<p class="atelier-level-intro">${escapeHtml(metro.intro)}</p>` : ''}
         <div class="grid-3">
           ${metro.equipment.map((m) => `
             <article class="machine-card">
-              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" />` : METRO_GLYPH}</div>
+              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" onerror="this.remove()" />` : ''}${glyph(METRO_GLYPH)}</div>
               <div class="machine-body">
                 <h3>${escapeHtml(m.name)}${m.count ? ` <span class="machine-count">${escapeHtml(m.count)}</span>` : ''}</h3>
                 ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
@@ -72,9 +84,9 @@ export function renderAtelierView(data, lang) {
     </section>` : ''}
 
     ${skills.length ? `
-    <section class="section">
+    <section class="section" id="atelier-savoir-faire">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'Hands-on skills' : 'Savoir-faire'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Hands-on skills' : 'Savoir-faire'}</h2></div>
         <div class="atelier-skills">
           ${skills.map((s, i) => `
             <article class="atelier-skill" id="atelier-${escapeHtml(s.id)}">
@@ -91,9 +103,9 @@ export function renderAtelierView(data, lang) {
     </section>` : ''}
 
     ${a.level ? `
-    <section class="section" id="atelier-niveau">
+    <section class="section section-band" id="atelier-niveau">
       <div class="container">
-        <div class="section-head"><h2>${escapeHtml(a.level.title || '')}</h2></div>
+        <div class="section-head"><h2>${num()}${escapeHtml(a.level.title || '')}</h2></div>
         ${a.level.intro ? `<p class="atelier-level-intro">${escapeHtml(a.level.intro)}</p>` : ''}
         <div class="grid-2">
           <div class="panel atelier-level atelier-level-can">
@@ -112,11 +124,11 @@ export function renderAtelierView(data, lang) {
     ${parts.length ? `
     <section class="section" id="atelier-pieces">
       <div class="container">
-        <div class="section-head"><h2>${en ? 'Parts I have machined' : 'Pièces que j’ai usinées'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Parts I have machined' : 'Pièces que j’ai usinées'}</h2></div>
         <div class="grid-3">
           ${parts.map((p) => `
             <article class="machine-card">
-              <div class="machine-media">${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" data-lightbox-src="${escapeHtml(p.image)}" data-lightbox-caption="${escapeHtml(p.name)}" />` : GLYPH}</div>
+              <div class="machine-media">${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" data-lightbox-src="${escapeHtml(p.image)}" data-lightbox-caption="${escapeHtml(p.name)}" onerror="this.remove()" />` : ''}${glyph(GLYPH)}</div>
               <div class="machine-body">
                 ${p.machine ? `<div class="meta-line">${escapeHtml(p.machine)}</div>` : ''}
                 <h3>${escapeHtml(p.name)}</h3>
@@ -134,10 +146,22 @@ export function renderAtelierView(data, lang) {
   `;
 }
 
-// Liens du sommaire : défilement vers la section sans changer de route.
+// Liens du sommaire : défilement vers la section sans changer de route,
+// et repérage de la section en cours de lecture (classe is-current, mise en forme dans la nouvelle version).
+let spy;
 export function bindAtelier() {
-  document.querySelectorAll('[data-scroll]').forEach((el) => el.addEventListener('click', (e) => {
+  const links = [...document.querySelectorAll('#atelier-toc [data-scroll]')];
+  links.forEach((el) => el.addEventListener('click', (e) => {
     e.preventDefault();
     document.getElementById(el.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+  spy?.disconnect();
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  const targets = links.map((l) => document.getElementById(l.dataset.scroll)).filter(Boolean);
+  spy = new IntersectionObserver((entries) => {
+    const visible = entries.filter((en) => en.isIntersecting).map((en) => en.target.id);
+    if (!visible.length) return;
+    links.forEach((l) => l.classList.toggle('is-current', l.dataset.scroll === visible[0]));
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  targets.forEach((tg) => spy.observe(tg));
 }
