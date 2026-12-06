@@ -196,19 +196,19 @@ function bindGlobalInteractions(route) {
   }
 
   if (route.name === 'contact') {
-    document.getElementById('copy-email-btn')?.addEventListener('click', async (e) => {
-      const email = e.currentTarget.dataset.email;
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => btn.addEventListener('click', async (e) => {
+      const email = e.currentTarget.dataset.copyEmail;
       try {
         await navigator.clipboard.writeText(email);
         showToast(store.lang === 'en' ? 'Email copied.' : 'Email copié.', 'success');
       } catch {
         showToast(email);
       }
-    });
+    }));
 
     document.getElementById('contact-mailto-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = store.viewData?.contact?.email || 'gregory.jousse.p@gmail.com';
+      const email = document.getElementById('c-to')?.value || store.viewData?.contact?.email || 'gregory.jousse.p@gmail.com';
       const subject = encodeURIComponent(document.getElementById('c-subject').value.trim());
       const body = encodeURIComponent(document.getElementById('c-body').value.trim());
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;

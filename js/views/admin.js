@@ -193,6 +193,14 @@ function renderGeneralTab(data) {
             <input id="f-contact-email" class="input" type="email" value="${escapeHtml(contact.email || '')}" />
           </div>
           <div class="form-field">
+            <label for="f-contact-email-uni">Email universitaire</label>
+            <input id="f-contact-email-uni" class="input" type="email" value="${escapeHtml(contact.emailUniversity || '')}" />
+          </div>
+          <div class="form-field">
+            <label for="f-contact-email-pro">Email professionnel</label>
+            <input id="f-contact-email-pro" class="input" type="email" value="${escapeHtml(contact.emailPro || '')}" />
+          </div>
+          <div class="form-field">
             <label for="f-contact-linkedin">LinkedIn URL</label>
             <input id="f-contact-linkedin" class="input" type="url" value="${escapeHtml(contact.linkedin || '')}" />
           </div>
@@ -958,6 +966,8 @@ export function bindAdminEvents(rerender) {
       showContact: document.getElementById('f-maint-contact').checked
     };
     next.contact.email = document.getElementById('f-contact-email').value.trim();
+    next.contact.emailUniversity = document.getElementById('f-contact-email-uni').value.trim();
+    next.contact.emailPro = document.getElementById('f-contact-email-pro').value.trim();
     next.contact.linkedin = document.getElementById('f-contact-linkedin').value.trim();
     next.contact.github = document.getElementById('f-contact-github').value.trim();
     store.saveDraft(next);

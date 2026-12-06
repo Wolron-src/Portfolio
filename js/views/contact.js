@@ -1,7 +1,18 @@
 import { escapeHtml, t } from '../utils.js';
 
+// Adresses e-mail affichées : personnelle, universitaire, professionnelle (celles qui sont renseignées).
+export function contactEmails(contact, lang) {
+  const en = lang === 'en';
+  return [
+    { email: contact.email, label: en ? 'Personal email' : 'E-mail personnel' },
+    { email: contact.emailUniversity, label: en ? 'University email · Université Paris-Saclay' : 'E-mail universitaire · Université Paris-Saclay' },
+    { email: contact.emailPro, label: en ? 'Work email · Ampere' : 'E-mail professionnel · Ampere' },
+  ].filter((e) => e.email);
+}
+
 export function renderContactView(data, lang) {
   const contact = data.contact || {};
+  const emails = contactEmails(contact, lang);
   return `
     <section class="page-header">
       <div class="container">
@@ -17,20 +28,21 @@ export function renderContactView(data, lang) {
           <div class="panel" style="display:grid;gap:14px;align-content:start;">
             <h2 class="panel-title">${lang === 'en' ? 'Direct channels' : 'Coordonnées directes'}</h2>
 
+            ${emails.map((e) => `
             <div class="resource-item">
-              <div>
-                <div class="meta-line">Email</div>
-                <strong>${escapeHtml(contact.email || '')}</strong>
+              <div class="contact-email">
+                <div class="meta-line">${escapeHtml(e.label)}</div>
+                <strong>${escapeHtml(e.email)}</strong>
               </div>
               <div style="display:flex;gap:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn" data-email="${escapeHtml(contact.email || '')}">
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(e.email)}">
                   ${lang === 'en' ? 'Copy' : 'Copier'}
                 </button>
-                <a href="mailto:${escapeHtml(contact.email || '')}" class="btn btn-primary btn-sm">
+                <a href="mailto:${escapeHtml(e.email)}" class="btn btn-primary btn-sm">
                   ${lang === 'en' ? 'Send mail' : 'Écrire'}
                 </a>
               </div>
-            </div>
+            </div>`).join('')}
 
             ${contact.linkedin ? `
               <div class="resource-item">
@@ -73,6 +85,13 @@ export function renderContactView(data, lang) {
                 : 'Rédigez votre message ci-dessous pour l’ouvrir pré-rempli dans votre messagerie.'}
             </p>
             <form id="contact-mailto-form" style="display:grid;gap:12px;">
+              ${emails.length > 1 ? `
+              <div class="form-field">
+                <label for="c-to">${lang === 'en' ? 'Send to' : 'Destinataire'}</label>
+                <select id="c-to" class="select">
+                  ${emails.map((e) => `<option value="${escapeHtml(e.email)}">${escapeHtml(e.label)} (${escapeHtml(e.email)})</option>`).join('')}
+                </select>
+              </div>` : ''}
               <div class="form-field">
                 <label for="c-subject">${lang === 'en' ? 'Subject' : 'Objet'}</label>
                 <input id="c-subject" class="input" type="text" required placeholder="${lang === 'en' ? 'Contact via portfolio' : 'Prise de contact portfolio'}" />
