@@ -1,7 +1,7 @@
 {
   "id": "sim-racing",
   "slug": "sim-racing",
-  "title": "Sim - Racing — Levier de vitesse mécanique",
+  "title": "Sim-racing — Du convertisseur GIMX au levier de vitesse",
   "category": "Mécatronique",
   "year": "2024",
   "status": "En cours",
@@ -9,38 +9,126 @@
   "visible": true,
   "coverImage": "",
   "coverCaption": "",
-  "summaryFr": "Conception mécanique et fabrication d'un levier de vitesse dédié pour simulateur de course, en complément d'un poste volant et siège baquet.",
-  "summaryEn": "Mechanical design and DIY build of a dedicated sim-racing shifter.",
+  "summaryFr": "Un projet qui évolue avec moi : d'abord un convertisseur GIMX (Raspberry Pi, Pro Micro, adaptateur UART) pour utiliser mon volant sur console, puis la conception d'un levier de vitesse dédié.",
+  "summaryEn": "A project that grows with me: first a GIMX adapter (Raspberry Pi, Pro Micro, UART converter) to use my wheel on a console, then the design of a dedicated gear shifter.",
   "tags": [
+    "Raspberry Pi & Domotique",
     "SolidWorks",
     "Impression 3D (Ender 3 / Voron)"
   ],
   "specs": [
     {
-      "label": "Sous-ensemble",
-      "value": "Levier de vitesse dédié pour simulateur",
-      "labelEn": "Sub-assembly",
-      "valueEn": "Dedicated gear shifter for a simulator"
+      "label": "Étape 1",
+      "labelEn": "Step 1",
+      "value": "Convertisseur GIMX : Logitech G923, Raspberry Pi 3, Pro Micro USB-C, adaptateur USB-UART",
+      "valueEn": "GIMX adapter: Logitech G923, Raspberry Pi 3, USB-C Pro Micro, USB-UART adapter"
+    },
+    {
+      "label": "Étape 2",
+      "labelEn": "Step 2",
+      "value": "Levier de vitesse dédié pour simulateur (en cours)",
+      "valueEn": "Dedicated simulator gear shifter (in progress)"
+    },
+    {
+      "label": "Domaines",
+      "labelEn": "Fields",
+      "value": "Électronique embarquée, Linux, conception mécanique",
+      "valueEn": "Embedded electronics, Linux, mechanical design"
     }
   ],
   "blocks": [
     {
       "type": "text",
-      "heading": "Démarche de conception",
-      "body": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
-      "headingEn": "Design approach",
-      "bodyEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter."
+      "heading": "Un projet en plusieurs étapes",
+      "headingEn": "A project in several steps",
+      "body": "La simulation automobile est l'une de mes passions, et c'est aussi un terrain idéal pour bricoler : électronique, informatique, puis mécanique. Ce dossier regroupe les étapes dans l'ordre où je les ai réalisées.",
+      "bodyEn": "Sim racing is one of my passions, and it is also a great playground for tinkering: electronics, computing, then mechanics. This dossier gathers the steps in the order I carried them out."
+    },
+    {
+      "type": "subproject",
+      "heading": "Étape 1 — Convertisseur GIMX (mon premier projet)",
+      "headingEn": "Step 1 — GIMX adapter (my first project)",
+      "description": "Mon premier vrai projet technique : faire fonctionner mon volant Logitech G923 sur une console de jeu qui ne le reconnaissait pas. Pour cela, j'ai utilisé GIMX, un logiciel libre qui traduit les commandes d'un périphérique (volant, pédalier) en commandes de manette que la console comprend.\n\nLe montage repose sur trois éléments : un Raspberry Pi 3 sous Raspbian qui fait tourner GIMX et lit le volant en USB, un adaptateur USB-UART qui transmet les commandes en liaison série, et une carte Pro Micro (microcontrôleur ATmega32U4) flashée avec le firmware GIMX, branchée sur la console où elle se présente comme une manette.\n\nJ'ai volontairement choisi une Pro Micro en USB-C plutôt qu'en mini-USB : un projet qui fonctionne, c'est bien, mais un projet qui pense à son utilisateur et à ses ressources, c'est mieux. Un connecteur réversible, plus robuste, et un câble que l'on a déjà tous chez soi.",
+      "descriptionEn": "My first real technical project: making my Logitech G923 steering wheel work on a game console that did not recognise it. To do this, I used GIMX, open-source software that translates the inputs of a device (wheel, pedals) into controller inputs the console understands.\n\nThe setup relies on three parts: a Raspberry Pi 3 running Raspbian, which runs GIMX and reads the wheel over USB; a USB-UART adapter, which sends the commands over a serial link; and a Pro Micro board (ATmega32U4 microcontroller) flashed with the GIMX firmware, plugged into the console where it shows up as a controller.\n\nI deliberately chose a USB-C Pro Micro rather than a mini-USB one: a project that works is good, but a project that thinks about its user and its resources is better. A reversible, sturdier connector, and a cable everyone already has at home.",
+      "videoUrl": "",
+      "image": "",
+      "caption": "",
+      "files": []
+    },
+    {
+      "type": "checklist",
+      "heading": "La chaîne GIMX, du volant à la console",
+      "headingEn": "The GIMX chain, from wheel to console",
+      "columns": [
+        {
+          "title": "Matériel",
+          "titleEn": "Hardware",
+          "items": [
+            "Volant Logitech G923 (avec pédalier)",
+            "Raspberry Pi 3 sous Raspbian : hôte qui exécute GIMX",
+            "Adaptateur USB-UART : liaison série entre le Raspberry Pi et la carte",
+            "Pro Micro USB-C (ATmega32U4) : émule une manette côté console"
+          ],
+          "itemsEn": [
+            "Logitech G923 steering wheel (with pedals)",
+            "Raspberry Pi 3 running Raspbian: host running GIMX",
+            "USB-UART adapter: serial link between the Raspberry Pi and the board",
+            "USB-C Pro Micro (ATmega32U4): emulates a controller on the console side"
+          ]
+        },
+        {
+          "title": "Ce que j'ai appris",
+          "titleEn": "What I learned",
+          "items": [
+            "Installer et configurer Raspbian, travailler en ligne de commande",
+            "Flasher un firmware sur un microcontrôleur",
+            "Câbler et faire fonctionner une liaison série UART",
+            "Configurer la correspondance des commandes (axes, boutons)"
+          ],
+          "itemsEn": [
+            "Installing and configuring Raspbian, working from the command line",
+            "Flashing firmware onto a microcontroller",
+            "Wiring and running a UART serial link",
+            "Configuring the input mapping (axes, buttons)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Les difficultés rencontrées",
+      "headingEn": "The difficulties I ran into",
+      "body": "Ce projet ne s'est pas fait du premier coup, et c'est ce qui m'a le plus appris.\n\n1. Utiliser Linux. C'était ma première vraie utilisation d'un système Linux : ligne de commande, installation de paquets, droits d'accès, lecture de la documentation. Tout ce qui paraît simple aujourd'hui m'a demandé beaucoup de recherches au départ.\n\n2. Des cartes UART défectueuses. Les premiers adaptateurs USB-UART que j'avais reçus ne fonctionnaient pas. Comme je débutais, j'ai d'abord cherché l'erreur dans ma configuration, et j'ai perdu beaucoup de temps avant de mettre en cause le matériel. Leçon retenue : tester chaque composant séparément avant de chercher plus loin.\n\n3. Un problème de soudure. Une mauvaise soudure a fini par détruire une troisième carte UART. J'ai dû reprendre ma technique de soudure et prendre l'habitude de contrôler un montage avant de le mettre sous tension.\n\n4. Un noyau Linux inadapté au retour de force. GIMX n'était compatible qu'avec une ancienne version de Raspbian, dont le noyau Linux ne gérait pas correctement le retour de force du G923. Il a fallu composer entre la compatibilité du logiciel et les fonctions du volant : une première confrontation aux compromis techniques et aux dépendances entre versions.",
+      "bodyEn": "This project did not work first time, and that is what taught me the most.\n\n1. Using Linux. It was my first real experience with a Linux system: command line, installing packages, permissions, reading documentation. Everything that seems simple today took a lot of research at first.\n\n2. Faulty UART boards. The first USB-UART adapters I received did not work. As a beginner, I first looked for the mistake in my own configuration and lost a lot of time before suspecting the hardware. Lesson learned: test each component on its own before looking further.\n\n3. A soldering problem. A bad solder joint ended up killing a third UART board. I had to improve my soldering technique and got into the habit of checking a circuit before powering it.\n\n4. A Linux kernel unsuited to force feedback. GIMX was only compatible with an old Raspbian release, whose Linux kernel did not properly handle the G923's force feedback. I had to balance software compatibility against the wheel's features: a first encounter with technical trade-offs and version dependencies."
+    },
+    {
+      "type": "subproject",
+      "heading": "Étape 2 — Levier de vitesse mécanique (en cours)",
+      "headingEn": "Step 2 — Mechanical gear shifter (in progress)",
+      "description": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
+      "descriptionEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter.",
+      "videoUrl": "",
+      "image": "",
+      "caption": "",
+      "files": []
     }
   ],
-  "deliverables": [],
+  "deliverables": [
+    {
+      "label": "GIMX — Site officiel du projet",
+      "labelEn": "GIMX — Official project website",
+      "url": "https://gimx.fr/",
+      "kind": "LIEN",
+      "kindEn": "LINK"
+    }
+  ],
   "relatedProjectIds": [
-    "imprimante-3d-ender-3"
+    "imprimante-3d-ender-3",
+    "glados-home"
   ],
   "relatedEducationIds": [],
-  "relatedExperienceIds": [
-    "exp-garden"
-  ],
-  "titleEn": "Sim Racing — Mechanical gear shifter",
+  "relatedExperienceIds": [],
+  "titleEn": "Sim racing — From a GIMX adapter to a gear shifter",
   "categoryEn": "Mechatronics",
   "statusEn": "In progress"
 }

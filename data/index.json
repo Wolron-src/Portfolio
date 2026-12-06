@@ -11,9 +11,9 @@
   ],
   "be": [
     "be1-triplex",
-    "be1-boite-vitesses",
     "be2-testeur-ampoule",
     "be3-spin-coater",
-    "be4-roller-ascenseur"
+    "be4-roller-ascenseur",
+    "be1-boite-vitesses"
   ]
 }

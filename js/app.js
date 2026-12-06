@@ -4,6 +4,8 @@ import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js'
 import { applyPalette } from './theme.js';
 import { mountShaft } from './views/shaft.js';
 import { mountStewart } from './views/stewart.js';
+import { mountCarousel } from './carousel.js';
+import { renderAtelierView, bindAtelier } from './views/atelier.js';
 import { renderBeView, bindBe, visibleBes, BE_SLUG } from './views/be.js';
 import { ensureModelViewer } from './modelviewer.js';
 import { renderHomeView, mountFeaturedCarousel } from './views/home.js';
@@ -59,6 +61,7 @@ function updateChrome(data, lang, routeName) {
   const labels = {
     home: lang === 'en' ? 'Home' : 'Accueil',
     projects: lang === 'en' ? 'Projects' : 'Projets',
+    atelier: lang === 'en' ? 'Workshop' : 'Atelier',
     about: lang === 'en' ? 'About' : 'À propos',
     contact: 'Contact'
   };
@@ -235,6 +238,9 @@ function render() {
         html = renderProjectDetailView(data, lang, route.params.slug);
       }
       break;
+    case 'atelier':
+      html = renderAtelierView(data, lang);
+      break;
     case 'contact':
       html = renderContactView(data, lang);
       break;
@@ -251,9 +257,14 @@ function render() {
   document.documentElement.lang = lang;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountFeaturedCarousel();
+  if (effectiveRoute === 'atelier') bindAtelier();
   mountShaft(); // démonstration FAO (page du projet TopSolid), sans effet si absente
   mountStewart(); // plateforme de Stewart (page Glados-Home), sans effet si absente
-  if (isBePage) bindBe(route, data, lang);
+  if (isBePage) {
+    bindBe(route, data, lang);
+    // Carrousel des BE : à l'arrêt tant qu'une fiche (fenêtre) est ouverte par-dessus
+    mountCarousel(document.getElementById('be-carousel'), { startPaused: Boolean(document.getElementById('be-modal')) });
+  }
   else document.body.classList.remove('modal-open');
 
   bindGlobalInteractions(route);

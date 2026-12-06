@@ -1266,7 +1266,7 @@ export const FALLBACK_DATA = {
     {
       "id": "sim-racing",
       "slug": "sim-racing",
-      "title": "Sim - Racing — Levier de vitesse mécanique",
+      "title": "Sim-racing — Du convertisseur GIMX au levier de vitesse",
       "category": "Mécatronique",
       "year": "2024",
       "status": "En cours",
@@ -1274,38 +1274,126 @@ export const FALLBACK_DATA = {
       "visible": true,
       "coverImage": "",
       "coverCaption": "",
-      "summaryFr": "Conception mécanique et fabrication d'un levier de vitesse dédié pour simulateur de course, en complément d'un poste volant et siège baquet.",
-      "summaryEn": "Mechanical design and DIY build of a dedicated sim-racing shifter.",
+      "summaryFr": "Un projet qui évolue avec moi : d'abord un convertisseur GIMX (Raspberry Pi, Pro Micro, adaptateur UART) pour utiliser mon volant sur console, puis la conception d'un levier de vitesse dédié.",
+      "summaryEn": "A project that grows with me: first a GIMX adapter (Raspberry Pi, Pro Micro, UART converter) to use my wheel on a console, then the design of a dedicated gear shifter.",
       "tags": [
+        "Raspberry Pi & Domotique",
         "SolidWorks",
         "Impression 3D (Ender 3 / Voron)"
       ],
       "specs": [
         {
-          "label": "Sous-ensemble",
-          "value": "Levier de vitesse dédié pour simulateur",
-          "labelEn": "Sub-assembly",
-          "valueEn": "Dedicated gear shifter for a simulator"
+          "label": "Étape 1",
+          "labelEn": "Step 1",
+          "value": "Convertisseur GIMX : Logitech G923, Raspberry Pi 3, Pro Micro USB-C, adaptateur USB-UART",
+          "valueEn": "GIMX adapter: Logitech G923, Raspberry Pi 3, USB-C Pro Micro, USB-UART adapter"
+        },
+        {
+          "label": "Étape 2",
+          "labelEn": "Step 2",
+          "value": "Levier de vitesse dédié pour simulateur (en cours)",
+          "valueEn": "Dedicated simulator gear shifter (in progress)"
+        },
+        {
+          "label": "Domaines",
+          "labelEn": "Fields",
+          "value": "Électronique embarquée, Linux, conception mécanique",
+          "valueEn": "Embedded electronics, Linux, mechanical design"
         }
       ],
       "blocks": [
         {
           "type": "text",
-          "heading": "Démarche de conception",
-          "body": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
-          "headingEn": "Design approach",
-          "bodyEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter."
+          "heading": "Un projet en plusieurs étapes",
+          "headingEn": "A project in several steps",
+          "body": "La simulation automobile est l'une de mes passions, et c'est aussi un terrain idéal pour bricoler : électronique, informatique, puis mécanique. Ce dossier regroupe les étapes dans l'ordre où je les ai réalisées.",
+          "bodyEn": "Sim racing is one of my passions, and it is also a great playground for tinkering: electronics, computing, then mechanics. This dossier gathers the steps in the order I carried them out."
+        },
+        {
+          "type": "subproject",
+          "heading": "Étape 1 — Convertisseur GIMX (mon premier projet)",
+          "headingEn": "Step 1 — GIMX adapter (my first project)",
+          "description": "Mon premier vrai projet technique : faire fonctionner mon volant Logitech G923 sur une console de jeu qui ne le reconnaissait pas. Pour cela, j'ai utilisé GIMX, un logiciel libre qui traduit les commandes d'un périphérique (volant, pédalier) en commandes de manette que la console comprend.\n\nLe montage repose sur trois éléments : un Raspberry Pi 3 sous Raspbian qui fait tourner GIMX et lit le volant en USB, un adaptateur USB-UART qui transmet les commandes en liaison série, et une carte Pro Micro (microcontrôleur ATmega32U4) flashée avec le firmware GIMX, branchée sur la console où elle se présente comme une manette.\n\nJ'ai volontairement choisi une Pro Micro en USB-C plutôt qu'en mini-USB : un projet qui fonctionne, c'est bien, mais un projet qui pense à son utilisateur et à ses ressources, c'est mieux. Un connecteur réversible, plus robuste, et un câble que l'on a déjà tous chez soi.",
+          "descriptionEn": "My first real technical project: making my Logitech G923 steering wheel work on a game console that did not recognise it. To do this, I used GIMX, open-source software that translates the inputs of a device (wheel, pedals) into controller inputs the console understands.\n\nThe setup relies on three parts: a Raspberry Pi 3 running Raspbian, which runs GIMX and reads the wheel over USB; a USB-UART adapter, which sends the commands over a serial link; and a Pro Micro board (ATmega32U4 microcontroller) flashed with the GIMX firmware, plugged into the console where it shows up as a controller.\n\nI deliberately chose a USB-C Pro Micro rather than a mini-USB one: a project that works is good, but a project that thinks about its user and its resources is better. A reversible, sturdier connector, and a cable everyone already has at home.",
+          "videoUrl": "",
+          "image": "",
+          "caption": "",
+          "files": []
+        },
+        {
+          "type": "checklist",
+          "heading": "La chaîne GIMX, du volant à la console",
+          "headingEn": "The GIMX chain, from wheel to console",
+          "columns": [
+            {
+              "title": "Matériel",
+              "titleEn": "Hardware",
+              "items": [
+                "Volant Logitech G923 (avec pédalier)",
+                "Raspberry Pi 3 sous Raspbian : hôte qui exécute GIMX",
+                "Adaptateur USB-UART : liaison série entre le Raspberry Pi et la carte",
+                "Pro Micro USB-C (ATmega32U4) : émule une manette côté console"
+              ],
+              "itemsEn": [
+                "Logitech G923 steering wheel (with pedals)",
+                "Raspberry Pi 3 running Raspbian: host running GIMX",
+                "USB-UART adapter: serial link between the Raspberry Pi and the board",
+                "USB-C Pro Micro (ATmega32U4): emulates a controller on the console side"
+              ]
+            },
+            {
+              "title": "Ce que j'ai appris",
+              "titleEn": "What I learned",
+              "items": [
+                "Installer et configurer Raspbian, travailler en ligne de commande",
+                "Flasher un firmware sur un microcontrôleur",
+                "Câbler et faire fonctionner une liaison série UART",
+                "Configurer la correspondance des commandes (axes, boutons)"
+              ],
+              "itemsEn": [
+                "Installing and configuring Raspbian, working from the command line",
+                "Flashing firmware onto a microcontroller",
+                "Wiring and running a UART serial link",
+                "Configuring the input mapping (axes, buttons)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": "Les difficultés rencontrées",
+          "headingEn": "The difficulties I ran into",
+          "body": "Ce projet ne s'est pas fait du premier coup, et c'est ce qui m'a le plus appris.\n\n1. Utiliser Linux. C'était ma première vraie utilisation d'un système Linux : ligne de commande, installation de paquets, droits d'accès, lecture de la documentation. Tout ce qui paraît simple aujourd'hui m'a demandé beaucoup de recherches au départ.\n\n2. Des cartes UART défectueuses. Les premiers adaptateurs USB-UART que j'avais reçus ne fonctionnaient pas. Comme je débutais, j'ai d'abord cherché l'erreur dans ma configuration, et j'ai perdu beaucoup de temps avant de mettre en cause le matériel. Leçon retenue : tester chaque composant séparément avant de chercher plus loin.\n\n3. Un problème de soudure. Une mauvaise soudure a fini par détruire une troisième carte UART. J'ai dû reprendre ma technique de soudure et prendre l'habitude de contrôler un montage avant de le mettre sous tension.\n\n4. Un noyau Linux inadapté au retour de force. GIMX n'était compatible qu'avec une ancienne version de Raspbian, dont le noyau Linux ne gérait pas correctement le retour de force du G923. Il a fallu composer entre la compatibilité du logiciel et les fonctions du volant : une première confrontation aux compromis techniques et aux dépendances entre versions.",
+          "bodyEn": "This project did not work first time, and that is what taught me the most.\n\n1. Using Linux. It was my first real experience with a Linux system: command line, installing packages, permissions, reading documentation. Everything that seems simple today took a lot of research at first.\n\n2. Faulty UART boards. The first USB-UART adapters I received did not work. As a beginner, I first looked for the mistake in my own configuration and lost a lot of time before suspecting the hardware. Lesson learned: test each component on its own before looking further.\n\n3. A soldering problem. A bad solder joint ended up killing a third UART board. I had to improve my soldering technique and got into the habit of checking a circuit before powering it.\n\n4. A Linux kernel unsuited to force feedback. GIMX was only compatible with an old Raspbian release, whose Linux kernel did not properly handle the G923's force feedback. I had to balance software compatibility against the wheel's features: a first encounter with technical trade-offs and version dependencies."
+        },
+        {
+          "type": "subproject",
+          "heading": "Étape 2 — Levier de vitesse mécanique (en cours)",
+          "headingEn": "Step 2 — Mechanical gear shifter (in progress)",
+          "description": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
+          "descriptionEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter.",
+          "videoUrl": "",
+          "image": "",
+          "caption": "",
+          "files": []
         }
       ],
-      "deliverables": [],
+      "deliverables": [
+        {
+          "label": "GIMX — Site officiel du projet",
+          "labelEn": "GIMX — Official project website",
+          "url": "https://gimx.fr/",
+          "kind": "LIEN",
+          "kindEn": "LINK"
+        }
+      ],
       "relatedProjectIds": [
-        "imprimante-3d-ender-3"
+        "imprimante-3d-ender-3",
+        "glados-home"
       ],
       "relatedEducationIds": [],
-      "relatedExperienceIds": [
-        "exp-garden"
-      ],
-      "titleEn": "Sim Racing — Mechanical gear shifter",
+      "relatedExperienceIds": [],
+      "titleEn": "Sim racing — From a GIMX adapter to a gear shifter",
       "categoryEn": "Mechatronics",
       "statusEn": "In progress"
     }
@@ -1347,39 +1435,6 @@ export const FALLBACK_DATA = {
       "model": "",
       "video": "",
       "pdf": "assets/uploads/be1-triplex.pdf",
-      "visible": true
-    },
-    {
-      "id": "be1-boite-vitesses",
-      "code": "BE1 · A2",
-      "year": "2026-2027 · BUT GMP 2",
-      "title": "Commande pneumatique de boîte de vitesses",
-      "titleEn": "Pneumatic gearbox actuator",
-      "summary": "Dossier de définition d'une commande pneumatique à trois positions pour fourchettes de boîte de vitesses : notice de calcul Excel (diamètres selon les efforts et la pression), écorché, éclaté, cinématique, moulage et plan d'ensemble. PDF 3D intégré.",
-      "summaryEn": "Definition file for a three-position pneumatic actuator driving gearbox shift forks: Excel calculation sheet (bore sizing from forces and pressure), cutaway, exploded view, kinematics, casting design and assembly drawing. Embedded 3D PDF.",
-      "skills": [
-        "Dimensionnement pneumatique",
-        "Notice de calcul Excel",
-        "Cinématique",
-        "Conception pour le moulage",
-        "Écorché / éclaté",
-        "PDF 3D",
-        "SolidWorks"
-      ],
-      "skillsEn": [
-        "Pneumatic sizing",
-        "Excel calculation sheet",
-        "Kinematics",
-        "Casting design",
-        "Cutaway / exploded view",
-        "3D PDF",
-        "SolidWorks"
-      ],
-      "icon": "assets/uploads/be1-boite-vitesses-icon.png",
-      "poster": "assets/uploads/be1-boite-vitesses-poster.png",
-      "model": "",
-      "video": "",
-      "pdf": "assets/uploads/be1-boite-vitesses.pdf",
       "visible": true
     },
     {
@@ -1480,6 +1535,293 @@ export const FALLBACK_DATA = {
       "video": "",
       "pdf": "assets/uploads/be4-roller-ascenseur.pdf",
       "visible": true
+    },
+    {
+      "id": "be1-boite-vitesses",
+      "code": "BE1 · A2",
+      "year": "2026-2027 · BUT GMP 2",
+      "title": "Commande pneumatique de boîte de vitesses",
+      "titleEn": "Pneumatic gearbox actuator",
+      "summary": "Dossier de définition d'une commande pneumatique à trois positions pour fourchettes de boîte de vitesses : notice de calcul Excel (diamètres selon les efforts et la pression), écorché, éclaté, cinématique, moulage et plan d'ensemble. PDF 3D intégré.",
+      "summaryEn": "Definition file for a three-position pneumatic actuator driving gearbox shift forks: Excel calculation sheet (bore sizing from forces and pressure), cutaway, exploded view, kinematics, casting design and assembly drawing. Embedded 3D PDF.",
+      "skills": [
+        "Dimensionnement pneumatique",
+        "Notice de calcul Excel",
+        "Cinématique",
+        "Conception pour le moulage",
+        "Écorché / éclaté",
+        "PDF 3D",
+        "SolidWorks"
+      ],
+      "skillsEn": [
+        "Pneumatic sizing",
+        "Excel calculation sheet",
+        "Kinematics",
+        "Casting design",
+        "Cutaway / exploded view",
+        "3D PDF",
+        "SolidWorks"
+      ],
+      "icon": "assets/uploads/be5-boite-vitesses-icon.png",
+      "poster": "assets/uploads/be5-boite-vitesses-poster.png",
+      "model": "",
+      "video": "",
+      "pdf": "assets/uploads/be1-boite-vitesses.pdf",
+      "visible": true
     }
-  ]
+  ],
+  "atelier": {
+    "introFr": "Concevoir une pièce, c'est une chose ; la fabriquer en est une autre. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine : régler les outils, prendre les origines, programmer en conversationnel et choisir les conditions de coupe.",
+    "introEn": "Designing a part is one thing; making it is another. This page presents the machines I work on at the IUT, and what I can do at the machine: setting tools, taking work offsets, conversational programming and choosing cutting data.",
+    "machines": [
+      {
+        "id": "haas-umc500",
+        "name": "Haas UMC-500",
+        "type": "Centre d'usinage 5 axes",
+        "typeEn": "5-axis machining centre",
+        "dcn": "Haas NGC",
+        "axes": "X · Y · Z + B · C (table à tourillon)",
+        "axesEn": "X · Y · Z + B · C (trunnion table)",
+        "description": "Usinage de pièces complexes en une seule prise grâce aux deux axes rotatifs de la table.",
+        "descriptionEn": "Machining complex parts in a single setup thanks to the table's two rotary axes.",
+        "image": ""
+      },
+      {
+        "id": "haas-3axes",
+        "name": "Fraiseuse Haas 3 axes",
+        "nameEn": "Haas 3-axis mill",
+        "type": "Centre d'usinage vertical",
+        "typeEn": "Vertical machining centre",
+        "dcn": "Haas NGC",
+        "axes": "X · Y · Z",
+        "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
+        "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
+        "image": ""
+      },
+      {
+        "id": "somab",
+        "name": "Tour Somab",
+        "nameEn": "Somab lathe",
+        "type": "Tour à commande numérique",
+        "typeEn": "CNC lathe",
+        "dcn": "",
+        "axes": "X · Z",
+        "description": "Tournage de pièces de révolution, programmé en conversationnel au pied de la machine.",
+        "descriptionEn": "Turning of rotational parts, programmed conversationally at the machine.",
+        "image": ""
+      },
+      {
+        "id": "diam300",
+        "name": "Diam 300",
+        "type": "Tour à commande numérique",
+        "typeEn": "CNC lathe",
+        "dcn": "",
+        "axes": "X · Z",
+        "description": "Tournage, programmé en conversationnel au pied de la machine.",
+        "descriptionEn": "Turning, programmed conversationally at the machine.",
+        "image": ""
+      },
+      {
+        "id": "jade500",
+        "name": "Jade 500",
+        "type": "",
+        "dcn": "",
+        "axes": "",
+        "description": "",
+        "image": ""
+      }
+    ],
+    "skills": [
+      {
+        "id": "jauges",
+        "title": "Jauges outils et corrections",
+        "titleEn": "Tool offsets and corrections",
+        "body": "Chaque outil monté dans la machine a ses propres dimensions : la commande numérique doit connaître sa longueur et, selon le cas, son rayon ou son rayon de bec, pour que la pointe de l'outil arrive exactement à la cote programmée.\n\nJe fais toujours le premier réglage de mes jauges sur un banc de mesure, hors de la machine, jamais directement dedans. Je saisis ensuite les valeurs dans la table d'outils, puis je corrige l'usure à partir des mesures faites sur la pièce.",
+        "bodyEn": "Every tool loaded in the machine has its own dimensions: the CNC control must know its length and, depending on the case, its radius or nose radius, so that the tool tip lands exactly on the programmed dimension.\n\nI always do the initial setting of my tool offsets on a presetting bench, off the machine, never directly inside it. I then enter the values in the tool table, and correct wear based on measurements taken on the part.",
+        "items": [
+          "Premier réglage des jauges sur banc de mesure, hors machine",
+          "Fraisage : jauge de longueur (appelée par G43 H…) et rayon de fraise (compensation G41 / G42)",
+          "Tournage : jauges en X et en Z, rayon de bec et orientation de la plaquette",
+          "Correction d'usure après contrôle de la pièce, sans toucher au programme"
+        ],
+        "itemsEn": [
+          "Initial offset setting on a presetting bench, off the machine",
+          "Milling: length offset (called by G43 H…) and cutter radius (G41 / G42 compensation)",
+          "Turning: X and Z offsets, nose radius and insert orientation",
+          "Wear correction after inspecting the part, without editing the program"
+        ],
+        "example": "Exemple en tournage : un diamètre programmé à Ø25,00 mesure Ø25,04 au micromètre. La pièce est trop grosse de 0,04 mm au diamètre : je saisis une correction d'usure de −0,04 en X (la plupart des tours raisonnent au diamètre) et la pièce suivante sort à la cote.",
+        "exampleEn": "Turning example: a diameter programmed at Ø25.00 measures Ø25.04 with a micrometer. The part is 0.04 mm oversize on diameter: I enter a wear correction of −0.04 in X (most lathes work in diameter) and the next part comes out on size."
+      },
+      {
+        "id": "origines",
+        "title": "Positionner les origines : G54 / G58",
+        "titleEn": "Setting work offsets: G54 / G58",
+        "body": "Le programme est écrit par rapport à une origine choisie sur la pièce (l'origine programme). Sur la machine, il faut dire à la commande numérique où se trouve ce point : c'est la prise d'origine, enregistrée dans un décalage d'origine.\n\nJe prends l'origine par accostage ou au palpeur, puis j'enregistre la position dans le registre correspondant.",
+        "bodyEn": "The program is written relative to an origin chosen on the part (the program zero). On the machine, the CNC control must be told where this point is: this is setting the work offset, stored in a zero offset register.\n\nI pick up the origin by touching off or with a probe, then store the position in the matching register.",
+        "items": [
+          "G54 : origine pièce principale, utilisée par défaut dans mes programmes",
+          "G55 à G59 : autres origines, par exemple pour un second montage ou plusieurs pièces sur la table",
+          "G58 : selon la commande numérique, une origine supplémentaire ou un décalage qui s'ajoute à G54",
+          "Vérification de l'origine avant usinage : déplacement à vide au-dessus de la pièce"
+        ],
+        "itemsEn": [
+          "G54: main part origin, used by default in my programs",
+          "G55 to G59: other origins, e.g. for a second fixture or several parts on the table",
+          "G58: depending on the CNC control, an extra origin or an offset added on top of G54",
+          "Checking the origin before cutting: dry run above the part"
+        ],
+        "example": "En tournage, l'origine en X est naturellement sur l'axe de la broche ; je prends l'origine en Z sur la face dressée de la pièce. En fraisage, je prends X et Y sur les arêtes de la pièce (ou au centre d'un alésage) et Z sur la face supérieure.",
+        "exampleEn": "In turning, the X origin is naturally on the spindle axis; I set the Z origin on the faced end of the part. In milling, I set X and Y on the part edges (or at the centre of a bore) and Z on the top face."
+      },
+      {
+        "id": "conversationnel",
+        "title": "Programmation conversationnelle au pied de la machine",
+        "titleEn": "Conversational programming at the machine",
+        "body": "Sur les tours Somab et Diam 300, je programme directement à la commande numérique, sans passer par un logiciel de FAO : on choisit un cycle (dressage, chariotage, gorge, filetage…), on renseigne les cotes et les conditions de coupe dans des écrans guidés, et la commande génère les trajectoires.\n\nC'est la méthode idéale pour des pièces simples ou unitaires : rapide à mettre en place, et la simulation graphique permet de vérifier le programme avant d'usiner.",
+        "bodyEn": "On the Somab and Diam 300 lathes, I program directly on the CNC control, without CAM software: you pick a cycle (facing, turning, grooving, threading…), fill in the dimensions and cutting data in guided screens, and the control generates the toolpaths.\n\nIt is the ideal method for simple or one-off parts: quick to set up, and the graphic simulation lets me check the program before cutting.",
+        "items": [
+          "Cycles de dressage, de chariotage, de gorge et de filetage",
+          "Saisie des cotes et des conditions de coupe dans les écrans de la commande",
+          "Simulation graphique avant usinage",
+          "Choix entre conversationnel et FAO selon la pièce"
+        ],
+        "itemsEn": [
+          "Facing, turning, grooving and threading cycles",
+          "Entering dimensions and cutting data in the control's screens",
+          "Graphic simulation before cutting",
+          "Choosing between conversational programming and CAM depending on the part"
+        ]
+      },
+      {
+        "id": "conditions",
+        "title": "Conditions de coupe",
+        "titleEn": "Cutting data",
+        "body": "Les conditions de coupe fixent la vitesse de rotation et l'avance de la machine. Elles conditionnent l'état de surface, la durée de vie de l'outil et le temps de cycle. On part des préconisations du fabricant d'outils (vitesse de coupe Vc, avance par tour ou par dent), puis on calcule les valeurs à entrer dans la machine.",
+        "bodyEn": "Cutting data set the spindle speed and the feed of the machine. They drive surface finish, tool life and cycle time. You start from the tool maker's recommendations (cutting speed Vc, feed per revolution or per tooth), then compute the values to enter in the machine.",
+        "items": [
+          "Vitesse de rotation : N = 1000 × Vc / (π × D), en tr/min",
+          "Tournage : vitesse d'avance Vf = f × N (f en mm/tr)",
+          "Fraisage : Vf = fz × Z × N (fz en mm/dent, Z = nombre de dents)",
+          "Profondeur de passe ap et engagement radial ae selon l'opération (ébauche ou finition)"
+        ],
+        "itemsEn": [
+          "Spindle speed: N = 1000 × Vc / (π × D), in rpm",
+          "Turning: feed rate Vf = f × N (f in mm/rev)",
+          "Milling: Vf = fz × Z × N (fz in mm/tooth, Z = number of teeth)",
+          "Depth of cut ap and radial engagement ae depending on the operation (roughing or finishing)"
+        ]
+      },
+      {
+        "id": "controle",
+        "title": "Contrôle de spécifications",
+        "titleEn": "Specification inspection",
+        "body": "Contrôler une pièce, c'est d'abord lire correctement le dessin de définition : cotes tolérancées, tolérances géométriques, références. Il faut ensuite choisir le bon moyen de mesure, mettre la pièce en position, mesurer, puis conclure : la pièce est conforme ou non conforme.\n\nCe contrôle boucle avec l'usinage : un écart mesuré sur la pièce devient une correction d'usure ou un réglage pour la pièce suivante.",
+        "bodyEn": "Inspecting a part starts with reading the definition drawing correctly: toleranced dimensions, geometric tolerances, datums. You then choose the right measuring equipment, position the part, measure, and conclude: the part is compliant or not.\n\nInspection loops back into machining: a deviation measured on the part becomes a wear correction or an adjustment for the next part.",
+        "items": [
+          "Lecture des spécifications : tolérances dimensionnelles, géométriques (planéité, parallélisme, perpendicularité, coaxialité…) et références",
+          "Choix du moyen de mesure adapté à la tolérance à contrôler",
+          "Mesure au marbre avec comparateur, contrôle d'angle à la règle sinus",
+          "Sur MMT : palpage manuel des points, création des spécifications dans le logiciel, contrôle et édition des résultats",
+          "Numérisation au scanner 3D et comparaison au modèle CAO",
+          "Conclusion conforme / non conforme et lien avec les corrections d'usinage"
+        ],
+        "itemsEn": [
+          "Reading specifications: dimensional and geometric tolerances (flatness, parallelism, perpendicularity, coaxiality…) and datums",
+          "Choosing the measuring equipment suited to the tolerance being checked",
+          "Measuring on a surface plate with a dial indicator, checking angles with a sine bar",
+          "On the CMM: manual point probing, creating the specifications in the software, inspection and reporting of results",
+          "3D scanning and comparison with the CAD model",
+          "Compliant / non-compliant conclusion and link with machining corrections"
+        ],
+        "example": "Règle sinus : pour contrôler un angle de 30° avec une règle d'entraxe 100 mm, on place sous un des rouleaux une pile de cales étalons de hauteur h = 100 × sin 30° = 50,00 mm. La face à contrôler est alors parallèle au marbre : le comparateur, déplacé le long de la face, mesure directement l'écart d'angle.",
+        "exampleEn": "Sine bar: to check a 30° angle with a 100 mm sine bar, a stack of gauge blocks of height h = 100 × sin 30° = 50.00 mm is placed under one roller. The face being checked is then parallel to the surface plate: the dial indicator, moved along the face, directly measures the angle deviation."
+      }
+    ],
+    "parts": [],
+    "level": {
+      "title": "Où j'en suis",
+      "titleEn": "Where I stand",
+      "intro": "Je préfère être précis sur mon niveau : voici ce que je fais seul aujourd'hui, et ce que je ne maîtrise pas encore.",
+      "introEn": "I prefer to be precise about my level: here is what I do on my own today, and what I have not mastered yet.",
+      "can": [
+        "Premier réglage des jauges outils sur banc de mesure",
+        "Saisie de la table d'outils et corrections d'usure",
+        "Prise d'origine pièce (G54) par accostage ou palpeur",
+        "Programmation conversationnelle sur les tours Somab et Diam 300",
+        "Choix et calcul des conditions de coupe",
+        "Contrôle de spécifications au marbre, au comparateur et à la règle sinus",
+        "MMT : palpage manuel, création des spécifications dans le logiciel, contrôle et résultats"
+      ],
+      "canEn": [
+        "Initial tool offset setting on a presetting bench",
+        "Entering the tool table and wear corrections",
+        "Setting the part origin (G54) by touching off or probing",
+        "Conversational programming on the Somab and Diam 300 lathes",
+        "Choosing and calculating cutting data",
+        "Specification inspection on a surface plate, with dial indicators and a sine bar",
+        "CMM: manual probing, creating specifications in the software, inspection and results"
+      ],
+      "cannot": [
+        "Le réglage complet de la machine",
+        "Le montage des mors et des systèmes de serrage",
+        "Le diagnostic d'une erreur ou d'une alarme : dans ce cas, je fais appel au professeur",
+        "MMT : créer un programme de mesure automatique pour le contrôle en série",
+        "Usinage sur machines conventionnelles (tour et fraiseuse manuels)"
+      ],
+      "cannotEn": [
+        "Full machine setup",
+        "Mounting jaws and workholding systems",
+        "Diagnosing an error or alarm: in that case, I call on the teacher",
+        "CMM: creating an automatic measuring program for series inspection",
+        "Machining on manual machine tools (conventional lathe and milling machine)"
+      ],
+      "goal": "Prochains objectifs : savoir utiliser les machines conventionnelles (tour et fraiseuse manuels), et savoir mettre en place seul une cellule d'usinage complète, du montage du serrage à la première pièce bonne.",
+      "goalEn": "Next goals: learning to use manual machine tools (conventional lathe and milling machine), and being able to set up a complete machining cell on my own, from mounting the workholding to the first good part."
+    },
+    "metrology": {
+      "title": "La salle de métrologie",
+      "titleEn": "The metrology room",
+      "intro": "Une pièce n'est terminée que lorsqu'elle est contrôlée. L'atelier dispose d'une salle de métrologie où l'on vérifie que les pièces respectent les spécifications du dessin de définition.",
+      "introEn": "A part is only finished once it has been inspected. The workshop has a metrology room where parts are checked against the specifications of the definition drawing.",
+      "equipment": [
+        {
+          "id": "mmt",
+          "name": "Machines à mesurer tridimensionnelles (MMT)",
+          "nameEn": "Coordinate measuring machines (CMM)",
+          "count": "× 2",
+          "description": "Palpage de points sur la pièce pour reconstruire les surfaces et contrôler les cotes et les tolérances géométriques.",
+          "descriptionEn": "Probing points on the part to rebuild its surfaces and check dimensions and geometric tolerances.",
+          "image": ""
+        },
+        {
+          "id": "marbre",
+          "name": "Marbres et comparateurs",
+          "nameEn": "Surface plates and dial indicators",
+          "count": "",
+          "description": "Le marbre sert de surface de référence ; le comparateur mesure les écarts : planéité, parallélisme, hauteurs, faux-rond.",
+          "descriptionEn": "The surface plate is the reference plane; the dial indicator measures deviations: flatness, parallelism, heights, runout.",
+          "image": ""
+        },
+        {
+          "id": "sinus",
+          "name": "Règle sinus",
+          "nameEn": "Sine bar",
+          "count": "",
+          "description": "Contrôle précis des angles et des cônes à l'aide de cales étalons.",
+          "descriptionEn": "Accurate inspection of angles and tapers using gauge blocks.",
+          "image": ""
+        },
+        {
+          "id": "scanner3d",
+          "name": "Scanner 3D",
+          "nameEn": "3D scanner",
+          "count": "",
+          "description": "Numérisation de la pièce en nuage de points, comparé au modèle CAO pour visualiser les écarts sur toute la surface.",
+          "descriptionEn": "Digitising the part into a point cloud, compared with the CAD model to visualise deviations across the whole surface.",
+          "image": ""
+        }
+      ]
+    }
+  }
 };

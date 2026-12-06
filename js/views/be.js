@@ -1,6 +1,7 @@
 import { escapeHtml, t } from '../utils.js';
 import { ensureModelViewer } from '../modelviewer.js';
 import { navigate } from '../router.js';
+import { carouselControls } from '../carousel.js';
 
 const GLYPH = `<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
   <circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="M4 24h6M38 24h6M24 4v6M24 38v6" stroke-dasharray="4 2"/></svg>`;
@@ -31,9 +32,16 @@ export function renderBeView(data, lang, id, project = {}) {
         <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>
       </div>
     </section>
+    ${list.length ? `
+    <section class="section">
+      <div class="container">
+        ${renderBeCarousel(list, lang)}
+      </div>
+    </section>` : ''}
     <section class="section">
       <div class="container">
         ${list.length ? `
+          <h2 class="be-rail-title">${en ? 'All engineering design projects' : 'Tous les bureaux d’études'}</h2>
           <ul class="be-rail" role="list">
             ${list.map((b) => `
               <li>
@@ -46,6 +54,45 @@ export function renderBeView(data, lang, id, project = {}) {
       </div>
     </section>
     <div id="be-modal-root">${current ? renderModal(current, list, lang) : ''}</div>`;
+}
+
+// Carrousel : une diapositive par BE. Média = vidéo (rotation 3D en MP4/WebM) si renseignée, sinon l'image de présentation.
+function slideMedia(b) {
+  if (b.video) {
+    return `<video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline preload="metadata" aria-label="${escapeHtml(b.title || '')}"></video>`;
+  }
+  if (b.poster) return `<img src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" loading="lazy" />`;
+  return `<span class="be-slide-glyph">${GLYPH}</span>`;
+}
+
+function renderBeCarousel(list, lang) {
+  const en = lang === 'en';
+  return `
+    <div class="carousel be-carousel" id="be-carousel" role="region" aria-roledescription="carousel" aria-label="${en ? 'Engineering design projects' : 'Bureaux d’études'}">
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          ${list.map((b, i) => {
+            const skills = pick(lang, b.skills, b.skillsEn).slice(0, 5);
+            const summary = (b.summary || '').split(/\n{2,}/)[0] || '';
+            return `
+            <article class="featured-lead carousel-slide be-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${list.length}">
+              <a class="be-slide-media" href="${BE_BASE}/${encodeURIComponent(b.id)}" aria-label="${escapeHtml(b.title || '')}">${slideMedia(b)}</a>
+              <div style="display:grid;gap:12px;">
+                <div class="meta-line">${escapeHtml(b.code || '')}${b.code && b.year ? ' · ' : ''}${escapeHtml(b.year || '')}</div>
+                <h3><a href="${BE_BASE}/${encodeURIComponent(b.id)}">${escapeHtml(b.title || '')}</a></h3>
+                ${summary ? `<p>${escapeHtml(summary)}</p>` : ''}
+                ${skills.length ? `<div class="tag-row">${skills.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+                <div class="be-slide-actions">
+                  <a class="btn btn-primary btn-sm" href="${BE_BASE}/${encodeURIComponent(b.id)}">${en ? 'Open the project' : 'Voir le bureau d’études'}</a>
+                  ${b.pdf ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(b.pdf)}" target="_blank" rel="noopener">PDF</a>` : ''}
+                </div>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div>
+      ${carouselControls(list.map((b) => b.title || b.code || ''), lang)}
+    </div>`;
 }
 
 function viewer(b, lang) {

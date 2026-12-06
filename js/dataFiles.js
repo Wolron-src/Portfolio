@@ -1,4 +1,4 @@
-// Découpage du contenu : un fichier JSON par page (accueil, parcours, contact), par projet et par BE.
+// Découpage du contenu : un fichier JSON par page (accueil, parcours, atelier, contact), par projet et par BE.
 // Le site assemble ces fichiers au chargement ; l'admin ne republie que ceux qui ont changé.
 const HOME_KEYS = ['heroTitle', 'heroTitleEn', 'heroEyebrow', 'heroDescriptionFr', 'heroDescriptionEn', 'heroPhoto', 'featuredIds'];
 
@@ -16,6 +16,7 @@ export function splitData(d) {
   files.set('data/accueil.json', text(home));
   files.set('data/parcours.json', text({ profile: d.profile || {}, education: d.education || [], experiences: d.experiences || [] }));
   files.set('data/contact.json', text(d.contact || {}));
+  files.set('data/atelier.json', text(d.atelier || {}));
   projects.forEach((p) => files.set(`data/projets/${fileSafe(p.id || p.slug)}.json`, text(p)));
   bes.forEach((b) => files.set(`data/be/${fileSafe(b.id)}.json`, text(b)));
   files.set('data/index.json', text({
@@ -34,6 +35,7 @@ export async function loadSplit(getJson) {
   );
   const projects = await Promise.all((idx.projets || []).map((id) => getJson(`data/projets/${id}.json`)));
   const bes = await Promise.all((idx.be || []).map((id) => getJson(`data/be/${id}.json`)));
+  const atelier = await getJson('data/atelier.json').catch(() => ({}));
   return {
     version: idx.version,
     updatedAt: idx.updatedAt,
@@ -43,6 +45,7 @@ export async function loadSplit(getJson) {
     experiences: parcours.experiences,
     projects,
     contact,
-    bureauxEtudes: bes
+    bureauxEtudes: bes,
+    atelier
   };
 }
