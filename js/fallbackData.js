@@ -1823,5 +1823,216 @@ export const FALLBACK_DATA = {
         }
       ]
     }
+  },
+  "creations": {
+    "introFr": "En dehors de la mécanique, j'aime aussi créer de mes mains. Cette page rassemble les figurines que j'imprime en résine puis peins à la main, ainsi que quelques dessins réalisés par-ci par-là.",
+    "introEn": "Outside of engineering, I also enjoy making things with my hands. This page gathers the miniatures I print in resin and then paint by hand, along with a few drawings made here and there.",
+    "sections": [
+      {
+        "id": "figurines",
+        "title": "Peinture sur figurines",
+        "titleEn": "Miniature painting",
+        "body": "J'imprime mes figurines avec mon imprimante 3D résine, puis je les peins à la main. C'est un travail de patience et de précision : un pinceau fin, des couches successives et beaucoup d'attention à des détails qui ne mesurent parfois que quelques millimètres.",
+        "bodyEn": "I print my miniatures on my resin 3D printer, then paint them by hand. It takes patience and precision: a fine brush, successive layers and close attention to details that are sometimes only a few millimetres across.",
+        "steps": [
+          {
+            "title": "Impression résine",
+            "titleEn": "Resin printing",
+            "text": "Préparation du fichier (orientation, supports) puis impression.",
+            "textEn": "Preparing the file (orientation, supports), then printing."
+          },
+          {
+            "title": "Nettoyage et post-cuisson",
+            "titleEn": "Washing and curing",
+            "text": "Lavage de la résine non durcie, retrait des supports, durcissement aux UV.",
+            "textEn": "Washing off uncured resin, removing supports, UV curing."
+          },
+          {
+            "title": "Sous-couche",
+            "titleEn": "Priming",
+            "text": "Une base uniforme pour que la peinture accroche.",
+            "textEn": "An even base coat so the paint adheres."
+          },
+          {
+            "title": "Peinture",
+            "titleEn": "Painting",
+            "text": "Aplats, ombres et lumières, puis les détails au pinceau fin.",
+            "textEn": "Base colours, shading and highlights, then the fine details."
+          }
+        ],
+        "items": [
+          {
+            "image": "assets/creations/figurines/figurine-01.jpg",
+            "width": 1134,
+            "height": 1134,
+            "title": "Viking",
+            "titleEn": "Viking",
+            "caption": "Fourrure, cuir et métal : trois matières à rendre sur une même pièce.",
+            "captionEn": "Fur, leather and metal: three materials to render on a single piece.",
+            "more": [
+              {
+                "image": "assets/creations/figurines/figurine-02.jpg",
+                "width": 1134,
+                "height": 982,
+                "caption": "De dos : les plis de la cape travaillés en ombres et lumières.",
+                "captionEn": "Back view: the folds of the cape worked in shadows and highlights."
+              },
+              {
+                "image": "assets/creations/figurines/figurine-03.jpg",
+                "width": 900,
+                "height": 1600,
+                "caption": "À côté d'un réglet : environ 5 cm de haut.",
+                "captionEn": "Next to a ruler: about 5 cm tall."
+              }
+            ]
+          },
+          {
+            "image": "assets/creations/figurines/figurine-04.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Doom Slayer",
+            "titleEn": "Doom Slayer",
+            "caption": "Armure verte et lame rougeoyante, sur son socle « Doom Eternal ».",
+            "captionEn": "Green armour and glowing blade, on its \"Doom Eternal\" base."
+          },
+          {
+            "image": "assets/creations/figurines/figurine-05.jpg",
+            "width": 1134,
+            "height": 663,
+            "title": "Loup de pierre",
+            "titleEn": "Stone wolf",
+            "caption": "Roche et mousse : un jeu de gris et de verts.",
+            "captionEn": "Rock and moss: an interplay of greys and greens."
+          },
+          {
+            "image": "assets/creations/figurines/figurine-06.jpg",
+            "width": 1134,
+            "height": 608,
+            "title": "Loup d'eau",
+            "titleEn": "Water wolf",
+            "caption": "Dégradés de bleu nuit.",
+            "captionEn": "Midnight-blue gradients."
+          },
+          {
+            "image": "assets/creations/figurines/figurine-07.jpg",
+            "width": 1134,
+            "height": 559,
+            "title": "Créature d'ombre, violette",
+            "titleEn": "Shadow creature, purple",
+            "caption": "Reflets violets sur une base sombre.",
+            "captionEn": "Purple highlights over a dark base."
+          },
+          {
+            "image": "assets/creations/figurines/figurine-08.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Stitch en vampire",
+            "titleEn": "Stitch as a vampire",
+            "caption": "",
+            "captionEn": ""
+          },
+          {
+            "image": "assets/creations/figurines/figurine-09.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Grogu en deux tailles",
+            "titleEn": "Grogu in two sizes",
+            "caption": "Le même modèle imprimé à deux échelles.",
+            "captionEn": "The same model printed at two scales."
+          },
+          {
+            "image": "assets/creations/figurines/figurine-10.jpg",
+            "width": 1600,
+            "height": 1205,
+            "title": "Soldats Spartan (Halo)",
+            "titleEn": "Spartan soldiers (Halo)",
+            "caption": "Armure verte.",
+            "captionEn": "Green armour."
+          }
+        ]
+      },
+      {
+        "id": "dessins",
+        "title": "Dessins et customisation",
+        "titleEn": "Drawings and customisation",
+        "body": "Quelques dessins réalisés par-ci par-là, au crayon, à l'encre ou en couleur, et parfois directement sur des objets : un capot d'ordinateur portable, un écran.",
+        "bodyEn": "A few drawings made here and there, in pencil, ink or colour, and sometimes straight onto objects: a laptop lid, a monitor.",
+        "steps": [],
+        "items": [
+          {
+            "image": "assets/creations/dessins/dessin-01.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Crâne",
+            "titleEn": "Skull",
+            "caption": "Encre et couleur.",
+            "captionEn": "Ink and colour."
+          },
+          {
+            "image": "assets/creations/dessins/dessin-02.jpg",
+            "width": 1600,
+            "height": 900,
+            "title": "Portrait au crayon",
+            "titleEn": "Pencil portrait",
+            "caption": "",
+            "captionEn": ""
+          },
+          {
+            "image": "assets/creations/dessins/dessin-03.jpg",
+            "width": 1600,
+            "height": 900,
+            "title": "Portrait style manga",
+            "titleEn": "Manga-style portrait",
+            "caption": "",
+            "captionEn": ""
+          },
+          {
+            "image": "assets/creations/dessins/dessin-04.jpg",
+            "width": 1600,
+            "height": 900,
+            "title": "Paysage à l'encre",
+            "titleEn": "Ink landscape",
+            "caption": "Volumes rendus par hachures.",
+            "captionEn": "Volumes rendered with hatching."
+          },
+          {
+            "image": "assets/creations/dessins/dessin-05.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Étude d'escaliers",
+            "titleEn": "Staircase study",
+            "caption": "Perspective et ombres portées.",
+            "captionEn": "Perspective and cast shadows."
+          },
+          {
+            "image": "assets/creations/dessins/dessin-06.jpg",
+            "width": 1600,
+            "height": 900,
+            "title": "Étude de décor",
+            "titleEn": "Scenery study",
+            "caption": "",
+            "captionEn": ""
+          },
+          {
+            "image": "assets/creations/dessins/dessin-07.jpg",
+            "width": 1600,
+            "height": 900,
+            "title": "Capot d'ordinateur portable peint",
+            "titleEn": "Painted laptop lid",
+            "caption": "Un vieux portable devenu support de peinture.",
+            "captionEn": "An old laptop turned into a canvas."
+          },
+          {
+            "image": "assets/creations/dessins/dessin-08.jpg",
+            "width": 900,
+            "height": 1600,
+            "title": "Écran d'ordinateur peint",
+            "titleEn": "Painted computer monitor",
+            "caption": "",
+            "captionEn": ""
+          }
+        ]
+      }
+    ]
   }
 };

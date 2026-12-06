@@ -6,6 +6,7 @@ import { mountShaft } from './views/shaft.js';
 import { mountStewart } from './views/stewart.js';
 import { mountCarousel } from './carousel.js';
 import { renderAtelierView, bindAtelier } from './views/atelier.js';
+import { renderCreationsView } from './views/creations.js';
 import { renderBeView, bindBe, visibleBes, BE_SLUG } from './views/be.js';
 import { ensureModelViewer } from './modelviewer.js';
 import { renderHomeView, mountFeaturedCarousel } from './views/home.js';
@@ -74,6 +75,7 @@ function updateChrome(data, lang, routeName) {
     home: lang === 'en' ? 'Home' : 'Accueil',
     projects: lang === 'en' ? 'Projects' : 'Projets',
     atelier: lang === 'en' ? 'Workshop' : 'Atelier',
+    creations: lang === 'en' ? 'Creative work' : 'Créations',
     about: lang === 'en' ? 'Background' : 'Parcours',
     contact: 'Contact'
   };
@@ -226,6 +228,7 @@ function pageTitle(routeName, data, route, lang, isBePage) {
   const names = {
     projects: en ? 'Projects' : 'Projets',
     atelier: en ? 'Workshop' : 'Atelier',
+    creations: en ? 'Creative work' : 'Créations',
     about: en ? 'Background' : 'Parcours',
     contact: 'Contact',
     admin: 'Administration',
@@ -285,6 +288,9 @@ function render() {
       break;
     case 'atelier':
       html = renderAtelierView(data, lang);
+      break;
+    case 'creations':
+      html = renderCreationsView(data, lang);
       break;
     case 'contact':
       html = renderContactView(data, lang);

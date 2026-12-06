@@ -24,6 +24,9 @@ export function parseRoute() {
   if (segments[0] === 'atelier' || segments[0] === 'workshop') {
     return { name: 'atelier', sheet: 'ATELIER', num: '05', params: {}, query };
   }
+  if (segments[0] === 'creations' || segments[0] === 'arts') {
+    return { name: 'creations', sheet: 'CRÉATIONS', num: '06', params: {}, query };
+  }
   if (segments[0] === 'contact') {
     return { name: 'contact', sheet: 'FEUILLE 4/4', num: '04', params: {}, query };
   }
