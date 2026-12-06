@@ -5,7 +5,7 @@
   "taglineEn": "Mechanical & Production Engineering student (IUT de Cachan — Paris-Saclay) · Mechatronics design apprentice at Ampere Energy",
   "defaultLang": "fr",
   "maintenance": {
-    "enabled": false,
+    "enabled": true,
     "titleFr": "Portfolio en cours de mise à jour",
     "titleEn": "Portfolio under maintenance",
     "messageFr": "De nouveaux dossiers techniques et captures CAO/FAO sont en cours d'ajout. Le site sera de nouveau accessible très prochainement.",
@@ -271,5 +271,6 @@
       "fr": "bureau d'étude",
       "en": "engineering design project"
     }
-  ]
+  ],
+  "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy"
 }
