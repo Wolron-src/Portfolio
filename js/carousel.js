@@ -1,4 +1,5 @@
 // Carrousel horizontal réutilisable (accueil, bureaux d'études) :
+// flèches centrées verticalement sur les côtés du cadre, indicateurs et pause centrés en bas du cadre ;
 // défilement automatique, pause au survol / focus / hors écran / onglet caché, flèches, points, glisser au doigt.
 // Les vidéos éventuelles des diapositives ne jouent que sur la diapositive visible.
 import { escapeHtml } from './utils.js';
@@ -10,12 +11,14 @@ export function carouselControls(titles, lang) {
   const en = lang === 'en';
   return `
     <div class="carousel-controls">
-      <button type="button" class="carousel-btn" data-carousel="prev" aria-label="${en ? 'Previous' : 'Précédent'}">&#8592;</button>
-      <div class="carousel-dots">
-        ${titles.map((title, i) => `<button type="button" class="carousel-dot" data-carousel-go="${i}" aria-label="${escapeHtml(title)}"><span class="carousel-progress"></span></button>`).join('')}
+      <button type="button" class="carousel-btn carousel-arrow carousel-prev" data-carousel="prev" aria-label="${en ? 'Previous' : 'Précédent'}">&#8592;</button>
+      <button type="button" class="carousel-btn carousel-arrow carousel-next" data-carousel="next" aria-label="${en ? 'Next' : 'Suivant'}">&#8594;</button>
+      <div class="carousel-bar">
+        <div class="carousel-dots">
+          ${titles.map((title, i) => `<button type="button" class="carousel-dot" data-carousel-go="${i}" aria-label="${escapeHtml(title)}"><span class="carousel-progress"></span></button>`).join('')}
+        </div>
+        <button type="button" class="carousel-btn carousel-pause" data-carousel="toggle" aria-pressed="false" aria-label="${en ? 'Pause autoplay' : 'Mettre en pause le défilement'}">&#10073;&#10073;</button>
       </div>
-      <button type="button" class="carousel-btn" data-carousel="next" aria-label="${en ? 'Next' : 'Suivant'}">&#8594;</button>
-      <button type="button" class="carousel-btn carousel-pause" data-carousel="toggle" aria-pressed="false" aria-label="${en ? 'Pause autoplay' : 'Mettre en pause le défilement'}">&#10073;&#10073;</button>
     </div>`;
 }
 
@@ -77,8 +80,8 @@ export function mountCarousel(root, { delay = CAROUSEL_DELAY, startPaused = fals
   if (userPaused && toggleBtn) { toggleBtn.setAttribute('aria-pressed', 'true'); toggleBtn.innerHTML = '&#9654;'; }
 
   const vp = root.querySelector('.carousel-viewport');
-  vp.addEventListener('mouseenter', () => { hover = true; sync(); });
-  vp.addEventListener('mouseleave', () => { hover = false; restartProgress(); sync(); });
+  root.addEventListener('mouseenter', () => { hover = true; sync(); });
+  root.addEventListener('mouseleave', () => { hover = false; restartProgress(); sync(); });
   root.addEventListener('focusin', () => { focus = true; sync(); });
   root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) { focus = false; restartProgress(); sync(); } });
   root.addEventListener('keydown', (e) => {

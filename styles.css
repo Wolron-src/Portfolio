@@ -1594,3 +1594,20 @@ h1[tabindex="-1"]:focus { outline: none; }
 .admin-live-maint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid #16a34a; border-radius: var(--radius); background: var(--surface); }
 .admin-live-maint.is-on { border-left-color: #d97706; background: var(--accent-2-soft); }
 .contact-email strong { overflow-wrap: anywhere; }
+
+/* ================= Carrousels : commandes dans le cadre =================
+   Flèches au milieu des côtés, indicateurs (oblongs) + pause centrés en bas du cadre. */
+.carousel .carousel-slide { padding-bottom: 64px; }
+.carousel-controls { position: absolute; inset: 0; margin: 0; pointer-events: none; display: block; }
+.carousel-controls > * { pointer-events: auto; }
+.carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; font-size: 1.1rem; box-shadow: var(--shadow-2); }
+.carousel-prev { left: -14px; }
+.carousel-next { right: -14px; }
+.carousel-bar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(8px); box-shadow: var(--shadow-1); }
+.carousel-bar .carousel-dots { flex: none; width: clamp(140px, 30vw, 320px); max-width: none; }
+.carousel-bar .carousel-pause { margin-left: 0; width: 32px; height: 32px; }
+@media (max-width: 640px) {
+  .carousel-prev { left: -8px; }
+  .carousel-next { right: -8px; }
+  .carousel-arrow { top: 38%; width: 40px; height: 40px; }
+}
