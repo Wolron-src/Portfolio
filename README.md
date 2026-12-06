@@ -29,17 +29,21 @@ Site portfolio statique, responsive (PC & mobile), interconnecté et administrab
 
 ## Configurer l'espace Administration (`#/admin`)
 
-### 1. Code d'accès local (aperçu navigateur)
-- Code initial par défaut : `gmp2025` (modifiable directement dans l'onglet **GitHub Sync & JSON**).
-- En mode local uniquement, vos modifications sont sauvegardées dans le `localStorage` de votre navigateur.
+### Sécurité de l'accès
+Le site est statique : aucun mot de passe n'est stocké dans le code ni dans le dépôt. La seule clé est un **jeton GitHub** (fine-grained PAT), vérifié auprès de GitHub à chaque connexion :
+- l'accès est réservé à l'administrateur du dépôt `Wolron-src/Portfolio` (constante `REPO` dans `js/auth.js`) ;
+- le jeton n'est jamais stocké en clair : en mémoire pendant la session, et, si on le souhaite, **chiffré sur l'appareil** (AES-GCM 256 bits, clé dérivée d'une phrase secrète par PBKDF2-SHA-256, 600 000 itérations). La phrase secrète n'est enregistrée nulle part ;
+- verrouillage automatique après 30 min d'inactivité ou à la fermeture de l'onglet, blocage de 60 s après 5 essais ratés ;
+- la page admin applique une politique de sécurité (CSP) : seuls les scripts du site s'exécutent et le jeton ne peut être envoyé qu'à `api.github.com` ; elle refuse d'être affichée dans un cadre.
 
-### 2. Publication réelle pour tous les visiteurs (GitHub Sync)
-Pour que le mode maintenance ou vos nouveaux projets s'affichent pour tout le monde (PC et téléphone) :
+Jeton perdu, appareil perdu ou doute : **révoque le jeton sur GitHub**, il devient inutilisable partout. Phrase secrète oubliée : *Oublier cet appareil* sur l'écran de connexion, puis reconnexion avec le jeton.
+
+### Créer le jeton et se connecter
 1. Sur GitHub, ouvrez **Settings (de votre compte) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. Donnez un nom au token et choisissez **Only select repositories** → sélectionnez uniquement votre dépôt `portfolio`.
-3. Sous **Repository permissions**, réglez **Contents** sur **Read and write**.
-4. Générez le token (`github_pat_...`).
-5. Ouvrez votre site → `#/admin` → onglet **GitHub Sync & JSON** → renseignez votre pseudo GitHub, le nom du dépôt, la branche (`main`) et le token → cliquez sur **Tester la connexion** puis **Enregistrer**.
+2. **Only select repositories** → uniquement le dépôt du portfolio. Expiration conseillée : 90 jours.
+3. Sous **Repository permissions**, réglez **Contents** sur **Read and write** (rien d'autre).
+4. Générez le token (`github_pat_...`) : il ne s'affiche qu'une fois.
+5. Ouvrez `/admin/`, collez le jeton, choisissez une phrase secrète (12 caractères minimum) pour le mémoriser chiffré sur cet appareil. Les fois suivantes, la phrase secrète suffit.
 6. À chaque modification, cliquez sur **Publier sur GitHub** : les fichiers de `data/` modifiés (et vos images téléversées dans `assets/uploads/`) sont commités automatiquement et GitHub Pages met le site à jour.
 
 ---
@@ -65,7 +69,6 @@ Puis ouvrez `http://localhost:8000` dans votre navigateur.
 - **Modèles 3D** : bloc *+ Modèle 3D* (fichier `.glb`). La visionneuse (`js/vendor/model-viewer.min.js`, ~0,9 Mo) ne se charge que sur les pages qui en contiennent.
 - **Vidéos locales** : MP4 H.264, 1280 px, 15 à 25 Mo conseillés (limite GitHub : 100 Mo par fichier).
 - **À propos** : Études / Expériences (logos Ampere et Renault Group) / Compétences transverses / Compétences brutes.
-- Le code d'accès admin par défaut (`gmp2025`) est à changer dans l'onglet GitHub. Il ne protège que l'interface : seul le jeton GitHub protège la publication.
 
 
 ---

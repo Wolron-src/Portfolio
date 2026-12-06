@@ -108,6 +108,10 @@ export function renderAboutView(data, lang) {
             <div class="soft-card">
               <h3>${escapeHtml(t(lang, s.nameFr || s.name, s.nameEn))}</h3>
               ${t(lang, s.proofFr, s.proofEn) ? `<p>${escapeHtml(t(lang, s.proofFr, s.proofEn))}</p>` : ''}
+              ${(s.links || []).length ? `
+                <ul class="soft-links" aria-label="${en ? 'Examples in this portfolio' : 'Exemples dans ce portfolio'}">
+                  ${s.links.map((l) => `<li><a href="${escapeHtml(l.href)}${l.scroll ? `?section=${encodeURIComponent(l.scroll)}` : ''}" class="text-link">${escapeHtml(l.label)} &rarr;</a></li>`).join('')}
+                </ul>` : ''}
             </div>`).join('')}
         </div>
       </div>

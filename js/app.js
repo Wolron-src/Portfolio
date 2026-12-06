@@ -319,6 +319,9 @@ function render() {
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountFeaturedCarousel();
   if (effectiveRoute === 'atelier') bindAtelier();
+  if (route.query.section) {
+    requestAnimationFrame(() => document.getElementById(route.query.section)?.scrollIntoView({ block: 'start' }));
+  }
   mountShaft(); // démonstration FAO (page du projet TopSolid), sans effet si absente
   mountStewart(); // plateforme de Stewart (page Glados-Home), sans effet si absente
   if (isBePage) {

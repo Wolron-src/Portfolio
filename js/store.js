@@ -1,13 +1,9 @@
 import { FALLBACK_DATA } from './fallbackData.js';
 import { splitData, loadSplit } from './dataFiles.js';
+import { REPO, getToken, isUnlocked } from './auth.js';
 
 const DRAFT_KEY = 'gj_portfolio_draft_v1';
-const GH_CFG_KEY = 'gj_portfolio_github_cfg_v1';
-const ADMIN_SESSION_KEY = 'gj_portfolio_admin_session_v1';
 const LANG_KEY = 'gj_portfolio_lang_v1';
-const LOCAL_PASS_KEY = 'gj_portfolio_local_pass_v1';
-
-const DEFAULT_PASS = 'gmp2025';
 
 function utf8ToBase64(str) {
   const bytes = new TextEncoder().encode(str);
@@ -31,7 +27,8 @@ export const store = {
   data: null,
   hasDraft: false,
   lang: localStorage.getItem(LANG_KEY) || 'fr',
-  isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === '1',
+  // Vrai seulement si une session admin est ouverte dans cet onglet (jeton GitHub vérifié, voir auth.js).
+  get isAdmin() { return isUnlocked(); },
 
   // Les visiteurs (et le propriétaire hors connexion admin) voient toujours la version publiée, jamais un brouillon local.
   get viewData() { return this.isAdmin || window.__ADMIN_PAGE__ ? this.data : this.publishedData; },
@@ -100,41 +97,9 @@ export const store = {
     return JSON.stringify(this.data, null, 2);
   },
 
-  verifyLocalPass(pass) {
-    const saved = localStorage.getItem(LOCAL_PASS_KEY) || DEFAULT_PASS;
-    return pass === saved;
-  },
-
-  setLocalPass(newPass) {
-    if (newPass && newPass.length >= 4) {
-      localStorage.setItem(LOCAL_PASS_KEY, newPass);
-    }
-  },
-
-  setAdminSession(active) {
-    this.isAdmin = Boolean(active);
-    if (this.isAdmin) {
-      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-    } else {
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    }
-  },
-
+  // Dépôt fixe (voir auth.js) ; le jeton ne vit qu'en mémoire, pendant la session admin.
   getGithubConfig() {
-    try {
-      return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
-    } catch {
-      return {};
-    }
-  },
-
-  saveGithubConfig(cfg) {
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify({
-      owner: (cfg.owner || '').trim(),
-      repo: (cfg.repo || '').trim(),
-      branch: (cfg.branch || 'main').trim() || 'main',
-      token: (cfg.token || '').trim()
-    }));
+    return { ...REPO, token: getToken() };
   },
 
   async testGithubConnection(cfgInput) {

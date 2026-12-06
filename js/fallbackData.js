@@ -409,38 +409,109 @@ export const FALLBACK_DATA = {
       {
         "nameFr": "Esprit analytique",
         "nameEn": "Analytical mindset",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "Face à une panne, je procède par élimination : sur mon convertisseur GIMX, j'ai appris à tester chaque composant séparément pour isoler des cartes UART défectueuses. Pour la tête de GLaDOS, j'ai d'abord posé la géométrie de la plateforme de Stewart avant de choisir une motorisation.",
+        "proofEn": "When something fails, I work by elimination: on my GIMX adapter, I learned to test each component on its own to isolate faulty UART boards. For GLaDOS's head, I first worked out the geometry of the Stewart platform before choosing how to drive it.",
+        "links": [
+          {
+            "label": "Convertisseur GIMX : les difficultés",
+            "labelEn": "GIMX adapter: the difficulties",
+            "href": "#/projets/sim-racing"
+          },
+          {
+            "label": "GLaDOS : plateforme de Stewart",
+            "labelEn": "GLaDOS: Stewart platform",
+            "href": "#/projets/glados-home"
+          }
+        ]
       },
       {
         "nameFr": "Fiabilité et respect des délais",
         "nameEn": "Reliability and meeting deadlines",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "Cinq dossiers de définition rendus pendant le BUT, chacun pour une échéance fixée. En stage chez Périgny Garden, je répondais du bon fonctionnement de tout le parc de machines motorisées de l'entreprise.",
+        "proofEn": "Five design dossiers delivered during my degree, each to a set deadline. During my internship at Périgny Garden, I was responsible for keeping the company's whole fleet of powered machines in working order.",
+        "links": [
+          {
+            "label": "Bureaux d'études",
+            "labelEn": "Engineering design projects",
+            "href": "#/projets/bureau-detude"
+          },
+          {
+            "label": "Stage chez Périgny Garden",
+            "labelEn": "Internship at Périgny Garden",
+            "href": "#/parcours",
+            "scroll": "experiences"
+          }
+        ]
       },
       {
         "nameFr": "Débrouillardise",
         "nameEn": "Resourcefulness",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "Remettre à niveau une imprimante 3D de 2018 (Klipper, Raspberry Pi, BLTouch) ou faire reconnaître un volant par une console grâce à un logiciel libre : j'apprends en lisant la documentation et en essayant, comme lors de ma première utilisation de Linux.",
+        "proofEn": "Upgrading a 2018 3D printer (Klipper, Raspberry Pi, BLTouch) or getting a console to recognise a steering wheel with open-source software: I learn by reading the documentation and trying things out, as I did the first time I used Linux.",
+        "links": [
+          {
+            "label": "Imprimante 3D Ender 3",
+            "labelEn": "Ender 3 3D printer",
+            "href": "#/projets/imprimante-3d-ender-3"
+          },
+          {
+            "label": "Convertisseur GIMX",
+            "labelEn": "GIMX adapter",
+            "href": "#/projets/sim-racing"
+          }
+        ]
       },
       {
         "nameFr": "Coopération inter-services",
         "nameEn": "Cross-team cooperation",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "En alternance chez Ampere Energy, je travaille sur le Powertrain des véhicules électriques. Mon stage aux Ateliers Bony m'avait déjà montré comment s'articulent les différentes étapes d'une activité technique.",
+        "proofEn": "As a work-study apprentice at Ampere Energy, I work on the powertrain of electric vehicles. My internship at Ateliers Bony had already shown me how the different stages of a technical activity fit together.",
+        "links": [
+          {
+            "label": "Alternance chez Ampere Energy",
+            "labelEn": "Apprenticeship at Ampere Energy",
+            "href": "#/parcours",
+            "scroll": "experiences"
+          }
+        ]
       },
       {
         "nameFr": "Capacité à travailler seul",
         "nameEn": "Working independently",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "Au pied des machines, je règle seul mes jauges outils, mes origines pièce et mes programmes conversationnels. Mes projets personnels, comme GLaDOS (voix de synthèse, Home Assistant, partie mécanique), avancent sur mon temps libre et à ma propre initiative.",
+        "proofEn": "At the machine, I set my tool offsets, part origins and conversational programs on my own. My personal projects, such as GLaDOS (synthetic voice, Home Assistant, mechanical design), move forward in my free time and on my own initiative.",
+        "links": [
+          {
+            "label": "Atelier : ce que je fais en autonomie",
+            "labelEn": "Workshop: what I do on my own",
+            "href": "#/atelier",
+            "scroll": "atelier-niveau"
+          },
+          {
+            "label": "Projet GLaDOS",
+            "labelEn": "GLaDOS project",
+            "href": "#/projets/glados-home"
+          }
+        ]
       },
       {
         "nameFr": "Capacité à recevoir des critiques",
         "nameEn": "Receptiveness to feedback",
-        "proofFr": "",
-        "proofEn": ""
+        "proofFr": "Je préfère être précis sur mon niveau : ma page Atelier liste aussi ce que je ne sais pas encore faire, et face à une alarme machine que je ne comprends pas, je fais appel au professeur. Sur le projet GIMX, mes erreurs, comme une soudure ratée qui a détruit une carte, sont devenues des leçons.",
+        "proofEn": "I prefer to be precise about my level: my Workshop page also lists what I cannot do yet, and when a machine alarm is beyond me, I call on the teacher. On the GIMX project, my mistakes, such as a bad solder joint that killed a board, became lessons.",
+        "links": [
+          {
+            "label": "Atelier : où j'en suis",
+            "labelEn": "Workshop: where I stand",
+            "href": "#/atelier",
+            "scroll": "atelier-niveau"
+          },
+          {
+            "label": "GIMX : les difficultés",
+            "labelEn": "GIMX: the difficulties",
+            "href": "#/projets/sim-racing"
+          }
+        ]
       }
     ]
   },

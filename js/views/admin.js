@@ -1,4 +1,5 @@
 import { store } from '../store.js';
+import * as auth from '../auth.js';
 import { escapeHtml, slugify, showToast } from '../utils.js';
 import { renderAdminGraph, bindAdminGraphEvents } from './adminGraph.js';
 import { PRESETS, deriveDark, getPalette, applyPalette } from '../theme.js';
@@ -10,45 +11,62 @@ let editingProjectId = null;
 let workingBlocks = [];
 
 function renderLoginGate() {
-  const gh = store.getGithubConfig();
+  const vault = auth.hasVault();
+  const legacy = auth.legacyTokenRemoved ? `
+    <p class="admin-alert">Par sécurité, l'ancien code d'accès et le jeton GitHub qui étaient enregistrés en clair dans ce navigateur ont été effacés. Saisis à nouveau ton jeton ci-dessous.</p>` : '';
+  const tokenForm = `
+    <form id="admin-login-token" class="admin-login-form" autocomplete="off">
+      <div class="form-field">
+        <label for="login-gh-token">Jeton GitHub (fine-grained)</label>
+        <input id="login-gh-token" class="input" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="github_pat_…" />
+      </div>
+      <label class="admin-check"><input id="login-remember" type="checkbox" checked /> Mémoriser sur cet appareil, chiffré par une phrase secrète</label>
+      <div id="login-pass-fields" style="display:grid;gap:10px;">
+        <div class="form-field">
+          <label for="login-new-pass">Phrase secrète (12 caractères minimum)</label>
+          <input id="login-new-pass" class="input" type="password" minlength="12" autocomplete="new-password" />
+        </div>
+        <div class="form-field">
+          <label for="login-new-pass2">Confirmer la phrase secrète</label>
+          <input id="login-new-pass2" class="input" type="password" minlength="12" autocomplete="new-password" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Vérifier et entrer</button>
+      <details class="admin-help">
+        <summary>Créer le jeton GitHub</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate new token.</li>
+          <li>Repository access : <strong>Only select repositories</strong> → <code>${auth.REPO.owner}/${auth.REPO.repo}</code>.</li>
+          <li>Permissions : <strong>Contents : Read and write</strong> (Metadata : Read est ajouté d'office). Rien d'autre.</li>
+          <li>Expiration : 90 jours conseillés. Le jeton ne s'affiche qu'une fois : colle-le ici, ne l'enregistre nulle part ailleurs.</li>
+        </ol>
+      </details>
+    </form>`;
   return `
     <section class="section">
-      <div class="container" style="max-width:520px;">
-        <div class="panel">
-          <div class="meta-line" style="margin-bottom:6px;">Accès privé</div>
-          <h1 style="margin:0 0 8px;font-size:1.5rem;">Administration</h1>
+      <div class="container" style="max-width:540px;">
+        <div class="panel admin-login">
+          <p class="page-eyebrow">Accès privé</p>
+          <h1 style="margin:0 0 8px;font-size:1.6rem;">Administration</h1>
           <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:0.93rem;">
-            Cette page est masquée aux visiteurs. Connectez-vous pour gérer le site, les 3 projets mis en avant, vos blocs de contenu et la publication GitHub.
+            Réservé au propriétaire du dépôt <code>${auth.REPO.owner}/${auth.REPO.repo}</code> : l'accès est vérifié directement auprès de GitHub.
           </p>
-
-          <form id="admin-login-local" style="display:grid;gap:12px;margin-bottom:18px;">
-            <div class="form-field">
-              <label for="admin-pass-input">Code d'accès local</label>
-              <input id="admin-pass-input" class="input" type="password" required placeholder="Entrez votre code d'accès…" />
-            </div>
-            <button type="submit" class="btn btn-primary">Déverrouiller</button>
-          </form>
-
-          <details style="border-top:1px solid var(--border);padding-top:14px;">
-            <summary style="cursor:pointer;font-size:0.9rem;font-weight:500;color:var(--accent);">
-              Ou connexion directe via Token GitHub
-            </summary>
-            <form id="admin-login-github" style="display:grid;gap:10px;margin-top:12px;">
+          ${legacy}
+          ${vault ? `
+            <form id="admin-login-pass" class="admin-login-form">
+              <input type="text" name="username" value="${escapeHtml(auth.vaultLogin())}" autocomplete="username" hidden />
               <div class="form-field">
-                <label for="login-gh-owner">Propriétaire GitHub</label>
-                <input id="login-gh-owner" class="input" type="text" value="${escapeHtml(gh.owner || '')}" required />
+                <label for="admin-pass-input">Phrase secrète</label>
+                <input id="admin-pass-input" class="input" type="password" required autocomplete="current-password" autofocus />
               </div>
-              <div class="form-field">
-                <label for="login-gh-repo">Dépôt</label>
-                <input id="login-gh-repo" class="input" type="text" value="${escapeHtml(gh.repo || '')}" required />
-              </div>
-              <div class="form-field">
-                <label for="login-gh-token">Fine-Grained PAT</label>
-                <input id="login-gh-token" class="input" type="password" value="${escapeHtml(gh.token || '')}" required />
-              </div>
-              <button type="submit" class="btn btn-secondary btn-sm">Vérifier &amp; Entrer</button>
+              <button type="submit" class="btn btn-primary">Déverrouiller</button>
             </form>
-          </details>
+            <details class="admin-help" style="margin-top:16px;">
+              <summary>Nouveau jeton, ou phrase secrète oubliée</summary>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);">La phrase secrète n'est enregistrée nulle part : si tu l'as oubliée, oublie cet appareil puis reconnecte-toi avec ton jeton GitHub (ou un nouveau).</p>
+              <button type="button" id="btn-forget-device-login" class="btn btn-danger btn-sm">Oublier cet appareil</button>
+              <div style="margin-top:14px;">${tokenForm}</div>
+            </details>` : tokenForm}
         </div>
       </div>
     </section>
@@ -649,44 +667,44 @@ function renderAppearanceTab(data) {
 }
 
 function renderGithubTab() {
-  const gh = store.getGithubConfig();
+  const { owner, repo, branch } = auth.REPO;
   return `
     <div style="display:grid;gap:20px;">
-      <form id="admin-github-form" class="panel" style="display:grid;gap:14px;">
+      <div class="panel" style="display:grid;gap:14px;">
         <h2 style="margin:0;font-size:1.2rem;">Synchronisation GitHub Pages</h2>
         <p style="margin:0;color:var(--ink-secondary);font-size:0.9rem;">
-          Publiez vos modifications directement dans les fichiers de <code>data/</code> sur GitHub (un fichier par page, projet et BE ; seuls ceux modifiés sont republiés) avec un Fine-Grained Personal Access Token (droit <code>Contents: Read and write</code> sur ce seul dépôt).
+          Connecté en tant que <strong>${escapeHtml(auth.currentLogin())}</strong> sur <code>${owner}/${repo}</code> (branche <code>${branch}</code>).
+          Seuls les fichiers de <code>data/</code> modifiés sont republiés.
         </p>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="gh-owner">Propriétaire GitHub</label>
-            <input id="gh-owner" class="input" type="text" value="${escapeHtml(gh.owner || '')}" />
-          </div>
-          <div class="form-field">
-            <label for="gh-repo">Dépôt</label>
-            <input id="gh-repo" class="input" type="text" value="${escapeHtml(gh.repo || '')}" />
-          </div>
-          <div class="form-field">
-            <label for="gh-branch">Branche</label>
-            <input id="gh-branch" class="input" type="text" value="${escapeHtml(gh.branch || 'main')}" />
-          </div>
-          <div class="form-field">
-            <label for="gh-token">Fine-Grained PAT</label>
-            <input id="gh-token" class="input" type="password" value="${escapeHtml(gh.token || '')}" />
-          </div>
-        </div>
-
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="submit" class="btn btn-secondary">Enregistrer config</button>
-          <button type="button" id="btn-test-github" class="btn btn-ghost">Tester connexion</button>
+          <button type="button" id="btn-test-github" class="btn btn-ghost">Tester la connexion</button>
           <button type="button" id="btn-publish-github" class="btn btn-primary">Publier sur GitHub</button>
         </div>
         <div id="gh-status-msg" class="meta-line"></div>
-      </form>
+      </div>
 
       <div class="panel" style="display:grid;gap:12px;">
-        <h3 style="margin:0;">Sauvegarde JSON &amp; Code d'accès local</h3>
+        <h3 style="margin:0;">Sécurité de l'accès</h3>
+        <ul class="clean-list" style="font-size:0.9rem;color:var(--ink-secondary);">
+          <li>Le jeton GitHub n'est jamais stocké en clair : en mémoire pendant la session, et ${auth.hasVault() ? '<strong>chiffré sur cet appareil</strong> (AES-256, phrase secrète).' : '<strong>non mémorisé</strong> sur cet appareil.'}</li>
+          <li>Verrouillage automatique après 30 minutes d'inactivité ou à la fermeture de l'onglet.</li>
+          <li>En cas de doute (appareil perdu, jeton exposé) : révoque le jeton sur GitHub, il devient inutilisable partout.</li>
+        </ul>
+        <form id="admin-pass-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+          <div class="form-field" style="min-width:240px;">
+            <label for="new-local-pass">${auth.hasVault() ? 'Nouvelle phrase secrète' : 'Mémoriser le jeton avec une phrase secrète'} (12 caractères min.)</label>
+            <input id="new-local-pass" class="input" type="password" minlength="12" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-secondary btn-sm">${auth.hasVault() ? 'Changer' : 'Mémoriser'}</button>
+        </form>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="btn-lock-admin" class="btn btn-ghost btn-sm">Verrouiller maintenant</button>
+          ${auth.hasVault() ? '<button type="button" id="btn-forget-device" class="btn btn-danger btn-sm">Oublier cet appareil</button>' : ''}
+        </div>
+      </div>
+
+      <div class="panel" style="display:grid;gap:12px;">
+        <h3 style="margin:0;">Sauvegarde JSON</h3>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Télécharger portfolio.json</button>
           <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
@@ -695,14 +713,6 @@ function renderGithubTab() {
           </label>
           <button type="button" id="btn-discard-draft" class="btn btn-danger btn-sm">Annuler brouillon local</button>
         </div>
-
-        <form id="admin-pass-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px;">
-          <div class="form-field" style="min-width:220px;">
-            <label for="new-local-pass">Nouveau code local (min. 4 caractères)</label>
-            <input id="new-local-pass" class="input" type="password" minlength="4" required />
-          </div>
-          <button type="submit" class="btn btn-ghost btn-sm">Mettre à jour</button>
-        </form>
       </div>
     </div>
   `;
@@ -805,35 +815,55 @@ async function handleFileUpload(file) {
 }
 
 export function bindAdminEvents(rerender) {
-  document.getElementById('admin-login-local')?.addEventListener('submit', (e) => {
+  const onAutoLock = () => { showToast('Session verrouillée après 30 minutes d’inactivité.'); rerender(); };
+  const busy = (form, on) => form?.querySelectorAll('button, input').forEach((el) => { el.disabled = on; });
+
+  const remember = document.getElementById('login-remember');
+  const passFields = document.getElementById('login-pass-fields');
+  remember?.addEventListener('change', () => passFields?.classList.toggle('hidden', !remember.checked));
+
+  document.getElementById('admin-login-pass')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const pass = document.getElementById('admin-pass-input')?.value || '';
-    if (store.verifyLocalPass(pass)) {
-      store.setAdminSession(true);
-      showToast('Administration déverrouillée.', 'success');
+    const input = document.getElementById('admin-pass-input');
+    busy(e.target, true);
+    try {
+      const login = await auth.unlockWithPassphrase(input.value, onAutoLock);
+      input.value = '';
+      showToast(`Bienvenue ${login}.`, 'success');
       rerender();
-    } else {
-      showToast('Code incorrect.', 'error');
+    } catch (err) {
+      busy(e.target, false);
+      input.value = '';
+      input.focus();
+      showToast(err.message, 'error');
     }
   });
 
-  document.getElementById('admin-login-github')?.addEventListener('submit', async (e) => {
+  document.getElementById('admin-login-token')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cfg = {
-      owner: document.getElementById('login-gh-owner').value,
-      repo: document.getElementById('login-gh-repo').value,
-      branch: 'main',
-      token: document.getElementById('login-gh-token').value
-    };
+    const tokenEl = document.getElementById('login-gh-token');
+    const p1 = document.getElementById('login-new-pass');
+    const p2 = document.getElementById('login-new-pass2');
+    const keep = Boolean(remember?.checked);
+    if (keep && p1.value !== p2.value) { showToast('Les deux phrases secrètes ne correspondent pas.', 'error'); return; }
+    busy(e.target, true);
     try {
-      await store.testGithubConnection(cfg);
-      store.saveGithubConfig(cfg);
-      store.setAdminSession(true);
-      showToast('Connexion GitHub validée.', 'success');
+      const login = await auth.unlockWithToken(tokenEl.value, { remember: keep, passphrase: p1.value }, onAutoLock);
+      showToast(`Bienvenue ${login}.`, 'success');
       rerender();
     } catch (err) {
+      busy(e.target, false);
       showToast(err.message, 'error');
+    } finally {
+      tokenEl.value = ''; p1.value = ''; p2.value = '';
     }
+  });
+
+  document.getElementById('btn-forget-device-login')?.addEventListener('click', () => {
+    if (!confirm('Effacer le jeton chiffré de cet appareil ?')) return;
+    auth.forgetDevice();
+    showToast('Appareil oublié.');
+    rerender();
   });
 
   if (!store.isAdmin) return;
@@ -850,8 +880,14 @@ export function bindAdminEvents(rerender) {
     });
   });
 
+  // Toute interaction repousse le verrouillage automatique.
+  if (!window.__adminActivityBound) {
+    window.__adminActivityBound = true;
+    ['pointerdown', 'keydown', 'wheel'].forEach((ev) => document.addEventListener(ev, () => auth.touch(), { passive: true }));
+  }
+
   document.getElementById('top-logout-btn')?.addEventListener('click', () => {
-    store.setAdminSession(false);
+    auth.lock();
     showToast('Session fermée.');
     rerender();
   });
@@ -1136,7 +1172,9 @@ export function bindAdminEvents(rerender) {
     });
     next.profile.softSkills = document.getElementById('pr-soft').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
       const [nameFr, nameEn, proofFr, proofEn] = line.split('|').map((x) => (x || '').trim());
-      return { nameFr, nameEn: nameEn || '', proofFr: proofFr || '', proofEn: proofEn || '' };
+      // Les liens vers des exemples (links) ne sont pas éditables ici : on garde ceux de la compétence du même nom.
+      const prev = (store.data.profile?.softSkills || []).find((s) => s.nameFr === nameFr);
+      return { nameFr, nameEn: nameEn || '', proofFr: proofFr || '', proofEn: proofEn || '', ...(prev?.links ? { links: prev.links } : {}) };
     });
     store.saveDraft(next);
     showToast('Profil enregistré.', 'success');
@@ -1190,34 +1228,30 @@ export function bindAdminEvents(rerender) {
   }
 
   // GitHub Sync
-  document.getElementById('admin-github-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    store.saveGithubConfig({
-      owner: document.getElementById('gh-owner').value,
-      repo: document.getElementById('gh-repo').value,
-      branch: document.getElementById('gh-branch').value,
-      token: document.getElementById('gh-token').value
-    });
-    showToast('Configuration GitHub enregistrée.', 'success');
-  });
-
   document.getElementById('btn-test-github')?.addEventListener('click', async () => {
     const statusEl = document.getElementById('gh-status-msg');
     try {
-      const cfg = {
-        owner: document.getElementById('gh-owner').value,
-        repo: document.getElementById('gh-repo').value,
-        branch: document.getElementById('gh-branch').value,
-        token: document.getElementById('gh-token').value
-      };
-      store.saveGithubConfig(cfg);
-      const info = await store.testGithubConnection(cfg);
-      if (statusEl) statusEl.textContent = `Connecté à ${info.fullName}`;
-      showToast(`Connecté à ${info.fullName}`, 'success');
+      const info = await store.testGithubConnection();
+      const msg = `Connecté à ${info.fullName}`;
+      if (statusEl) statusEl.textContent = msg;
+      showToast(msg, 'success');
     } catch (err) {
       if (statusEl) statusEl.textContent = `Erreur : ${err.message}`;
       showToast(err.message, 'error');
     }
+  });
+
+  document.getElementById('btn-lock-admin')?.addEventListener('click', () => {
+    auth.lock();
+    showToast('Session verrouillée.');
+    rerender();
+  });
+
+  document.getElementById('btn-forget-device')?.addEventListener('click', () => {
+    if (!confirm('Effacer le jeton chiffré de cet appareil ? Il faudra ressaisir le jeton GitHub à la prochaine connexion.')) return;
+    auth.forgetDevice();
+    showToast('Appareil oublié.');
+    rerender();
   });
 
   document.getElementById('input-import-json')?.addEventListener('change', async (e) => {
@@ -1239,11 +1273,18 @@ export function bindAdminEvents(rerender) {
     rerender();
   });
 
-  document.getElementById('admin-pass-form')?.addEventListener('submit', (e) => {
+  document.getElementById('admin-pass-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    store.setLocalPass(document.getElementById('new-local-pass').value);
-    document.getElementById('new-local-pass').value = '';
-    showToast('Code mis à jour.', 'success');
+    const el = document.getElementById('new-local-pass');
+    try {
+      await auth.changePassphrase(el.value);
+      showToast('Phrase secrète enregistrée : le jeton est chiffré sur cet appareil.', 'success');
+      rerender();
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      el.value = '';
+    }
   });
 }
 
