@@ -49,7 +49,7 @@ export function openLightbox(src, caption = '') {
   const cap = document.getElementById('lightbox-caption');
   if (!box || !img) return;
   img.src = src;
-  img.alt = caption || 'Image du projet';
+  img.alt = caption || (document.documentElement.lang === 'en' ? 'Project image' : 'Image du projet');
   if (cap) cap.textContent = caption;
   box.classList.remove('hidden');
 }
@@ -64,7 +64,7 @@ export function renderProjectThumb(project) {
   }
   return `
     <div class="thumb-placeholder">
-      <span>${escapeHtml(project.category || 'Dossier')}</span>
+      <span>${escapeHtml(project.category || '')}</span>
       <strong>${escapeHtml(project.title)}</strong>
     </div>
   `;
@@ -81,6 +81,7 @@ export function localize(node, lang) {
       if (/(Fr|En)$/.test(k)) continue;
       const alt = node[k + 'En'];
       if (typeof alt === 'string' && alt.trim()) out[k] = alt;
+      else if (Array.isArray(alt) && alt.length) out[k] = localize(alt, lang);
     }
     return out;
   }

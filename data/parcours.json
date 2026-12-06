@@ -174,7 +174,11 @@
         "roboguide"
       ],
       "titleEn": "B.Tech in Mechanical and Production Engineering (GMP) — SNRV track",
-      "periodEn": "Since 2025"
+      "periodEn": "Since 2025",
+      "logos": [
+        "assets/logos/iut-cachan.png"
+      ],
+      "website": "https://www.iut-cachan.universite-paris-saclay.fr/"
     },
     {
       "id": "edu-sti2d",
@@ -192,7 +196,12 @@
         "glados-home"
       ],
       "titleEn": "STI2D Technological Baccalaureate, ITEC option",
-      "periodEn": "2023 – 2025"
+      "periodEn": "2023 – 2025",
+      "logos": [
+        "assets/logos/lycee-christophe-colomb.png"
+      ],
+      "website": "https://www.lycee-christophecolomb94.com/",
+      "institutionEn": "Lycée Christophe Colomb (high school) — Sucy-en-Brie"
     }
   ],
   "experiences": [
@@ -204,7 +213,10 @@
       "company": "Ampere Energy",
       "logos": [
         "assets/logos/ampere.png",
-        "assets/logos/renault-group.png"
+        {
+          "src": "assets/logos/renault-group.png",
+          "href": "https://www.renaultgroup.com/"
+        }
       ],
       "descriptionFr": "Travail sur le Powertrain des véhicules électriques.",
       "descriptionEn": "Work on electric vehicle powertrains.",
@@ -212,27 +224,43 @@
         "SolidWorks"
       ],
       "relatedProjectIds": [],
-      "periodEn": "Since September 2026"
-    },
-    {
-      "id": "exp-bony",
-      "period": "",
-      "title": "Stage",
-      "company": "Ateliers Bony",
-      "descriptionFr": "",
-      "descriptionEn": "",
-      "visible": false,
-      "relatedProjectIds": []
+      "periodEn": "Since September 2026",
+      "website": "https://www.renaultgroup.com/"
     },
     {
       "id": "exp-perigny",
-      "period": "",
-      "title": "Stage",
-      "company": "Périgny Garden",
-      "descriptionFr": "",
-      "descriptionEn": "",
-      "visible": false,
-      "relatedProjectIds": []
+      "period": "Juillet 2021",
+      "periodEn": "July 2021",
+      "title": "Stage — Responsable de l'atelier de maintenance",
+      "titleEn": "Internship — Maintenance workshop lead",
+      "company": "Périgny Garden — Périgny-sur-Yerres",
+      "logos": [
+        "assets/logos/perigny-garden.png"
+      ],
+      "descriptionFr": "Durant cette expérience de terrain, j'étais responsable de l'atelier de maintenance. Ma mission principale consistait à assurer le bon fonctionnement, l'entretien et la remise en état de l'ensemble du parc de machines motorisées de l'entreprise (outils thermiques et électriques).",
+      "descriptionEn": "During this hands-on experience, I was in charge of the maintenance workshop. My main mission was to keep the company's entire fleet of powered machines (combustion and electric tools) running, serviced and refurbished.",
+      "tags": [],
+      "relatedProjectIds": [],
+      "website": "https://jardinerie-perignygarden.fr/"
+    },
+    {
+      "id": "exp-bony",
+      "period": "Juin 2020",
+      "periodEn": "June 2020",
+      "title": "Stage de découverte",
+      "titleEn": "Discovery internship",
+      "company": "Ateliers Bony — Brie-Comte-Robert",
+      "logos": [
+        {
+          "src": "assets/logos/ateliers-bony.png",
+          "bg": "dark"
+        }
+      ],
+      "descriptionFr": "Cette première immersion au sein des Ateliers Bony a marqué mes premiers pas dans le monde professionnel et technique. Elle m'a permis de découvrir de l'intérieur les réalités d'un environnement opérationnel, de comprendre l'importance du respect des consignes de sécurité, des processus de fabrication ou d'organisation, et d'observer comment s'articulent les différentes étapes d'une activité technique.",
+      "descriptionEn": "This first immersion at Ateliers Bony marked my first steps into the professional and technical world. It let me discover from the inside the realities of an operational environment, understand the importance of safety rules and of manufacturing and organisational processes, and observe how the different stages of a technical activity fit together.",
+      "tags": [],
+      "relatedProjectIds": [],
+      "website": "https://www.ateliersbony.fr/"
     }
   ]
 }

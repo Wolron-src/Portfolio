@@ -17,11 +17,15 @@
   "specs": [
     {
       "label": "Domaine",
-      "value": "Conception mécanique & dossiers de définition"
+      "value": "Conception mécanique & dossiers de définition",
+      "labelEn": "Field",
+      "valueEn": "Mechanical design & definition files"
     },
     {
       "label": "Livrables",
-      "value": "5 dossiers PDF (PDF 3D)"
+      "value": "5 dossiers PDF (PDF 3D)",
+      "labelEn": "Deliverables",
+      "valueEn": "5 PDF files (3D PDF)"
     }
   ],
   "blocks": [],
@@ -37,5 +41,7 @@
     "exp-renault",
     "exp-bony"
   ],
-  "titleEn": "Engineering design projects — CAD dossiers"
+  "titleEn": "Engineering design projects — CAD dossiers",
+  "statusEn": "Completed",
+  "categoryEn": "Design office / CAD"
 }

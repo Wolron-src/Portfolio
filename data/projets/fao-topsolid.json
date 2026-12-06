@@ -18,26 +18,47 @@
   "specs": [
     {
       "label": "Logiciel FAO",
-      "value": "TopSolid'Cam"
+      "value": "TopSolid",
+      "labelEn": "CAM software"
     },
     {
       "label": "Machines",
-      "value": "Tours & fraiseuses CN"
+      "value": "Tours & fraiseuses CN",
+      "valueEn": "CNC lathes & mills"
     },
     {
       "label": "Commandes numériques",
-      "value": "Siemens, Fagor, Haas"
+      "value": "Siemens, Fagor, Haas, Num",
+      "labelEn": "CNC controls"
     },
     {
       "label": "Travail notable",
-      "value": "Tour avec broche motorisée (2.5 axes)"
+      "value": "Tour avec broche motorisée (2.5 axes)",
+      "labelEn": "Notable work",
+      "valueEn": "Live-tooling lathe (2.5 axes)"
     }
   ],
   "blocks": [
     {
       "type": "text",
-      "heading": "Machines et commandes numériques pratiquées",
-      "body": "Réalisation de gammes d'usinage sous TopSolid pour des tours et des fraiseuses équipés de directeurs de commande Siemens, Fagor et Haas.\n\nUn projet notable porte sur la programmation d'un tour à broche motorisée (2.5 axes), permettant d'enchaîner des phases de tournage et des opérations de fraisage/perçage indexées sans démontage de la pièce."
+      "heading": "Le principe de la FAO",
+      "headingEn": "How CAM works",
+      "body": "La FAO (Fabrication Assistée par Ordinateur) fait le lien entre le modèle 3D dessiné en CAO et la machine-outil. Au lieu d'écrire le programme ligne par ligne au pupitre, on part de la géométrie de la pièce et on décrit comment la fabriquer ; le logiciel calcule ensuite les trajectoires de l'outil.\n\n1. Le brut et la mise en position : on choisit la matière de départ (une barre, un bloc) et la façon dont la pièce est tenue dans la machine (mandrin, étau, montage). Une pièce qui ne peut pas être entièrement atteinte en une seule prise est usinée en plusieurs phases.\n\n2. Les opérations et les outils : dressage, chariotage, contournage, perçage… Pour chaque opération, on choisit l'outil et les conditions de coupe : vitesse de coupe Vc, avance f, profondeur de passe ap. Ce sont elles qui fixent la qualité de surface, la durée de vie de l'outil et le temps de cycle.\n\n3. Le calcul des trajectoires : le logiciel découpe la matière à enlever en passes d'ébauche, laisse une petite surépaisseur, puis fait une passe de finition qui suit le contour exact. Entre deux passes, l'outil se dégage et se replace en déplacement rapide.\n\n4. La simulation : on rejoue l'usinage à l'écran pour voir la matière s'enlever, vérifier qu'il n'y a pas de collision avec la pièce ou les mors, et estimer le temps de cycle.\n\n5. Le post-processeur : il traduit les trajectoires en code ISO (G-code) adapté à la commande numérique de la machine (Siemens, Fagor, Haas…), prêt à être chargé et testé sur la machine.",
+      "bodyEn": "CAM (Computer-Aided Manufacturing) bridges the 3D model drawn in CAD and the machine tool. Instead of writing the program line by line at the control, you start from the part geometry and describe how to make it; the software then computes the toolpaths.\n\n1. Stock and workholding: choose the raw material (bar, block) and how the part is held in the machine (chuck, vice, fixture). A part that cannot be fully reached in one clamping is machined in several operations.\n\n2. Operations and tools: facing, turning, contouring, drilling… For each operation you choose the tool and the cutting data: cutting speed Vc, feed f, depth of cut ap. They drive surface quality, tool life and cycle time.\n\n3. Toolpath calculation: the software splits the material to remove into roughing passes, leaves a small allowance, then runs a finishing pass along the exact contour. Between passes, the tool retracts and repositions at rapid speed.\n\n4. Simulation: the machining is replayed on screen to watch material being removed, check for collisions with the part or the jaws, and estimate the cycle time.\n\n5. Post-processor: it translates the toolpaths into ISO code (G-code) for the machine's CNC control (Siemens, Fagor, Haas…), ready to be loaded and proven out on the machine."
+    },
+    {
+      "type": "fao-demo",
+      "heading": "Démonstration interactive : tournage d'un arbre étagé",
+      "headingEn": "Interactive demo: turning a stepped shaft",
+      "body": "Pour illustrer ces étapes, voici une petite FAO simplifiée que j'ai programmée pour ce portfolio. Le brut est serré à gauche dans le mandrin et l'outil arrive par la droite : seul le côté droit est accessible en phase 10, le Ø20 sera repris en phase 20.\n\nFaites glisser les points bleus pour modifier la pièce : le brut, les passes d'ébauche (vert), la finition (violet), les déplacements rapides (rouge) et le temps de cycle sont recalculés, puis l'outil rejoue l'usinage en enlevant la matière. Les conditions de coupe sont des valeurs courantes pour de l'acier C45 avec une plaquette carbure.",
+      "bodyEn": "To illustrate these steps, here is a small simplified CAM tool I programmed for this portfolio. The stock is held on the left in the chuck and the tool comes from the right: only the right-hand side is reachable in op. 10, the Ø20 is turned after re-chucking in op. 20.\n\nDrag the blue dots to change the part: stock, roughing passes (green), finishing (purple), rapid moves (red) and cycle time are recalculated, then the tool replays the machining and removes the material. Cutting data are typical values for C45 steel with a carbide insert."
+    },
+    {
+      "type": "text",
+      "heading": "Ce que j'ai réalisé : machines et commandes numériques",
+      "body": "Réalisation de gammes d'usinage sous TopSolid pour des tours et des fraiseuses équipés de directeurs de commande Siemens, Fagor et Haas.\n\nUn projet notable porte sur la programmation d'un tour à broche motorisée (2.5 axes), permettant d'enchaîner des phases de tournage et des opérations de fraisage/perçage indexées sans démontage de la pièce.",
+      "headingEn": "What I did: machines and CNC controls",
+      "bodyEn": "Creating machining process plans in TopSolid for lathes and mills fitted with Siemens, Fagor and Haas CNC controls.\n\nA notable project covers programming a live-tooling lathe (2.5 axes), chaining turning operations with indexed milling/drilling operations without removing the part."
     },
     {
       "type": "subproject",
@@ -46,7 +67,9 @@
       "videoUrl": "",
       "image": "",
       "caption": "",
-      "files": []
+      "files": [],
+      "headingEn": "Live-tooling lathe (2.5 axes)",
+      "descriptionEn": "Programming a combined process plan (turning + driven live tools) in TopSolid. Space reserved for TopSolid screenshots, simulation videos and process plan files."
     }
   ],
   "deliverables": [],
@@ -59,5 +82,8 @@
   ],
   "relatedExperienceIds": [
     "exp-bony"
-  ]
+  ],
+  "titleEn": "TopSolid CAM — CNC Turning & Milling",
+  "categoryEn": "Machining & CAM",
+  "statusEn": "Academic"
 }

@@ -3,9 +3,10 @@ import { parseRoute, navigate } from './router.js';
 import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js';
 import { applyPalette } from './theme.js';
 import { mountShaft } from './views/shaft.js';
+import { mountStewart } from './views/stewart.js';
 import { renderBeView, bindBe, visibleBes, BE_SLUG } from './views/be.js';
 import { ensureModelViewer } from './modelviewer.js';
-import { renderHomeView } from './views/home.js';
+import { renderHomeView, mountFeaturedCarousel } from './views/home.js';
 import { renderAboutView } from './views/about.js';
 import { renderProjectsView } from './views/projects.js';
 import { renderProjectDetailView } from './views/projectDetail.js';
@@ -61,6 +62,32 @@ function updateChrome(data, lang, routeName) {
     about: lang === 'en' ? 'About' : 'À propos',
     contact: 'Contact'
   };
+  // Libellés et attributs fixes de l'interface (en-tête, menu mobile, visionneuse)
+  const en = lang === 'en';
+  const ui = [
+    ['.brand', 'aria-label', en ? 'Grégory Jousse home page' : 'Accueil Grégory Jousse'],
+    ['.nav-desktop', 'aria-label', en ? 'Main navigation' : 'Navigation principale'],
+    ['#lang-toggle', 'title', en ? 'Passer en français' : 'Switch to English'],
+    ['#theme-toggle', 'title', en ? 'Change theme' : 'Changer de thème'],
+    ['#mobile-menu-btn', 'text', 'Menu'],
+    ['.mobile-panel', 'aria-label', en ? 'Mobile menu' : 'Menu mobile'],
+    ['.mobile-panel-head strong', 'text', 'Navigation'],
+    ['.mobile-panel-head [data-close-drawer]', 'text', en ? 'Close' : 'Fermer'],
+    ['#lightbox', 'aria-label', en ? 'Image preview' : 'Aperçu image'],
+    ['#lightbox-close', 'aria-label', en ? 'Close' : 'Fermer'],
+    ['#lightbox-close', 'text', en ? 'Close' : 'Fermer'],
+  ];
+  ui.forEach(([sel, attr, val]) => document.querySelectorAll(sel).forEach((el) => {
+    if (attr === 'text') el.textContent = val; else el.setAttribute(attr, val);
+  }));
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    if (!metaDesc.dataset.fr) metaDesc.dataset.fr = metaDesc.content;
+    metaDesc.content = en
+      ? 'Portfolio of Grégory Jousse — Mechanical and Production Engineering (B.Tech GMP) student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy.'
+      : metaDesc.dataset.fr;
+  }
+
   document.querySelectorAll('[data-nav-label]').forEach((el) => {
     const key = el.dataset.navLabel;
     if (labels[key]) el.textContent = labels[key];
@@ -145,7 +172,7 @@ function bindGlobalInteractions(route) {
       const email = e.currentTarget.dataset.email;
       try {
         await navigator.clipboard.writeText(email);
-        showToast('Email copié.', 'success');
+        showToast(store.lang === 'en' ? 'Email copied.' : 'Email copié.', 'success');
       } catch {
         showToast(email);
       }
@@ -223,7 +250,9 @@ function render() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   document.documentElement.lang = lang;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
-  if (effectiveRoute === 'home') mountShaft();
+  if (effectiveRoute === 'home') mountFeaturedCarousel();
+  mountShaft(); // démonstration FAO (page du projet TopSolid), sans effet si absente
+  mountStewart(); // plateforme de Stewart (page Glados-Home), sans effet si absente
   if (isBePage) bindBe(route, data, lang);
   else document.body.classList.remove('modal-open');
 

@@ -189,11 +189,13 @@ function renderBlockEditorCard(block, index, total) {
     subproject: 'Sous-projet (Vidéo / Image / PDF-Word)',
     gallery: 'Galerie de captures',
     checklist: 'Liste à puces',
-    model3d: 'Modèle 3D (GLB)'
+    model3d: 'Modèle 3D (GLB)',
+    'fao-demo': 'Démo interactive FAO (tournage)',
+    'stewart-demo': 'Démo interactive plateforme de Stewart'
   };
 
   let fieldsHtml = '';
-  if (block.type === 'text') {
+  if (block.type === 'text' || block.type === 'fao-demo' || block.type === 'stewart-demo') {
     fieldsHtml = `
       <div class="form-field">
         <label>Contenu (paragraphes séparés par ligne vide)</label>
@@ -308,7 +310,7 @@ function renderBlockEditorCard(block, index, total) {
 
 function renderBlockEnglish(block, index) {
   const fields = [['headingEn', 'Titre', false]];
-  if (block.type === 'text') fields.push(['bodyEn', 'Contenu', true]);
+  if (block.type === 'text' || block.type === 'fao-demo' || block.type === 'stewart-demo') fields.push(['bodyEn', 'Contenu', true]);
   else if (block.type === 'figure' || block.type === 'video' || block.type === 'model3d') fields.push(['captionEn', 'Légende', false], ['bodyEn', 'Texte explicatif', true]);
   else if (block.type === 'subproject') fields.push(['descriptionEn', 'Description', true], ['captionEn', 'Légende média', false]);
   return `
@@ -455,6 +457,8 @@ function renderProjectEditor(data, project) {
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="subproject">+ Sous-projet</button>
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="gallery">+ Galerie</button>
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="checklist">+ Liste</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-add-block="fao-demo">+ Démo FAO</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-add-block="stewart-demo">+ Démo Stewart</button>
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="model3d">+ Modèle 3D</button>
             </div>
           </div>
@@ -981,6 +985,8 @@ export function bindAdminEvents(rerender) {
       else if (type === 'subproject') workingBlocks.push({ type: 'subproject', heading: 'Nouveau sous-projet', description: '', videoUrl: '', image: '', caption: '', files: [] });
       else if (type === 'model3d') workingBlocks.push({ type: 'model3d', heading: 'Modèle 3D', src: '', caption: '', body: '' });
       else if (type === 'gallery') workingBlocks.push({ type: 'gallery', heading: 'Galerie de captures', images: [] });
+      else if (type === 'stewart-demo') workingBlocks.push({ type: 'stewart-demo', heading: 'Plateforme de Stewart', body: '' });
+      else if (type === 'fao-demo') workingBlocks.push({ type: 'fao-demo', heading: 'Démonstration interactive', body: '' });
       else if (type === 'checklist') workingBlocks.push({ type: 'checklist', heading: 'Liste technique', columns: [{ title: 'Éléments', items: ['Point 1'] }] });
       else workingBlocks.push({ type: 'text', heading: 'Nouvelle section', body: '' });
       rerender();

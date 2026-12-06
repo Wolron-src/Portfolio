@@ -20,34 +20,44 @@
   "specs": [
     {
       "label": "Machines",
-      "value": "Creality Ender 3 (modifiée) & étude Voron v2.4"
+      "value": "Creality Ender 3 (modifiée) & étude Voron v2.4",
+      "valueEn": "Creality Ender 3 (modified) & Voron v2.4 study"
     },
     {
       "label": "Carte mère",
-      "value": "Creality Silent Motherboard V4.2.7"
+      "value": "Creality Silent Motherboard V4.2.7",
+      "labelEn": "Mainboard"
     },
     {
       "label": "Firmware & Hôte",
-      "value": "Klipper + KlipperScreen sur Raspberry Pi 3"
+      "value": "Klipper + KlipperScreen sur Raspberry Pi 3",
+      "labelEn": "Firmware & Host",
+      "valueEn": "Klipper + KlipperScreen on Raspberry Pi 3"
     },
     {
       "label": "Interface",
-      "value": "Écran tactile BigTreeTech TFT50 + contrôle réseau (PC / téléphone)"
+      "value": "Écran tactile BigTreeTech TFT50 + contrôle réseau (PC / téléphone)",
+      "valueEn": "BigTreeTech TFT50 touchscreen + network control (PC / phone)"
     },
     {
       "label": "Palpage plateau",
-      "value": "BLTouch + Adaptive Bed Mesh"
+      "value": "BLTouch + Adaptive Bed Mesh",
+      "labelEn": "Bed probing"
     },
     {
       "label": "Trancheur",
-      "value": "OrcaSlicer (Calibration PLA, Ironing, essais vitesse/accélération)"
+      "value": "OrcaSlicer (Calibration PLA, Ironing, essais vitesse/accélération)",
+      "labelEn": "Slicer",
+      "valueEn": "OrcaSlicer (PLA calibration, ironing, speed/acceleration tests)"
     }
   ],
   "blocks": [
     {
       "type": "text",
       "heading": "Genèse du projet",
-      "body": "Cette imprimante 3D a été assemblée en 2018 avec mon père. Au fil des années, l'ensemble de la chaîne électromécanique et logicielle a été reprise afin de gagner en silence de fonctionnement, en précision géométrique et en confort d'utilisation à distance."
+      "body": "Cette imprimante 3D a été assemblée en 2018 avec mon père. Au fil des années, l'ensemble de la chaîne électromécanique et logicielle a été reprise afin de gagner en silence de fonctionnement, en précision géométrique et en confort d'utilisation à distance.",
+      "headingEn": "Project origins",
+      "bodyEn": "I assembled this 3D printer with my father in 2018. Over the years, the whole electromechanical and software chain has been reworked to make it quieter, more geometrically accurate and easier to use remotely."
     },
     {
       "type": "figure",
@@ -145,6 +155,13 @@
             "Support bobine optimisé",
             "Support caméra pour suivi d'impression",
             "Cable management et guidage des faisceaux"
+          ],
+          "titleEn": "Hardware integration",
+          "itemsEn": [
+            "Power supply relocation",
+            "Improved spool holder",
+            "Camera mount for print monitoring",
+            "Cable management and harness routing"
           ]
         },
         {
@@ -154,9 +171,17 @@
             "Cache rail profilé aluminium 2020",
             "Protège-graisse pour vis sans fin axe Z",
             "Protections châssis diverses"
+          ],
+          "titleEn": "Printed guards",
+          "itemsEn": [
+            "Y-axis endstop cover",
+            "2020 aluminium extrusion cover",
+            "Grease guard for the Z-axis lead screw",
+            "Various frame guards"
           ]
         }
-      ]
+      ],
+      "headingEn": "Hardware modifications & guards (Ender-3-improvement repository)"
     },
     {
       "type": "checklist",
@@ -169,31 +194,47 @@
             "Tests vitesse et accélération max sur 3DBenchy (repérage des sauts de pas)",
             "Réglage du lissage supérieur (Ironing)",
             "Mise en place de l'Adaptive Bed Mesh"
+          ],
+          "titleEn": "Settings & tests",
+          "itemsEn": [
+            "Full PLA profile calibration in OrcaSlicer",
+            "Max speed and acceleration tests on 3DBenchy (spotting skipped steps)",
+            "Top surface ironing tuning",
+            "Adaptive Bed Mesh setup"
           ]
         }
-      ]
+      ],
+      "headingEn": "Software optimisation & calibration (OrcaSlicer)"
     }
   ],
   "deliverables": [
     {
       "label": "Projet Klipper — Documentation officielle",
       "url": "https://www.klipper3d.org/",
-      "kind": "LIEN"
+      "kind": "LIEN",
+      "labelEn": "Klipper project — Official documentation",
+      "kindEn": "LINK"
     },
     {
       "label": "Raspberry Pi — Site officiel",
       "url": "https://www.raspberrypi.com/",
-      "kind": "LIEN"
+      "kind": "LIEN",
+      "labelEn": "Raspberry Pi — Official website",
+      "kindEn": "LINK"
     },
     {
       "label": "BigTreeTech — Écran TFT50",
       "url": "https://bigtree-tech.com/fr",
-      "kind": "LIEN"
+      "kind": "LIEN",
+      "labelEn": "BigTreeTech — TFT50 screen",
+      "kindEn": "LINK"
     },
     {
       "label": "3DBenchy — Modèle de test et calibration",
       "url": "https://www.3dbenchy.com",
-      "kind": "LIEN"
+      "kind": "LIEN",
+      "labelEn": "3DBenchy — Test and calibration model",
+      "kindEn": "LINK"
     }
   ],
   "relatedProjectIds": [
@@ -206,5 +247,9 @@
   ],
   "relatedExperienceIds": [
     "exp-garden"
-  ]
+  ],
+  "titleEn": "3D Printer — Creality Ender 3 & Voron v2.4",
+  "categoryEn": "Additive Manufacturing",
+  "statusEn": "Active / Documented",
+  "coverCaptionEn": "BLTouch probe fitted on the Ender 3 print head"
 }

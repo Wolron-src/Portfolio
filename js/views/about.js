@@ -20,17 +20,30 @@ export function renderAboutView(data, lang) {
         const linked = (item.relatedProjectIds || [])
           .map((id) => projectsById[id])
           .filter((p) => p && p.visible !== false);
+        const place = item.company || item.institution || '';
+        const site = /^https?:\/\//i.test(item.website || '') ? item.website : '';
+        const logos = (item.logos || []).map((l) => (typeof l === 'string' ? { src: l } : (l || {}))).filter((l) => l.src);
         return `
-          <article class="timeline-card">
-            ${item.period ? `<div class="meta-line">${escapeHtml(item.period)}</div>` : ''}
-            <h3>${escapeHtml(item.title)}</h3>
-            <div class="timeline-place">${escapeHtml(item.company || item.institution || '')}</div>
-            ${(item.logos || []).length ? `<div class="logo-row">${item.logos.map((l) => `<img src="${escapeHtml(l)}" alt="" loading="lazy" />`).join('')}</div>` : ''}
-            ${(t(lang, item.descriptionFr, item.descriptionEn)) ? `<p style="margin:0 0 12px;color:var(--ink-secondary);max-width:var(--measure);">${escapeHtml(t(lang, item.descriptionFr, item.descriptionEn))}</p>` : ''}
-            ${linked.length ? `
-              <div class="tag-row">
-                ${linked.map((p) => `<a href="#/projets/${encodeURIComponent(p.slug)}" class="tag">${en ? 'Project' : 'Projet'} : ${escapeHtml(p.title)}</a>`).join('')}
-              </div>` : ''}
+          <article class="timeline-card${logos.length ? ' has-logos' : ''}">
+            <div class="timeline-body">
+              ${item.period ? `<div class="meta-line">${escapeHtml(t(lang, item.period, item.periodEn))}</div>` : ''}
+              <h3>${escapeHtml(t(lang, item.title, item.titleEn))}</h3>
+              <div class="timeline-place">${site
+                ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(place)}<span class="ext-icon" aria-hidden="true"> ↗</span></a>`
+                : escapeHtml(place)}</div>
+              ${(t(lang, item.descriptionFr, item.descriptionEn)) ? `<p style="margin:0 0 12px;color:var(--ink-secondary);max-width:var(--measure);">${escapeHtml(t(lang, item.descriptionFr, item.descriptionEn))}</p>` : ''}
+              ${linked.length ? `
+                <div class="tag-row">
+                  ${linked.map((p) => `<a href="#/projets/${encodeURIComponent(p.slug)}" class="tag">${en ? 'Project' : 'Projet'} : ${escapeHtml(p.title)}</a>`).join('')}
+                </div>` : ''}
+            </div>
+            ${logos.length ? `<div class="timeline-logos">${logos.map((logo) => {
+              const img = `<img src="${escapeHtml(logo.src)}" alt="${escapeHtml(en ? `${place} logo` : `Logo ${place}`)}" loading="lazy"${logo.bg === 'dark' ? ' class="logo-dark"' : ''} onerror="this.remove()" />`;
+              const href = logo.href || site;
+              return href
+                ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(en ? 'Visit website' : 'Voir le site')}">${img}</a>`
+                : img;
+            }).join('')}</div>` : ''}
           </article>`;
       }).join('')}
     </div>`;

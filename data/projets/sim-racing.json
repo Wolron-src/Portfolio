@@ -18,14 +18,18 @@
   "specs": [
     {
       "label": "Sous-ensemble",
-      "value": "Levier de vitesse dédié pour simulateur"
+      "value": "Levier de vitesse dédié pour simulateur",
+      "labelEn": "Sub-assembly",
+      "valueEn": "Dedicated gear shifter for a simulator"
     }
   ],
   "blocks": [
     {
       "type": "text",
       "heading": "Démarche de conception",
-      "body": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris."
+      "body": "Après l'équipement d'un siège et d'un volant pour la simulation automobile, les palettes au volant ne suffisaient plus pour retrouver les sensations d'une boîte mécanique. Un levier de vitesse dédié a donc été entrepris.",
+      "headingEn": "Design approach",
+      "bodyEn": "After fitting out a seat and a steering wheel for sim racing, the paddle shifters were no longer enough to recreate the feel of a manual gearbox, so I set out to build a dedicated gear shifter."
     }
   ],
   "deliverables": [],
@@ -35,5 +39,8 @@
   "relatedEducationIds": [],
   "relatedExperienceIds": [
     "exp-garden"
-  ]
+  ],
+  "titleEn": "Sim Racing — Mechanical gear shifter",
+  "categoryEn": "Mechatronics",
+  "statusEn": "In progress"
 }

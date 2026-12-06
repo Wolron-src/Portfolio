@@ -17,18 +17,23 @@
   "specs": [
     {
       "label": "Logiciel",
-      "value": "FANUC ROBOGUIDE"
+      "value": "FANUC ROBOGUIDE",
+      "labelEn": "Software"
     },
     {
       "label": "Formats intégrables",
-      "value": "Vidéos MP4 / WebM, dossiers PDF et Word (.docx)"
+      "value": "Vidéos MP4 / WebM, dossiers PDF et Word (.docx)",
+      "labelEn": "Supported formats",
+      "valueEn": "MP4 / WebM videos, PDF and Word (.docx) reports"
     }
   ],
   "blocks": [
     {
       "type": "text",
       "heading": "Présentation des projets Roboguide",
-      "body": "Cette page centralise les différents projets réalisés sous Roboguide. Chaque projet peut intégrer une vidéo MP4/WebM de simulation 3D ainsi que des comptes-rendus PDF ou Word, ajoutables directement depuis l'interface d'administration."
+      "body": "Cette page centralise les différents projets réalisés sous Roboguide. Chaque projet peut intégrer une vidéo MP4/WebM de simulation 3D ainsi que des comptes-rendus PDF ou Word, ajoutables directement depuis l'interface d'administration.",
+      "headingEn": "Roboguide projects overview",
+      "bodyEn": "This page gathers the projects I carried out in Roboguide. Each project can include an MP4/WebM 3D simulation video along with PDF or Word reports."
     },
     {
       "type": "subproject",
@@ -37,7 +42,9 @@
       "videoUrl": "",
       "image": "",
       "caption": "",
-      "files": []
+      "files": [],
+      "headingEn": "Robotic cell — Project 01 (coming soon)",
+      "descriptionEn": "Description, simulation video and documents for this Roboguide cell coming soon."
     }
   ],
   "deliverables": [],
@@ -49,5 +56,8 @@
   "relatedEducationIds": [
     "edu-but-gmp"
   ],
-  "relatedExperienceIds": []
+  "relatedExperienceIds": [],
+  "titleEn": "Roboguide — Robotic simulation projects",
+  "categoryEn": "Robotics & Automation",
+  "statusEn": "Academic"
 }

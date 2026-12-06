@@ -1,10 +1,33 @@
+import { renderShaft } from './shaft.js';
+import { renderStewart } from './stewart.js';
 import { escapeHtml, t, splitParagraphs } from '../utils.js';
 
 function renderLinks(block) {
   return (block.links || []).length ? `<p class="block-links">${block.links.map((l) => `<a class="text-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)} &#8599;</a>`).join(' · ')}</p>` : '';
 }
 
-function renderBlock(block) {
+function renderBlock(block, lang) {
+  if (block.type === 'stewart-demo') {
+    const paragraphs = splitParagraphs(block.body || '');
+    return `
+      <section class="reader-section">
+        <h2>${escapeHtml(block.heading || '')}</h2>
+        <div class="prose">${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+        ${renderStewart(lang)}
+        ${renderLinks(block)}
+      </section>
+    `;
+  }
+  if (block.type === 'fao-demo') {
+    const paragraphs = splitParagraphs(block.body || '');
+    return `
+      <section class="reader-section">
+        <h2>${escapeHtml(block.heading || '')}</h2>
+        <div class="prose">${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+        <div class="fao-demo">${renderShaft(lang)}</div>
+      </section>
+    `;
+  }
   if (block.type === 'figure') {
     const paragraphs = splitParagraphs(block.body || '');
     return `
@@ -96,7 +119,7 @@ function renderBlock(block) {
                     <span class="kind-pill">${escapeHtml(f.kind || 'DOC')}</span>
                     <strong>${escapeHtml(f.label)}</strong>
                   </div>
-                  <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="text-link">Ouvrir &rarr;</a>
+                  <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="text-link">${lang === 'en' ? 'Open' : 'Ouvrir'} &rarr;</a>
                 </div>
               `).join('')}
             </div>
@@ -149,6 +172,7 @@ function renderBlock(block) {
       <div class="prose">
         ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
       </div>
+      ${renderLinks(block)}
     </section>
   `;
 }
@@ -219,7 +243,7 @@ export function renderProjectDetailView(data, lang, slug) {
         </figure>
       ` : ''}
 
-      ${blocks.map((block) => renderBlock(block)).join('')}
+      ${blocks.map((block) => renderBlock(block, lang)).join('')}
 
       ${deliverables.length ? `
         <section class="reader-section">
@@ -228,7 +252,7 @@ export function renderProjectDetailView(data, lang, slug) {
             ${deliverables.map((deliv) => `
               <div class="resource-item">
                 <div>
-                  <span class="kind-pill">${escapeHtml(deliv.kind || 'LIEN')}</span>
+                  <span class="kind-pill">${escapeHtml(deliv.kind || (lang === 'en' ? 'LINK' : 'LIEN'))}</span>
                   <strong>${escapeHtml(deliv.label)}</strong>
                 </div>
                 <a href="${escapeHtml(deliv.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
@@ -270,7 +294,7 @@ export function renderProjectDetailView(data, lang, slug) {
         </div>
       </section>
 
-      <nav class="prev-next" aria-label="Navigation entre projets">
+      <nav class="prev-next" aria-label="${lang === 'en' ? 'Project navigation' : 'Navigation entre projets'}">
         <div>
           ${prevProject ? `<a href="#/projets/${encodeURIComponent(prevProject.slug)}" class="text-link">&larr; ${escapeHtml(prevProject.title)}</a>` : ''}
         </div>

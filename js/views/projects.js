@@ -36,10 +36,10 @@ export function renderProjectsView(data, lang, query = {}) {
         <div class="filters-wrap">
           <div class="filters-top">
             <div style="flex:1;min-width:220px;">
-              <input id="project-search" class="input" type="search" value="${escapeHtml(query.q || '')}" placeholder="${lang === 'en' ? 'Search a project, tool, keyword…' : 'Rechercher un projet, logiciel, machine…'}" aria-label="Rechercher un projet" />
+              <input id="project-search" class="input" type="search" value="${escapeHtml(query.q || '')}" placeholder="${lang === 'en' ? 'Search a project, tool, keyword…' : 'Rechercher un projet, logiciel, machine…'}" aria-label="${lang === 'en' ? 'Search a project' : 'Rechercher un projet'}" />
             </div>
             <div style="min-width:230px;">
-              <select id="project-skill-select" class="select" aria-label="Filtrer par compétence">
+              <select id="project-skill-select" class="select" aria-label="${lang === 'en' ? 'Filter by skill' : 'Filtrer par compétence'}">
                 <option value="">${lang === 'en' ? 'All skills' : 'Toutes les compétences'}</option>
                 ${allSkills.map((sk) => `
                   <option value="${escapeHtml(sk)}" ${sk === activeSkill ? 'selected' : ''}>${escapeHtml(sk)}</option>
@@ -51,7 +51,7 @@ export function renderProjectsView(data, lang, query = {}) {
             ` : ''}
           </div>
 
-          <div class="tag-row" role="group" aria-label="Catégories">
+          <div class="tag-row" role="group" aria-label="${lang === 'en' ? 'Categories' : 'Catégories'}">
             ${categories.map((cat) => `
               <button type="button" class="tag ${cat === activeCategory ? 'active' : ''}" data-filter-category="${escapeHtml(cat)}">
                 ${escapeHtml(cat === 'Tous' && lang === 'en' ? 'All' : cat)}
