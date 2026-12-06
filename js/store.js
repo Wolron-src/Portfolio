@@ -204,6 +204,29 @@ export const store = {
     return true;
   },
 
+  // Active ou coupe la maintenance en ligne tout de suite, sans publier le brouillon :
+  // seul data/site.json est republié, à partir de la version en ligne (et non du brouillon).
+  async setMaintenanceLive(fields) {
+    const cfg = this.getGithubConfig();
+    if (!cfg.token) throw new Error('Session admin verrouillée.');
+    const live = structuredClone(this.publishedData);
+    live.site.maintenance = { ...(live.site.maintenance || {}), ...fields };
+    const path = 'data/site.json';
+    const txt = splitData(live).get(path);
+    const msg = fields.enabled ? 'Maintenance activée' : 'Maintenance désactivée';
+    await this.commitFileToGithub(cfg, path, utf8ToBase64(txt), msg);
+    this.publishedData = live;
+    this.publishedFiles.set(path, txt);
+    // Le brouillon (s'il existe) reprend le même réglage, pour ne pas l'annuler à la prochaine publication.
+    if (this.hasDraft) {
+      const draft = structuredClone(this.data);
+      draft.site.maintenance = structuredClone(live.site.maintenance);
+      this.saveDraft(draft);
+    } else {
+      this.data = structuredClone(live);
+    }
+  },
+
   async uploadImageToGithub(file) {
     const cfg = this.getGithubConfig();
     if (!cfg.owner || !cfg.repo || !cfg.token) {

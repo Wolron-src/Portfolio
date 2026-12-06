@@ -1591,3 +1591,5 @@ h1[tabindex="-1"]:focus { outline: none; }
 .admin-help summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
 .admin-help ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.88rem; color: var(--ink-secondary); display: grid; gap: 6px; }
 .admin-alert { margin: 0 0 16px; padding: 12px 14px; border-left: 3px solid var(--accent-2); background: var(--accent-2-soft); border-radius: 0 6px 6px 0; font-size: 0.9rem; }
+.admin-live-maint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid #16a34a; border-radius: var(--radius); background: var(--surface); }
+.admin-live-maint.is-on { border-left-color: #d97706; background: var(--accent-2-soft); }

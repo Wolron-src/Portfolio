@@ -109,11 +109,22 @@ function renderGeneralTab(data) {
 
       <div>
         <h2 style="margin:0 0 10px;font-size:1.2rem;">Mode Maintenance</h2>
+        <div class="admin-live-maint ${store.publishedData?.site?.maintenance?.enabled ? 'is-on' : ''}">
+          <div>
+            <strong>En ligne : ${store.publishedData?.site?.maintenance?.enabled ? 'site en maintenance' : 'site accessible'}</strong>
+            <div style="font-size:0.86rem;color:var(--ink-secondary);">
+              Bascule immédiate pour les visiteurs (environ 1 minute, le temps que GitHub Pages se mette à jour), avec le titre et le message ci-dessous. Ton brouillon n'est pas publié.
+            </div>
+          </div>
+          ${store.publishedData?.site?.maintenance?.enabled
+            ? '<button type="button" id="btn-maint-live-off" class="btn btn-primary btn-sm">Remettre le site en ligne</button>'
+            : '<button type="button" id="btn-maint-live-on" class="btn btn-danger btn-sm">Mettre en maintenance maintenant</button>'}
+        </div>
         <div class="admin-row" style="margin-bottom:14px;">
           <div>
             <strong>Activer la page de maintenance</strong>
             <div style="font-size:0.86rem;color:var(--ink-secondary);">
-              Les visiteurs ne voient que l'avis de maintenance. Connecté en admin, vous gardez l'accès complet au site.
+              Réglage du brouillon, appliqué à la prochaine publication. Pendant la maintenance, les visiteurs ne voient que l'avis ; depuis la page admin déverrouillée, tu gardes l'accès complet au site.
             </div>
           </div>
           <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;">
@@ -953,6 +964,30 @@ export function bindAdminEvents(rerender) {
     showToast('Paramètres enregistrés.', 'success');
     rerender();
   });
+
+  // Maintenance immédiate (sans publier le brouillon)
+  const maintFields = () => ({
+    titleFr: document.getElementById('f-maint-title-fr').value.trim(),
+    titleEn: document.getElementById('f-maint-title-en').value.trim(),
+    messageFr: document.getElementById('f-maint-msg-fr').value.trim(),
+    messageEn: document.getElementById('f-maint-msg-en').value.trim(),
+    eta: document.getElementById('f-maint-eta').value.trim(),
+    showContact: document.getElementById('f-maint-contact').checked
+  });
+  const liveMaint = async (btn, enabled) => {
+    if (enabled && !confirm('Mettre le site en maintenance pour tous les visiteurs ?')) return;
+    btn.disabled = true;
+    try {
+      await store.setMaintenanceLive(enabled ? { ...maintFields(), enabled: true } : { enabled: false });
+      showToast(enabled ? 'Maintenance activée : visible d’ici environ 1 minute.' : 'Site remis en ligne : visible d’ici environ 1 minute.', 'success');
+      rerender();
+    } catch (err) {
+      btn.disabled = false;
+      showToast(err.message, 'error');
+    }
+  };
+  document.getElementById('btn-maint-live-on')?.addEventListener('click', (e) => liveMaint(e.currentTarget, true));
+  document.getElementById('btn-maint-live-off')?.addEventListener('click', (e) => liveMaint(e.currentTarget, false));
 
   // Projects list
   document.getElementById('btn-add-project')?.addEventListener('click', () => {
