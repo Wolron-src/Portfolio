@@ -242,7 +242,8 @@
       "relatedProjectIds": [
         "bureau-detude",
         "fao-topsolid",
-        "roboguide"
+        "roboguide",
+        "imprimante-3d-ender-3"
       ],
       "titleEn": "B.Tech in Mechanical and Production Engineering (GMP) — SNRV track",
       "periodEn": "Since 2025",
@@ -263,8 +264,7 @@
         "Raspberry Pi & Domotique"
       ],
       "relatedProjectIds": [
-        "imprimante-3d-ender-3",
-        "glados-home"
+        "imprimante-3d-ender-3"
       ],
       "titleEn": "STI2D Technological Baccalaureate, ITEC option",
       "periodEn": "2023 – 2025",
