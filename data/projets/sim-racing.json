@@ -14,7 +14,10 @@
   "tags": [
     "Raspberry Pi & Domotique",
     "SolidWorks",
-    "Impression 3D (Ender 3 / Voron)"
+    "Impression 3D (Ender 3 / Voron)",
+    "Fusion 360",
+    "OrcaSlicer & Calibration",
+    "Klipper & KlipperScreen"
   ],
   "specs": [
     {
@@ -123,8 +126,7 @@
     }
   ],
   "relatedProjectIds": [
-    "imprimante-3d-ender-3",
-    "glados-home"
+    "imprimante-3d-ender-3"
   ],
   "relatedEducationIds": [],
   "relatedExperienceIds": [],
