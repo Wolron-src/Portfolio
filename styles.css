@@ -1246,7 +1246,7 @@ body.modal-open { overflow: hidden; }
 .hero-shaft .hero-drawing { max-width: 1100px; }
 @media (max-width: 880px) {
   .hero-intro { grid-template-columns: 1fr; }
-  .hero-photo { max-width: 280px; order: -1; }
+  .hero-photo { max-width: 360px; order: -1; }
 }
 
 /* ================= Trajectoires d'usinage (style FAO) ================= */
@@ -1611,3 +1611,45 @@ h1[tabindex="-1"]:focus { outline: none; }
   .carousel-next { right: -8px; }
   .carousel-arrow { top: 38%; width: 40px; height: 40px; }
 }
+
+/* ================= Liens « Voir tout » en pastille avec flèche ================= */
+.link-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 18px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-weight: 600; font-size: 0.95rem; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+.link-pill:hover, .link-pill:focus-visible { background: var(--accent); color: var(--bg); text-decoration: none; box-shadow: var(--shadow-2); }
+.link-pill .pill-arrow { flex: none; transition: transform .2s var(--ease); }
+.link-pill:hover .pill-arrow, .link-pill:focus-visible .pill-arrow { transform: translateX(3px); }
+.section-head .link-pill { margin-bottom: 2px; }
+
+/* ================= Accueil : photo à droite du nom, sur toute la hauteur du bloc ================= */
+.hero-main { min-width: 0; }
+/* Cadre translucide derrière le texte : le quadrillage reste visible sans gêner la lecture */
+.hero-main { padding: clamp(20px, 3vw, 40px); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.4); background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); box-shadow: var(--shadow-1); }
+.hero-main .hero-desc { margin-bottom: 32px; }
+@media (min-width: 881px) {
+  .hero-intro:has(.hero-photo) { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 4vw, 80px); align-items: center; }
+  .hero-intro:has(.hero-photo) .hero-name { font-size: clamp(3rem, 5.2vw, 6.2rem); }
+  /* Largeur limitée par l'écran et par la hauteur visible : la photo ne dépasse jamais en bas */
+  .hero-intro .hero-photo { width: min(30vw, 500px, calc((100svh - 150px) * 0.8)); }
+}
+
+/* ================= Fond « papier millimétré » d'ingénieur ================= */
+/* Gros carreaux (160 px) en trait très fin, sous-quadrillage (32 px) à peine visible, fondu vers les bords.
+   Fixe à l'écran : le contenu défile par-dessus. */
+:root { --grid-major: rgba(30, 55, 100, 0.11); --grid-minor: rgba(30, 55, 100, 0.045); }
+[data-theme="dark"] { --grid-major: rgba(205, 220, 240, 0.10); --grid-minor: rgba(205, 220, 240, 0.04); }
+/* Le fond uni est porté par <html> seul : celui du <body> masquerait le quadrillage */
+body { background-color: transparent; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 45%, transparent 100%);
+}
+/* Les bandes alternées laissent deviner le quadrillage */
+.section-band { background: color-mix(in srgb, var(--surface-alt) 72%, transparent); }
+@media print { body::before { display: none; } }

@@ -22,8 +22,9 @@ export function renderHomeView(data, lang) {
   return `
     <section class="hero">
       <div class="container">
-        <h1 class="hero-name">${escapeHtml(data.profile?.name || 'Grégory Jousse')}</h1>
         <div class="hero-intro">
+          <div class="hero-main">
+          <h1 class="hero-name">${escapeHtml(data.profile?.name || 'Grégory Jousse')}</h1>
           <div class="hero-copy">
             <h2 class="hero-title">${escapeHtml(t(lang, data.site?.heroTitle, data.site?.heroTitleEn))}</h2>
             <p class="hero-desc">${escapeHtml(t(lang, data.site?.heroDescriptionFr, data.site?.heroDescriptionEn))}</p>
@@ -33,6 +34,7 @@ export function renderHomeView(data, lang) {
               <a href="assets/cv/CV-Gregory-Jousse.pdf" class="btn btn-ghost" data-cv target="_blank" rel="noopener">${lang === 'en' ? 'Résumé (PDF)' : 'Mon CV (PDF)'}</a>
               <a href="#/contact" class="btn btn-ghost">${lang === 'en' ? 'Contact' : 'Me contacter'}</a>
             </div>
+          </div>
           </div>
           <figure class="hero-photo">
             <img src="${escapeHtml(data.site?.heroPhoto || 'assets/photo-profil.jpg')}" alt="${escapeHtml(data.profile?.name || 'Grégory Jousse')}" onerror="this.closest('figure').remove()" />
@@ -45,7 +47,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${num()}${lang === 'en' ? 'Featured projects' : 'Projets mis en avant'}</h2>
-          <a href="#/projets" class="text-link">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}</a>
+          <a href="#/projets" class="link-pill">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
 
         ${featured.length ? `
@@ -86,7 +88,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${num()}${lang === 'en' ? 'Current position & Education' : 'Situation actuelle & Formation'}</h2>
-          <a href="#/parcours" class="text-link">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}</a>
+          <a href="#/parcours" class="link-pill">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
 
         <div class="grid-2">
@@ -115,5 +117,7 @@ export function renderHomeView(data, lang) {
 
 // Carrousel des projets mis en avant (logique partagée dans ../carousel.js)
 export function mountFeaturedCarousel() {
-  mountCarousel(document.getElementById('featured-carousel'));
+  mountCarousel(document.getElementById('featured-carousel'), { delay: FEATURED_DELAY });
 }
+
+const FEATURED_DELAY = 3000; // ms par projet dans le carrousel de l'accueil
