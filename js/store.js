@@ -1,6 +1,7 @@
 import { FALLBACK_DATA } from './fallbackData.js';
 import { splitData, loadSplit } from './dataFiles.js';
 import { REPO, getToken, isUnlocked } from './auth.js';
+import { readLiveMaintenance, setLiveMaintenance } from './liveMaintenance.js';
 
 const DRAFT_KEY = 'gj_portfolio_draft_v1';
 const LANG_KEY = 'gj_portfolio_lang_v1';
@@ -39,6 +40,8 @@ export const store = {
       if (!res.ok) throw new Error(`${path} : HTTP ${res.status}`);
       return res.json();
     };
+    // Maintenance en direct (issue GitHub, voir liveMaintenance.js), lue en parallèle des données.
+    const livePromise = readLiveMaintenance();
     try {
       this.publishedData = await loadSplit(getJson);
     } catch (err) {
@@ -46,6 +49,9 @@ export const store = {
       this.publishedData = structuredClone(FALLBACK_DATA);
     }
     this.publishedFiles = splitData(this.publishedData);
+    this.fileMaintenance = structuredClone(this.publishedData.site?.maintenance || {});
+    this.liveMaintenance = await livePromise;
+    this.applyLiveMaintenance();
 
     const rawDraft = localStorage.getItem(DRAFT_KEY);
     if (rawDraft) {
@@ -65,6 +71,15 @@ export const store = {
       this.lang = this.data.site.defaultLang;
     }
     return this.data;
+  },
+
+  // Fusionne l'état « en direct » dans la version publiée affichée aux visiteurs.
+  applyLiveMaintenance() {
+    if (!this.publishedData?.site) return;
+    const live = this.liveMaintenance;
+    this.publishedData.site.maintenance = live?.enabled
+      ? { ...this.fileMaintenance, ...live, enabled: true }
+      : structuredClone(this.fileMaintenance);
   },
 
   setLang(lang) {
@@ -204,27 +219,12 @@ export const store = {
     return true;
   },
 
-  // Active ou coupe la maintenance en ligne tout de suite, sans publier le brouillon :
-  // seul data/site.json est republié, à partir de la version en ligne (et non du brouillon).
+  // Active ou coupe la maintenance pour les visiteurs, immédiatement et sans aucun commit (issue GitHub).
   async setMaintenanceLive(fields) {
-    const cfg = this.getGithubConfig();
-    if (!cfg.token) throw new Error('Session admin verrouillée.');
-    const live = structuredClone(this.publishedData);
-    live.site.maintenance = { ...(live.site.maintenance || {}), ...fields };
-    const path = 'data/site.json';
-    const txt = splitData(live).get(path);
-    const msg = fields.enabled ? 'Maintenance activée' : 'Maintenance désactivée';
-    await this.commitFileToGithub(cfg, path, utf8ToBase64(txt), msg);
-    this.publishedData = live;
-    this.publishedFiles.set(path, txt);
-    // Le brouillon (s'il existe) reprend le même réglage, pour ne pas l'annuler à la prochaine publication.
-    if (this.hasDraft) {
-      const draft = structuredClone(this.data);
-      draft.site.maintenance = structuredClone(live.site.maintenance);
-      this.saveDraft(draft);
-    } else {
-      this.data = structuredClone(live);
-    }
+    const token = getToken();
+    if (!token) throw new Error('Session admin verrouillée.');
+    this.liveMaintenance = await setLiveMaintenance(token, fields);
+    this.applyLiveMaintenance();
   },
 
   async uploadImageToGithub(file) {

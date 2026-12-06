@@ -41,7 +41,7 @@ Jeton perdu, appareil perdu ou doute : **révoque le jeton sur GitHub**, il devi
 ### Créer le jeton et se connecter
 1. Sur GitHub, ouvrez **Settings (de votre compte) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. **Only select repositories** → uniquement le dépôt du portfolio. Expiration conseillée : 90 jours.
-3. Sous **Repository permissions**, réglez **Contents** sur **Read and write** (rien d'autre).
+3. Sous **Repository permissions**, réglez **Contents** et **Issues** sur **Read and write** (rien d'autre). *Issues* sert au mode maintenance « en direct » : le bouton de l'admin ouvre ou ferme l'issue `site-maintenance` du dépôt, sans aucun commit (voir `js/liveMaintenance.js`).
 4. Générez le token (`github_pat_...`) : il ne s'affiche qu'une fois.
 5. Ouvrez `/admin/`, collez le jeton, choisissez une phrase secrète (12 caractères minimum) pour le mémoriser chiffré sur cet appareil. Les fois suivantes, la phrase secrète suffit.
 6. À chaque modification, cliquez sur **Publier sur GitHub** : les fichiers de `data/` modifiés (et vos images téléversées dans `assets/uploads/`) sont commités automatiquement et GitHub Pages met le site à jour.

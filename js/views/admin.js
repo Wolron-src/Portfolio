@@ -37,7 +37,7 @@ function renderLoginGate() {
         <ol>
           <li>GitHub → Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate new token.</li>
           <li>Repository access : <strong>Only select repositories</strong> → <code>${auth.REPO.owner}/${auth.REPO.repo}</code>.</li>
-          <li>Permissions : <strong>Contents : Read and write</strong> (Metadata : Read est ajouté d'office). Rien d'autre.</li>
+          <li>Permissions : <strong>Contents : Read and write</strong> (publication) et <strong>Issues : Read and write</strong> (maintenance sans commit). Metadata : Read est ajouté d'office. Rien d'autre.</li>
           <li>Expiration : 90 jours conseillés. Le jeton ne s'affiche qu'une fois : colle-le ici, ne l'enregistre nulle part ailleurs.</li>
         </ol>
       </details>
@@ -109,14 +109,14 @@ function renderGeneralTab(data) {
 
       <div>
         <h2 style="margin:0 0 10px;font-size:1.2rem;">Mode Maintenance</h2>
-        <div class="admin-live-maint ${store.publishedData?.site?.maintenance?.enabled ? 'is-on' : ''}">
+        <div class="admin-live-maint ${store.liveMaintenance?.enabled ? 'is-on' : ''}">
           <div>
-            <strong>En ligne : ${store.publishedData?.site?.maintenance?.enabled ? 'site en maintenance' : 'site accessible'}</strong>
+            <strong>En ligne : ${store.liveMaintenance?.enabled ? 'site en maintenance' : (store.liveMaintenance ? 'site accessible' : 'état non vérifié')}</strong>
             <div style="font-size:0.86rem;color:var(--ink-secondary);">
-              Bascule immédiate pour les visiteurs (environ 1 minute, le temps que GitHub Pages se mette à jour), avec le titre et le message ci-dessous. Ton brouillon n'est pas publié.
+              Bascule immédiate pour les visiteurs, sans aucun commit ni publication, avec le titre et le message ci-dessous.
             </div>
           </div>
-          ${store.publishedData?.site?.maintenance?.enabled
+          ${store.liveMaintenance?.enabled
             ? '<button type="button" id="btn-maint-live-off" class="btn btn-primary btn-sm">Remettre le site en ligne</button>'
             : '<button type="button" id="btn-maint-live-on" class="btn btn-danger btn-sm">Mettre en maintenance maintenant</button>'}
         </div>
@@ -979,7 +979,7 @@ export function bindAdminEvents(rerender) {
     btn.disabled = true;
     try {
       await store.setMaintenanceLive(enabled ? { ...maintFields(), enabled: true } : { enabled: false });
-      showToast(enabled ? 'Maintenance activée : visible d’ici environ 1 minute.' : 'Site remis en ligne : visible d’ici environ 1 minute.', 'success');
+      showToast(enabled ? 'Maintenance activée pour les visiteurs.' : 'Site remis en ligne.', 'success');
       rerender();
     } catch (err) {
       btn.disabled = false;
