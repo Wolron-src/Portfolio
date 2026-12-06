@@ -15,7 +15,8 @@
     "Impression 3D (Ender 3 / Voron)",
     "Klipper & KlipperScreen",
     "OrcaSlicer & Calibration",
-    "Raspberry Pi & Domotique"
+    "Raspberry Pi & Domotique",
+    "SolidWorks"
   ],
   "specs": [
     {
@@ -239,11 +240,11 @@
   ],
   "relatedProjectIds": [
     "glados-home",
-    "sim-racing",
-    "bureau-detude"
+    "sim-racing"
   ],
   "relatedEducationIds": [
-    "edu-sti2d"
+    "edu-sti2d",
+    "edu-but-gmp"
   ],
   "relatedExperienceIds": [
     "exp-garden"
