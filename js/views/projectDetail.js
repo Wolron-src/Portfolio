@@ -1,12 +1,26 @@
 import { renderShaft } from './shaft.js';
 import { renderStewart } from './stewart.js';
 import { escapeHtml, t, splitParagraphs } from '../utils.js';
+import { renderCodeWindow } from '../codeBlock.js';
+import { renderNotFoundView } from './notFound.js';
 
 function renderLinks(block) {
   return (block.links || []).length ? `<p class="block-links">${block.links.map((l) => `<a class="text-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)} &#8599;</a>`).join(' · ')}</p>` : '';
 }
 
 function renderBlock(block, lang) {
+  if (block.type === 'code') {
+    const paragraphs = splitParagraphs(block.body || '');
+    return `
+      <section class="reader-section">
+        <h2>${escapeHtml(block.heading || '')}</h2>
+        <div class="code-split">
+          <div class="prose">${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}${renderLinks(block)}</div>
+          ${renderCodeWindow(block, lang)}
+        </div>
+      </section>
+    `;
+  }
   if (block.type === 'stewart-demo') {
     const paragraphs = splitParagraphs(block.body || '');
     return `
@@ -182,15 +196,7 @@ export function renderProjectDetailView(data, lang, slug) {
   const idx = visibleProjects.findIndex((p) => p.slug === slug || p.id === slug);
   const project = idx >= 0 ? visibleProjects[idx] : null;
 
-  if (!project) {
-    return `
-      <div class="reader">
-        <h1>${lang === 'en' ? 'Project not found' : 'Projet introuvable'}</h1>
-        <p style="color:var(--ink-secondary);">${lang === 'en' ? 'This dossier may have been hidden or removed.' : 'Ce projet est introuvable ou masqué.'}</p>
-        <a href="#/projets" class="btn btn-secondary btn-sm">&larr; ${lang === 'en' ? 'Back to projects' : 'Retour aux projets'}</a>
-      </div>
-    `;
-  }
+  if (!project) return renderNotFoundView(lang);
 
   const prevProject = idx > 0 ? visibleProjects[idx - 1] : null;
   const nextProject = idx < visibleProjects.length - 1 ? visibleProjects[idx + 1] : null;
@@ -207,7 +213,9 @@ export function renderProjectDetailView(data, lang, slug) {
   const deliverables = project.deliverables || [];
 
   return `
-    <article class="reader">
+    <article class="reader has-toc">
+      <aside class="reader-aside" aria-label="${lang === 'en' ? 'Table of contents' : 'Sommaire'}"><nav class="reader-toc" id="reader-toc"></nav></aside>
+      <div class="reader-main">
       <a href="#/projets" class="breadcrumb">&larr; ${lang === 'en' ? 'All projects' : 'Tous les projets'}</a>
 
       <div class="meta-line">
@@ -237,8 +245,8 @@ export function renderProjectDetailView(data, lang, slug) {
       ` : ''}
 
       ${project.coverImage ? `
-        <figure class="figure-block" style="margin-top:0;">
-          <img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.coverCaption || project.title)}" data-lightbox-src="${escapeHtml(project.coverImage)}" data-lightbox-caption="${escapeHtml(project.coverCaption || project.title)}" onerror="this.closest('figure').remove()" />
+        <figure class="figure-block reader-cover" style="margin-top:0;">
+          <img src="${escapeHtml(project.coverImage)}" fetchpriority="high" alt="${escapeHtml(project.coverCaption || project.title)}" data-lightbox-src="${escapeHtml(project.coverImage)}" data-lightbox-caption="${escapeHtml(project.coverCaption || project.title)}" onerror="this.closest('figure').remove()" />
           ${project.coverCaption ? `<figcaption>${escapeHtml(project.coverCaption)}</figcaption>` : ''}
         </figure>
       ` : ''}
@@ -294,6 +302,13 @@ export function renderProjectDetailView(data, lang, slug) {
         </div>
       </section>
 
+      <div class="print-row no-print">
+        <button type="button" class="link-pill" data-print>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          ${lang === 'en' ? 'Print this project / save as PDF' : 'Imprimer ce projet / enregistrer en PDF'}
+        </button>
+      </div>
+
       <nav class="prev-next" aria-label="${lang === 'en' ? 'Project navigation' : 'Navigation entre projets'}">
         <div>
           ${prevProject ? `<a href="#/projets/${encodeURIComponent(prevProject.slug)}" class="text-link">&larr; ${escapeHtml(prevProject.title)}</a>` : ''}
@@ -302,6 +317,7 @@ export function renderProjectDetailView(data, lang, slug) {
           ${nextProject ? `<a href="#/projets/${encodeURIComponent(nextProject.slug)}" class="text-link">${escapeHtml(nextProject.title)} &rarr;</a>` : ''}
         </div>
       </nav>
+      </div>
     </article>
   `;
 }

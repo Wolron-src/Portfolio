@@ -10,5 +10,8 @@
     "bureau-detude",
     "roboguide"
   ],
-  "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy"
+  "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy",
+  "nowFr": "Fabrication d'un levier de vitesse",
+  "nowEn": "Building a gear shifter",
+  "nowLink": "#/projets/sim-racing"
 }

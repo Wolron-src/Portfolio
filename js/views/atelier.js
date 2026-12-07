@@ -32,13 +32,13 @@ export function renderAtelierView(data, lang) {
         <p class="page-eyebrow">${en ? 'Machining · Metrology' : 'Usinage · Métrologie'}</p>
         <h1>${en ? 'Workshop' : 'Atelier'}</h1>
         <p>${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
-        ${stats.length ? `<dl class="page-stats">${stats.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+        ${stats.length ? `<dl class="page-stats">${stats.map(([v, l]) => `<div><dt>${l}</dt><dd data-count="${v}">${v}</dd></div>`).join('')}</dl>` : ''}
         <nav class="atelier-toc" id="atelier-toc" aria-label="${en ? 'On this page' : 'Sur cette page'}">
           ${machines.length ? `<a href="#/atelier" data-scroll="atelier-machines" class="tag">${en ? 'Machines' : 'Machines'}</a>` : ''}
           ${metro && (metro.equipment || []).length ? `<a href="#/atelier" data-scroll="atelier-metrologie" class="tag">${en ? 'Metrology' : 'Métrologie'}</a>` : ''}
           ${skills.map((s) => `<a href="#/atelier" data-scroll="atelier-${escapeHtml(s.id)}" class="tag">${escapeHtml(s.title)}</a>`).join('')}
           ${a.level ? `<a href="#/atelier" data-scroll="atelier-niveau" class="tag">${escapeHtml(a.level.title || '')}</a>` : ''}
-          ${parts.length ? `<a href="#/atelier" data-scroll="atelier-pieces" class="tag">${en ? 'Machined parts' : 'Pièces usinées'}</a>` : ''}
+          <a href="#/atelier" data-scroll="atelier-pieces" class="tag">${en ? 'Parts produced' : 'Pièces produites'}</a>
         </nav>
       </div>
     </section>
@@ -121,10 +121,13 @@ export function renderAtelierView(data, lang) {
       </div>
     </section>` : ''}
 
-    ${parts.length ? `
     <section class="section" id="atelier-pieces">
       <div class="container">
-        <div class="section-head"><h2>${num()}${en ? 'Parts I have machined' : 'Pièces que j’ai usinées'}</h2></div>
+        <div class="section-head"><h2>${num()}${en ? 'Parts produced' : 'Pièces produites'}</h2></div>
+        <p class="atelier-parts-intro">${en
+          ? 'Parts I machined myself on machine tools (turning, milling), from the drawing to the finished part. My 3D-printed pieces are a hobby and are shown separately, under <a href="#/creations" class="text-link">Creations</a>.'
+          : 'Des pièces que j’ai usinées moi-même sur machines-outils (tournage, fraisage), du plan à la pièce finie. Mes impressions 3D relèvent du loisir et sont présentées à part, dans <a href="#/creations" class="text-link">Créations</a>.'}</p>
+        ${parts.length ? `
         <div class="grid-3">
           ${parts.map((p) => `
             <article class="machine-card">
@@ -140,9 +143,16 @@ export function renderAtelierView(data, lang) {
                 ${(p.operations || []).length ? `<div class="tag-row">${p.operations.map((o) => `<span class="tag">${escapeHtml(o)}</span>`).join('')}</div>` : ''}
               </div>
             </article>`).join('')}
-        </div>
+        </div>` : `
+        <div class="parts-empty">
+          <span class="media-fallback-static" aria-hidden="true">${GLYPH}</span>
+          <div>
+            <strong>${en ? 'Photos coming soon' : 'Photos à venir'}</strong>
+            <p>${en ? 'Photos of the parts I have machined, with material, tolerances and operations, will be added here.' : 'Les photos des pièces que j’ai usinées, avec la matière, les tolérances et les opérations réalisées, seront ajoutées ici.'}</p>
+          </div>
+        </div>`}
       </div>
-    </section>` : ''}
+    </section>
   `;
 }
 

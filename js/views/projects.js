@@ -74,7 +74,7 @@ export function renderProjectsView(data, lang, query = {}) {
           <div class="grid-3">
             ${filtered.map((project) => `
               <article class="project-card">
-                <a href="#/projets/${encodeURIComponent(project.slug)}" class="project-thumb" aria-label="${escapeHtml(project.title)}">
+                <a href="#/projets/${encodeURIComponent(project.slug)}" class="project-thumb" data-preview-host aria-label="${escapeHtml(project.title)}">
                   ${renderProjectThumb(project)}
                 </a>
                 <div class="project-card-body">

@@ -181,6 +181,18 @@ function renderGeneralTab(data) {
             <input id="f-hero-title" class="input" type="text" value="${escapeHtml(site.heroTitle || '')}" />
           </div>
           <div class="form-field">
+            <label for="f-now-fr">« En ce moment » (FR, au-dessus des projets à la une ; vide = masqué)</label>
+            <input id="f-now-fr" class="input" type="text" value="${escapeHtml(site.nowFr || '')}" />
+          </div>
+          <div class="form-field">
+            <label for="f-now-en">« En ce moment » (EN)</label>
+            <input id="f-now-en" class="input" type="text" value="${escapeHtml(site.nowEn || '')}" />
+          </div>
+          <div class="form-field full">
+            <label for="f-now-link">Lien « En ce moment » (ex. #/projets/sim-racing)</label>
+            <input id="f-now-link" class="input" type="text" value="${escapeHtml(site.nowLink || '')}" />
+          </div>
+          <div class="form-field">
             <label for="f-hero-desc-fr">Introduction (FR)</label>
             <textarea id="f-hero-desc-fr" class="textarea">${escapeHtml(site.heroDescriptionFr || '')}</textarea>
           </div>
@@ -228,7 +240,8 @@ function renderBlockEditorCard(block, index, total) {
     checklist: 'Liste à puces',
     model3d: 'Modèle 3D (GLB)',
     'fao-demo': 'Démo interactive FAO (tournage)',
-    'stewart-demo': 'Démo interactive plateforme de Stewart'
+    'stewart-demo': 'Démo interactive plateforme de Stewart',
+    code: 'Texte + fenêtre de code'
   };
 
   let fieldsHtml = '';
@@ -239,12 +252,12 @@ function renderBlockEditorCard(block, index, total) {
         <textarea class="textarea" data-block-field="body" data-block-idx="${index}">${escapeHtml(block.body || '')}</textarea>
       </div>
     `;
-  } else if (block.type === 'figure' || block.type === 'video' || block.type === 'model3d') {
-    const accept = block.type === 'video' ? 'video/mp4,video/webm,.mp4,.webm' : (block.type === 'model3d' ? '.glb,.gltf,model/gltf-binary' : 'image/*');
+  } else if (block.type === 'figure' || block.type === 'video' || block.type === 'model3d' || block.type === 'code') {
+    const accept = block.type === 'video' ? 'video/mp4,video/webm,.mp4,.webm' : (block.type === 'model3d' ? '.glb,.gltf,model/gltf-binary' : (block.type === 'code' ? '.xml,.txt,.ini,.cfg,.conf,.json,.sh,.py,.c,.h,.ino,.js' : 'image/*'));
     fieldsHtml = `
       <div class="form-grid">
         <div class="form-field full">
-          <label>Fichier ou URL (${block.type === 'video' ? 'MP4 / WebM' : (block.type === 'model3d' ? 'GLB, moins de 10 Mo conseillé' : 'Image')})</label>
+          <label>Fichier ou URL (${block.type === 'video' ? 'MP4 / WebM' : (block.type === 'model3d' ? 'GLB, moins de 10 Mo conseillé' : (block.type === 'code' ? 'fichier texte : XML, INI, code…' : 'Image'))})</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input class="input" style="flex:1;" type="text" data-block-field="src" data-block-idx="${index}" value="${escapeHtml(block.src || '')}" placeholder="assets/uploads/..." />
             <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
@@ -254,9 +267,13 @@ function renderBlockEditorCard(block, index, total) {
           </div>
         </div>
         <div class="form-field full">
-          <label>Légende</label>
+          <label>${block.type === 'code' ? 'Nom affiché dans la fenêtre' : 'Légende'}</label>
           <input class="input" type="text" data-block-field="caption" data-block-idx="${index}" value="${escapeHtml(block.caption || '')}" />
         </div>
+        ${block.type === 'code' ? `<div class="form-field full">
+          <label>Langage (coloration)</label>
+          <input class="input" type="text" data-block-field="codeLang" data-block-idx="${index}" value="${escapeHtml(block.codeLang || '')}" placeholder="XML, INI, Python…" />
+        </div>` : ''}
         <div class="form-field full">
           <label>Texte explicatif</label>
           <textarea class="textarea" data-block-field="body" data-block-idx="${index}">${escapeHtml(block.body || '')}</textarea>
@@ -348,7 +365,7 @@ function renderBlockEditorCard(block, index, total) {
 function renderBlockEnglish(block, index) {
   const fields = [['headingEn', 'Titre', false]];
   if (block.type === 'text' || block.type === 'fao-demo' || block.type === 'stewart-demo') fields.push(['bodyEn', 'Contenu', true]);
-  else if (block.type === 'figure' || block.type === 'video' || block.type === 'model3d') fields.push(['captionEn', 'Légende', false], ['bodyEn', 'Texte explicatif', true]);
+  else if (block.type === 'figure' || block.type === 'video' || block.type === 'model3d' || block.type === 'code') fields.push(['captionEn', 'Légende', false], ['bodyEn', 'Texte explicatif', true]);
   else if (block.type === 'subproject') fields.push(['descriptionEn', 'Description', true], ['captionEn', 'Légende média', false]);
   return `
     <details class="en-block" ${fields.some(([f]) => block[f]) ? '' : 'open'} style="border-top:1px dashed var(--border);padding-top:8px;">
@@ -497,6 +514,7 @@ function renderProjectEditor(data, project) {
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="fao-demo">+ Démo FAO</button>
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="stewart-demo">+ Démo Stewart</button>
               <button type="button" class="btn btn-secondary btn-sm" data-add-block="model3d">+ Modèle 3D</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-add-block="code">+ Code</button>
             </div>
           </div>
 
@@ -594,6 +612,10 @@ function renderProfileTab(data) {
           <div class="form-field">
             <label for="pr-avail-en">Statut actuel (EN)</label>
             <input id="pr-avail-en" class="input" type="text" value="${escapeHtml(profile.availabilityEn || '')}" />
+          </div>
+          <div class="form-field full">
+            <label for="pr-certs">Certifications (une par ligne : Nom | Organisme | Année | Lien | Nom en anglais)</label>
+            <textarea id="pr-certs" class="textarea" placeholder="Certification Autodesk Fusion 360 | Organisme | 2026 | https://…">${escapeHtml((profile.certifications || []).map((c) => [c.name, c.issuer, c.year, c.url, c.nameEn].map((x) => x || '').join(' | ').replace(/( \| )+$/, '')).join('\n'))}</textarea>
           </div>
           <div class="form-field">
             <label for="pr-bio-fr">Biographie (FR)</label>
@@ -956,6 +978,9 @@ export function bindAdminEvents(rerender) {
     next.site.heroTitle = document.getElementById('f-hero-title').value.trim();
     next.site.heroDescriptionFr = document.getElementById('f-hero-desc-fr').value.trim();
     next.site.heroDescriptionEn = document.getElementById('f-hero-desc-en').value.trim();
+    next.site.nowFr = document.getElementById('f-now-fr').value.trim();
+    next.site.nowEn = document.getElementById('f-now-en').value.trim();
+    next.site.nowLink = document.getElementById('f-now-link').value.trim();
     next.site.maintenance = {
       enabled: document.getElementById('f-maint-enabled').checked,
       titleFr: document.getElementById('f-maint-title-fr').value.trim(),
@@ -1064,6 +1089,7 @@ export function bindAdminEvents(rerender) {
       if (type === 'figure') workingBlocks.push({ type: 'figure', heading: 'Nouvelle figure', src: '', caption: '', body: '' });
       else if (type === 'video') workingBlocks.push({ type: 'video', heading: 'Simulation vidéo', src: '', caption: '', body: '' });
       else if (type === 'subproject') workingBlocks.push({ type: 'subproject', heading: 'Nouveau sous-projet', description: '', videoUrl: '', image: '', caption: '', files: [] });
+      else if (type === 'code') workingBlocks.push({ type: 'code', heading: 'Configuration', src: '', caption: '', codeLang: '', body: '' });
       else if (type === 'model3d') workingBlocks.push({ type: 'model3d', heading: 'Modèle 3D', src: '', caption: '', body: '' });
       else if (type === 'gallery') workingBlocks.push({ type: 'gallery', heading: 'Galerie de captures', images: [] });
       else if (type === 'stewart-demo') workingBlocks.push({ type: 'stewart-demo', heading: 'Plateforme de Stewart', body: '' });
@@ -1209,6 +1235,10 @@ export function bindAdminEvents(rerender) {
     next.profile.roleEn = document.getElementById('pr-role-en').value.trim();
     next.profile.availabilityFr = document.getElementById('pr-avail-fr').value.trim();
     next.profile.availabilityEn = document.getElementById('pr-avail-en').value.trim();
+    next.profile.certifications = document.getElementById('pr-certs').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
+      const [name, issuer, year, url, nameEn] = line.split('|').map((x) => (x || '').trim());
+      return { name, issuer, year, url, ...(nameEn ? { nameEn } : {}) };
+    });
     next.profile.bioFr = document.getElementById('pr-bio-fr').value.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
     next.profile.bioEn = document.getElementById('pr-bio-en').value.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
     next.profile.skills = document.getElementById('pr-skills').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {

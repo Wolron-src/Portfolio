@@ -58,12 +58,24 @@ export function closeLightbox() {
   document.getElementById('lightbox')?.classList.add('hidden');
 }
 
+// Vidéo d'aperçu d'un projet (survol des cartes) : champ previewVideo, sinon la première vidéo de la page du projet.
+export function previewVideo(project) {
+  if (project.previewVideo) return project.previewVideo;
+  for (const b of project.blocks || []) {
+    if (b.type === 'video' && b.src) return b.src;
+    if (b.type === 'subproject' && b.videoUrl) return b.videoUrl;
+  }
+  return '';
+}
+
 export function renderProjectThumb(project) {
   // Image absente (pas encore déposée) : onerror retire l'image et le bloc de remplacement s'affiche.
   const img = project.coverImage
-    ? `<img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.title)}" loading="lazy" onerror="this.remove()" />`
+    ? `<img src="${escapeHtml(project.coverImage)}" alt="${escapeHtml(project.title)}" loading="lazy" decoding="async" onerror="this.remove()" />`
     : '';
-  return `${img}
+  const vid = previewVideo(project);
+  // La vidéo est enveloppée (et placée avant l'image) pour ne pas casser la règle CSS « img + .media-fallback ».
+  return `${vid ? `<span class="thumb-preview-wrap"><video class="thumb-preview" data-src="${escapeHtml(vid)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>` : ''}${img}
     <div class="thumb-placeholder media-fallback">
       <span>${escapeHtml(project.category || '')}</span>
       <strong>${escapeHtml(project.title)}</strong>

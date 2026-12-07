@@ -6,8 +6,8 @@
     "school": "IUT de Cachan — Université Paris-Saclay",
     "company": "Ampere Energy",
     "location": "Île-de-France, France",
-    "availabilityFr": "En alternance chez Ampere Energy depuis septembre 2026",
-    "availabilityEn": "Apprentice at Ampere Energy since September 2026",
+    "availabilityFr": "En alternance chez Ampere Energy de septembre 2026 à septembre 2028",
+    "availabilityEn": "Apprentice at Ampere Energy from September 2026 to September 2028",
     "bioFr": [
       "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay), parcours SNRV, et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026.",
       "J'y travaille sur le Powertrain des véhicules électriques. En parallèle, je me forme à la conception assistée par ordinateur, à l'usinage à commande numérique, à la simulation robotique et à la fabrication additive. Mon objectif du moment : savoir mettre en place seul une cellule d'usinage complète."
@@ -223,6 +223,15 @@
             "href": "#/projets/sim-racing"
           }
         ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certification Autodesk Fusion 360",
+        "nameEn": "Autodesk Fusion 360 certification",
+        "issuer": "Abrège",
+        "year": "",
+        "url": ""
       }
     ]
   },

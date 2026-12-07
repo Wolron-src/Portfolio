@@ -107,7 +107,7 @@ function viewer(b, lang) {
       environment-image="neutral" shadow-intensity="0.7" exposure="1.05" touch-action="pan-y"></model-viewer>` : '';
   const video = b.video ? `
     <video src="${escapeHtml(b.video)}" ${b.poster ? `poster="${escapeHtml(b.poster)}"` : ''} muted loop playsinline controls ${reduce ? '' : 'autoplay'} preload="metadata" onerror="this.remove()"></video>${
-      b.poster ? `<img class="media-fallback" src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" />` : `<span class="media-fallback">${en ? 'Preview coming soon' : 'Aperçu à venir'}</span>`}` : '';
+      b.poster ? `<img class="media-fallback" src="${escapeHtml(b.poster)}" alt="${escapeHtml(b.title || '')}" loading="lazy" decoding="async" />` : `<span class="media-fallback">${en ? 'Preview coming soon' : 'Aperçu à venir'}</span>`}` : '';
   if (b.model && b.video) {
     return `
       <div class="be-tabs" role="tablist">

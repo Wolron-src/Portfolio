@@ -286,7 +286,10 @@ export const FALLBACK_DATA = {
       "bureau-detude",
       "roboguide"
     ],
-    "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy"
+    "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy",
+    "nowFr": "Fabrication d'un levier de vitesse",
+    "nowEn": "Building a gear shifter",
+    "nowLink": "#/projets/sim-racing"
   },
   "profile": {
     "name": "Grégory Jousse",
@@ -295,8 +298,8 @@ export const FALLBACK_DATA = {
     "school": "IUT de Cachan — Université Paris-Saclay",
     "company": "Ampere Energy",
     "location": "Île-de-France, France",
-    "availabilityFr": "En alternance chez Ampere Energy depuis septembre 2026",
-    "availabilityEn": "Apprentice at Ampere Energy since September 2026",
+    "availabilityFr": "En alternance chez Ampere Energy de septembre 2026 à septembre 2028",
+    "availabilityEn": "Apprentice at Ampere Energy from September 2026 to September 2028",
     "bioFr": [
       "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay), parcours SNRV, et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026.",
       "J'y travaille sur le Powertrain des véhicules électriques. En parallèle, je me forme à la conception assistée par ordinateur, à l'usinage à commande numérique, à la simulation robotique et à la fabrication additive. Mon objectif du moment : savoir mettre en place seul une cellule d'usinage complète."
@@ -512,6 +515,15 @@ export const FALLBACK_DATA = {
             "href": "#/projets/sim-racing"
           }
         ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certification Autodesk Fusion 360",
+        "nameEn": "Autodesk Fusion 360 certification",
+        "issuer": "Abrège",
+        "year": "",
+        "url": ""
       }
     ]
   },
@@ -1429,6 +1441,17 @@ export const FALLBACK_DATA = {
               ]
             }
           ]
+        },
+        {
+          "type": "code",
+          "heading": "Configurer GIMX pour reconnaître le volant",
+          "headingEn": "Configuring GIMX to recognise the wheel",
+          "body": "Brancher le matériel ne suffit pas : GIMX doit savoir quoi faire de chaque commande du volant. J'ai donc écrit un fichier de configuration qui fait le lien entre le Logitech G923 et la manette que la console attend.\n\nChaque élément du volant y est associé à une commande de manette : la rotation du volant au joystick de direction, l'accélérateur et le frein aux gâchettes, les palettes et les boutons aux touches correspondantes. On y règle aussi la sensibilité et les zones mortes pour que la conduite reste précise.\n\nCe travail se fait entièrement en arrière-plan, sans interface graphique : il faut identifier comment Linux voit le volant, puis tester et corriger la configuration jusqu'à ce que chaque commande réponde correctement en jeu.",
+          "bodyEn": "Plugging in the hardware is not enough: GIMX has to know what to do with each input from the wheel. So I wrote a configuration file that links the Logitech G923 to the controller the console expects.\n\nEach part of the wheel is mapped to a controller input: wheel rotation to the steering stick, throttle and brake to the triggers, paddles and buttons to the matching keys. Sensitivity and dead zones are also tuned there so the driving stays precise.\n\nAll of this happens behind the scenes, with no graphical interface: you have to find out how Linux sees the wheel, then test and fix the configuration until every input responds correctly in game.",
+          "src": "assets/projects/sim-racing/gimx-g923.xml",
+          "caption": "gimx-g923.xml",
+          "captionEn": "gimx-g923.xml",
+          "codeLang": "XML"
         },
         {
           "type": "text",

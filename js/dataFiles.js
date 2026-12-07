@@ -1,6 +1,6 @@
 // Découpage du contenu : un fichier JSON par page (accueil, parcours, atelier, créations, contact), par projet et par BE.
 // Le site assemble ces fichiers au chargement ; l'admin ne republie que ceux qui ont changé.
-const HOME_KEYS = ['heroTitle', 'heroTitleEn', 'heroEyebrow', 'heroDescriptionFr', 'heroDescriptionEn', 'heroPhoto', 'featuredIds'];
+const HOME_KEYS = ['heroTitle', 'heroTitleEn', 'heroEyebrow', 'heroDescriptionFr', 'heroDescriptionEn', 'heroPhoto', 'featuredIds', 'nowFr', 'nowEn', 'nowLink'];
 
 export const fileSafe = (id) => String(id || 'sans-id').replace(/[^a-zA-Z0-9._-]/g, '_');
 const text = (obj) => JSON.stringify(obj, null, 2) + '\n';

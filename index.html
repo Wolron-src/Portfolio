@@ -72,7 +72,22 @@
     </nav>
   </div>
 
-  <main id="app" class="app-main" tabindex="-1"></main>
+  <main id="app" class="app-main" tabindex="-1">
+    <!-- Squelette affiché pendant le chargement du contenu ; remplacé par la page dès qu'elle est prête. -->
+    <div class="skeleton-page container" aria-busy="true" aria-label="Chargement…">
+      <div class="skeleton-hero">
+        <div class="skeleton-text">
+          <span class="skeleton sk-pill"></span>
+          <span class="skeleton sk-title"></span>
+          <span class="skeleton sk-sub"></span>
+          <span class="skeleton sk-line"></span><span class="skeleton sk-line"></span><span class="skeleton sk-line sk-short"></span>
+          <span class="sk-row"><span class="skeleton sk-btn"></span><span class="skeleton sk-btn"></span><span class="skeleton sk-btn"></span></span>
+        </div>
+        <span class="skeleton sk-photo"></span>
+      </div>
+      <div class="sk-row sk-cards"><span class="skeleton sk-card"></span><span class="skeleton sk-card"></span><span class="skeleton sk-card"></span></div>
+    </div>
+  </main>
 
   <footer class="site-footer" id="site-footer">
     <div class="container footer-inner">

@@ -3,6 +3,7 @@ import { parseRoute, navigate } from './router.js';
 import { openLightbox, closeLightbox, showToast, t, localize } from './utils.js';
 import { applyPalette } from './theme.js';
 import { mountShaft } from './views/shaft.js';
+import { mountCodeBlocks } from './codeBlock.js';
 import { mountStewart } from './views/stewart.js';
 import { mountCarousel } from './carousel.js';
 import { renderAtelierView, bindAtelier } from './views/atelier.js';
@@ -16,6 +17,8 @@ import { renderProjectDetailView } from './views/projectDetail.js';
 import { renderContactView } from './views/contact.js';
 import { renderMaintenanceView } from './views/maintenance.js';
 import { renderAdminView, bindAdminEvents } from './views/admin.js';
+import { renderNotFoundView } from './views/notFound.js';
+import { initUx, afterRender, restoreScroll, transitionRender } from './ux.js';
 
 const THEME_KEY = 'gj_theme';
 // Thème : choix enregistré du visiteur, sinon réglage clair/sombre du système (voir aussi js/theme-init.js).
@@ -233,6 +236,7 @@ function pageTitle(routeName, data, route, lang, isBePage) {
     contact: 'Contact',
     admin: 'Administration',
     maintenance: en ? 'Maintenance' : 'Maintenance',
+    notfound: en ? 'Page not found' : 'Page introuvable',
   };
   let name = names[routeName];
   if (routeName === 'projectDetail') {
@@ -298,19 +302,23 @@ function render() {
     case 'admin':
       html = renderAdminView(rawData);
       break;
+    case 'notfound':
+      html = renderNotFoundView(lang);
+      break;
     default:
       html = renderHomeView(data, lang);
       break;
   }
 
   app.innerHTML = html;
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  const path = isBePage ? `#/projets/${BE_SLUG}` : location.hash.split('?')[0];
+  // Retour en arrière : position de lecture retrouvée ; nouvelle page : haut de page ; même page (filtres, fenêtre BE) : on ne bouge pas.
+  restoreScroll(lastPath !== null && path === lastPath);
   document.documentElement.lang = lang;
   document.title = pageTitle(effectiveRoute, data, route, lang, isBePage);
   // Après un changement de page (pas au premier affichage ni au changement de langue),
   // le focus va au titre : clavier et lecteurs d'écran repartent du nouveau contenu.
   // Les filtres (?q=, ?skill=) et la fenêtre d'un BE ne comptent pas comme un changement de page.
-  const path = isBePage ? `#/projets/${BE_SLUG}` : location.hash.split('?')[0];
   if (lastPath !== null && path !== lastPath) {
     const h1 = app.querySelector('h1');
     if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
@@ -322,6 +330,7 @@ function render() {
   if (route.query.section) {
     requestAnimationFrame(() => document.getElementById(route.query.section)?.scrollIntoView({ block: 'start' }));
   }
+  mountCodeBlocks(app); // fenêtres de code des pages projet (fichier chargé s'il existe)
   mountShaft(); // démonstration FAO (page du projet TopSolid), sans effet si absente
   mountStewart(); // plateforme de Stewart (page Glados-Home), sans effet si absente
   if (isBePage) {
@@ -332,12 +341,15 @@ function render() {
   else document.body.classList.remove('modal-open');
 
   bindGlobalInteractions(route);
+  if (effectiveRoute !== 'admin') afterRender(app, lang);
   if (effectiveRoute === 'admin') {
     bindAdminEvents(render);
   }
 }
 
 function setupShell() {
+  // Bouton « Imprimer ce projet » (pages projet) : la mise en page papier est dans styles.css (@media print).
+  document.addEventListener('click', (e) => { if (e.target.closest?.('[data-print]')) window.print(); });
   const drawer = document.getElementById('mobile-drawer');
   const menuBtn = document.getElementById('mobile-menu-btn');
 
@@ -381,10 +393,11 @@ function setupShell() {
 
 (async function bootstrap() {
   setupShell();
+  initUx();
   fetch('assets/cv/CV-Gregory-Jousse.pdf', { method: 'HEAD', cache: 'no-store' })
     .then((r) => { if (r.ok && !/html/.test(r.headers.get('content-type') || '')) document.documentElement.classList.add('has-cv'); })
     .catch(() => {});
   await store.init();
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => transitionRender(render));
   render();
 })();

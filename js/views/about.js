@@ -50,6 +50,7 @@ export function renderAboutView(data, lang) {
     </div>`;
 
   const soft = (profile.softSkills || []).filter((s) => s.visible !== false);
+  const certs = (profile.certifications || []).filter((c) => c && c.name && c.visible !== false);
 
   const rawBlock = (cat, list) => {
     const clickable = cat === 'Logiciels';
@@ -117,6 +118,23 @@ export function renderAboutView(data, lang) {
       </div>
     </section>` : ''}
 
+    ${certs.length ? `
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-head"><h2>${num()}${en ? 'Certifications' : 'Certifications'}</h2></div>
+        <ul class="cert-list">
+          ${certs.map((c) => `
+            <li class="cert-item">
+              <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 13.8 7 21l5-2.6 5 2.6-1.5-7.2M9.6 9l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div>
+                <strong>${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(en ? (c.nameEn || c.name) : c.name)} &#8599;</a>` : escapeHtml(en ? (c.nameEn || c.name) : c.name)}</strong>
+                <span class="meta-line">${[c.issuer, c.year].filter(Boolean).map(escapeHtml).join(' · ')}</span>
+              </div>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </section>` : ''}
+
     <section class="section section-band" id="competences">
       <div class="container">
         <div class="section-head">
@@ -128,5 +146,6 @@ export function renderAboutView(data, lang) {
         </div>
       </div>
     </section>
+
   `;
 }

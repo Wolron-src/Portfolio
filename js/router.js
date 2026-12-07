@@ -33,7 +33,7 @@ export function parseRoute() {
   if (segments[0] === 'admin' && window.__ADMIN_PAGE__) {
     return { name: 'admin', sheet: 'ADMINISTRATION', num: '00', params: {}, query };
   }
-  return { name: 'home', sheet: 'FEUILLE 1/4', num: '01', params: {}, query };
+  return { name: 'notfound', sheet: '404', num: '00', params: {}, query };
 }
 
 export function navigate(hashPath) {
