@@ -136,34 +136,6 @@ function bindPreviews() {
   });
 }
 
-// ---------- DÉMO : apparition douce ----------
-const REVEAL = '.section-head, .now-strip, .panel, .project-card, .machine-card, .atelier-skill, .reader-section, .cert-item, .timeline-card, .art-card, .art-item, .resource-item, .grid-2 > *, .grid-3 > *';
-function mountReveal(app) {
-  if (!demoOn() || reduceMotion() || !('IntersectionObserver' in window)) return;
-  const fold = window.innerHeight;
-  // Seuls les blocs encore sous l'écran apparaissent en douceur : rien ne clignote au chargement.
-  const all = [...app.querySelectorAll(REVEAL)];
-  const set = new Set(all);
-  // Un bloc déjà animé n'anime pas aussi ses enfants (pas de double fondu).
-  const els = all.filter((el) => {
-    for (let p = el.parentElement; p && p !== app; p = p.parentElement) if (set.has(p)) return false;
-    return el.getBoundingClientRect().top > fold - 10;
-  });
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    io.unobserve(en.target);
-    en.target.classList.add('is-in');
-  }), { rootMargin: '0px 0px -8% 0px' });
-  const perParent = new Map();
-  els.forEach((el) => {
-    const n = perParent.get(el.parentElement) || 0;
-    perParent.set(el.parentElement, n + 1);
-    el.style.setProperty('--reveal-delay', `${Math.min(n, 4) * 70}ms`);
-    el.classList.add('reveal');
-    io.observe(el);
-  });
-}
-
 // ---------- DÉMO : transition entre pages ----------
 // Fondu court du contenu (l'en-tête ne bouge pas) ; l'image d'un projet cliqué « glisse » vers la page du projet.
 let morphFrom = null;
@@ -222,6 +194,5 @@ export function initUx() {
 export function afterRender(app, lang) {
   mountReaderToc(app, lang);
   pauseOffscreenLoops(app);
-  mountReveal(app);
   updateProgress();
 }

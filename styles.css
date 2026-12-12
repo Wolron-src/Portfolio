@@ -1075,7 +1075,7 @@ h2, h3 { letter-spacing: 0; }
 html { font-size: clamp(16px, 0.4vw + 10.5px, 20px); }
 body { font-size: 1.09rem; }
 .container { padding-left: clamp(18px, 4vw, 80px); padding-right: clamp(18px, 4vw, 80px); }
-.reader { padding-left: clamp(18px, 3vw, 48px); padding-right: clamp(18px, 3vw, 48px); }
+.reader { padding: clamp(48px, 7vw, 88px) clamp(18px, 4vw, 80px) 0; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(clamp(260px, 21vw, 380px), 1fr)); }
 .hero h1 { font-size: clamp(2.5rem, 4.8vw, 5.4rem); max-width: 13ch; }
 .hero-desc { max-width: 50ch; font-size: 1.1rem; }
@@ -1086,7 +1086,7 @@ body { font-size: 1.09rem; }
   .featured-subgrid { gap: 28px; }
 }
 @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero h1 { max-width: 16ch; } }
-.reader { max-width: 1400px; }
+.reader { max-width: var(--container); }
 .reader .figure-block { max-width: 1100px; }
 
 /* ================= Bureaux d'études ================= */
@@ -1391,7 +1391,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* Dossier projet : même hiérarchie que les pages */
 .reader-title { margin: 12px 0 18px; text-wrap: balance; }
 .reader-section { padding-top: clamp(32px, 4vw, 48px); margin-top: clamp(32px, 4vw, 48px); }
-.reader-section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+.reader-section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 32px; }
 .spec-cell small { color: var(--accent-2); font-weight: 600; }
 .prev-next { gap: 20px; }
 .prev-next .text-link { display: block; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-1); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
@@ -1584,11 +1584,11 @@ body::before {
 
 /* ================= Pages projet : vraies séparations + sommaire latéral ================= */
 .reader-main { min-width: 0; }
-.reader-main > .reader-section { position: relative; border-top: 1px solid var(--border-strong); padding-top: clamp(40px, 5vw, 64px); margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: 80px; }
+.reader-main > .reader-section { position: relative; border-top: 1px solid var(--border-strong); padding-top: calc(var(--sec-y) / 2); margin-top: calc(var(--sec-y) / 2); scroll-margin-top: 80px; }
 .reader-main > .reader-section::before { content: ""; position: absolute; top: -2px; left: 0; width: 72px; height: 3px; border-radius: 2px; background: var(--accent); }
 .reader-aside { display: none; }
 @media (min-width: 1280px) {
-  .reader.has-toc { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: clamp(32px, 3vw, 64px); align-items: start; }
+  .reader.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: clamp(32px, 3vw, 64px); align-items: start; }
   .reader.has-toc > .reader-main { grid-column: 1; grid-row: 1; }
   .reader.has-toc > .reader-aside { display: block; grid-column: 2; grid-row: 1; position: sticky; top: 92px; max-height: calc(100vh - 120px); overflow: auto; }
 }
@@ -1647,10 +1647,7 @@ body::before {
 .notfound-copy p { max-width: 52ch; color: var(--ink-secondary); margin: 0 0 28px; }
 @media (max-width: 880px) { .notfound-inner { grid-template-columns: 1fr; } .notfound-drawing { max-width: 460px; } }
 
-/* ================= DÉMO (?demo) : apparition douce et transitions entre pages ================= */
-.demo-anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s var(--ease) var(--reveal-delay, 0ms), transform .55s var(--ease) var(--reveal-delay, 0ms); }
-.demo-anim .reveal.is-in { opacity: 1; transform: none; }
-@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+/* ================= DÉMO (?demo) : transitions entre pages ================= */
 .demo-anim .site-header { view-transition-name: site-header; }
 .demo-anim #app { view-transition-name: page; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
