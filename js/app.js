@@ -117,7 +117,7 @@ function updateChrome(data, lang, routeName) {
   if (metaDesc) {
     if (!metaDesc.dataset.fr) metaDesc.dataset.fr = metaDesc.content;
     metaDesc.content = en
-      ? 'Portfolio of Grégory Jousse — Mechanical and Production Engineering (B.Tech GMP) student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy.'
+      ? 'Portfolio of Grégory Jousse, Mechanical and Production Engineering (B.Tech GMP) student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy.'
       : metaDesc.dataset.fr;
   }
 
@@ -142,13 +142,13 @@ function updateChrome(data, lang, routeName) {
     if (maintActive && store.isAdmin) {
       banner.classList.remove('hidden');
       banner.innerHTML = `
-        <span><strong>Mode maintenance actif</strong> — Aperçu administrateur</span>
+        <span><strong>Mode maintenance actif</strong> : aperçu administrateur</span>
         <a href="${adminHref}" class="btn btn-secondary btn-sm">Ouvrir Admin</a>
       `;
     } else if (store.hasDraft && store.isAdmin) {
       banner.classList.remove('hidden');
       banner.innerHTML = `
-        <span><strong>Brouillon local actif</strong> — Non encore publié sur GitHub</span>
+        <span><strong>Brouillon local actif</strong> : non encore publié sur GitHub</span>
         <a href="${adminHref}" class="btn btn-secondary btn-sm">Publier</a>
       `;
     } else {
@@ -263,7 +263,7 @@ function pageTitle(routeName, data, route, lang, isBePage) {
     const be = isBePage && route.params.sub ? (data.bureauxEtudes || []).find((b) => b.id === route.params.sub) : null;
     name = be ? `${be.code ? be.code + ' · ' : ''}${be.title}` : (p ? p.title : (en ? 'Project not found' : 'Projet introuvable'));
   }
-  return name ? `${name} — ${BRAND}` : `${BRAND} — Portfolio`;
+  return name ? `${name} · ${BRAND}` : `${BRAND} · Portfolio`;
 }
 
 function render() {
