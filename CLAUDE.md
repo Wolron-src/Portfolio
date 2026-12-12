@@ -69,7 +69,7 @@ Conventions :
 
 ## Pièges
 
-1. **`styles.css` est fait de couches successives.** Des sections « Mise en page v2 », « extension à toutes les pages »… redéfinissent plus bas des règles écrites plus haut. Avant de modifier un sélecteur, chercher **toutes** ses occurrences (`grep -n "\.selecteur" styles.css`) : la dernière règle l'emporte. Corriger la règle existante plutôt qu'en ajouter une qui la contredit.
+1. **`styles.css` est fait de couches successives.** Un premier nettoyage (déc. 2026) a retiré les déclarations mortes et fusionné les doublons sans risque, mais une soixantaine de sélecteurs (`.btn`, `.hero`, `.brand`…) restent définis à plusieurs endroits, souvent dans des `@media` ou des sections « v2 » plus bas. Avant de modifier un sélecteur, chercher **toutes** ses occurrences (`grep -n "\.selecteur" styles.css`) : la dernière règle de même spécificité l'emporte. Corriger la règle existante plutôt qu'en ajouter une qui la contredit.
 2. **Deux coquilles HTML** : `index.html` et `admin/index.html` dupliquent l'en-tête et les menus. Les modifier ensemble.
 3. **CSP de l'admin** : `admin/index.html` n'autorise que des scripts en ligne précis, identifiés par leur empreinte `sha256-…`. Modifier un script en ligne ou un attribut `on…=` de cette page oblige à recalculer l'empreinte, sinon le script est bloqué.
 4. **Toujours échapper** les données insérées dans le HTML avec `escapeHtml()`. Le contenu vient de JSON modifiable depuis l'admin.
