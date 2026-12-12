@@ -77,6 +77,7 @@ Conventions :
 6. **Mode `?demo`** : les animations en test (apparition douce, transitions entre pages) ne s'activent qu'avec `?demo` dans l'adresse (`demoOn()` dans `ux.js`, classe CSS `.demo-anim`).
 7. **Numéros de section** : sur les pages autres que projet, ils sont produits par `sectionCounter()` (`num()` dans les vues) ; sur les pages projet, par `mountReaderToc()` dans `ux.js`, pour rester alignés sur le sommaire. Pas de compteur CSS.
 8. **Flèches** : un seul style, le chevron CSS `<span class="chev" aria-hidden="true"></span>` (`chev-l` à gauche, `chev-ne` pour un lien externe). Pas de caractères →, ←, ↗.
+9. **Accessibilité vérifiée (déc. 2026)** : tous les textes ont un contraste ≥ 4,5:1 en thème clair et sombre (`--ink-muted` à 68 %, `--accent-2` clair `#9E4508`). Ne pas éclaircir ces couleurs ni écrire de couleur en dur sans vérifier le contraste dans les deux thèmes. Zones cliquables ≥ 24 px, lien « Aller au contenu » (`.skip-link`), pas de défilement horizontal dès 360 px. Focus clavier géré : menu mobile (focus dans le menu, rendu au bouton), visionneuse d'images (ouvrable au clavier, focus rendu à l'image), recherche de projets (la page est réaffichée à chaque frappe : le focus et le curseur sont restaurés, l'adresse est remplacée sans créer d'entrée d'historique). Menu actif marqué `aria-current="page"`.
 
 ## Règles de travail avec Grégory
 

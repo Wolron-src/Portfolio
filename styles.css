@@ -15,7 +15,7 @@
   --surface-alt: color-mix(in srgb, var(--c-bg) 90%, var(--c-ink));
   --ink: var(--c-ink);
   --ink-secondary: color-mix(in srgb, var(--c-ink) 74%, var(--c-bg));
-  --ink-muted: color-mix(in srgb, var(--c-ink) 54%, var(--c-bg));
+  --ink-muted: color-mix(in srgb, var(--c-ink) 68%, var(--c-bg)); /* 68 % : contraste ≥ 4,5:1 sur les fonds teintés, clair et sombre */
   --border: color-mix(in srgb, var(--c-bg) 86%, var(--c-ink));
   --border-strong: color-mix(in srgb, var(--c-bg) 70%, var(--c-ink));
   --accent: var(--c-accent);
@@ -1297,9 +1297,11 @@ body.modal-open { overflow: hidden; }
 .carousel-btn:hover, .carousel-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
 .carousel-pause { margin-left: auto; font-size: .7rem; letter-spacing: -1px; }
 .carousel-dots { display: flex; gap: 8px; flex: 1; max-width: 420px; }
-.carousel-dot { position: relative; flex: 1; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--border-strong); cursor: pointer; overflow: hidden; }
-.carousel-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.carousel-progress { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--accent); }
+/* Zone cliquable de 24 px (WCAG 2.2), trait visible de 6 px dessiné par ::before */
+.carousel-dot { position: relative; flex: 1; height: 24px; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; }
+.carousel-dot::before { content: ""; position: absolute; inset: 9px 0; border-radius: 3px; background: var(--border-strong); }
+.carousel-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.carousel-progress { position: absolute; inset: 9px 0; border-radius: 3px; transform-origin: left; transform: scaleX(0); background: var(--accent); }
 .carousel-dot.is-active .carousel-progress { animation: carousel-fill var(--carousel-delay, 6000ms) linear forwards; }
 .carousel.is-paused .carousel-dot.is-active .carousel-progress { animation: none; transform: scaleX(1); opacity: .55; }
 @keyframes carousel-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -1320,8 +1322,10 @@ body.modal-open { overflow: hidden; }
 .sw-bar { position: relative; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
 .sw-bar::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--ink-muted); }
 .sw-bar i { position: absolute; top: 0; bottom: 0; background: #f59e0b; }
-.sw-status { margin: 12px 0 0; font-size: 0.84rem; color: #16a34a; }
-.sw-status.is-ko { color: #dc2626; }
+.sw-status { margin: 12px 0 0; font-size: 0.84rem; color: #15803d; }
+.sw-status.is-ko { color: #b91c1c; }
+[data-theme="dark"] .sw-status { color: #4ade80; }
+[data-theme="dark"] .sw-status.is-ko { color: #f87171; }
 @media (max-width: 880px) { .sw-body { grid-template-columns: 1fr; } }
 
 /* ================= Carrousel des bureaux d'études ================= */
@@ -1374,7 +1378,7 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 /* ================= Mise en page v2 (validée sur l'Atelier, appliquée à tout le site) ================= */
 
 :root {
-  --accent-2: #B4500A;            /* orange « sécurité atelier », contraste AA sur fond clair */
+  --accent-2: #9E4508;            /* orange « sécurité atelier », contraste AA aussi sur fonds teintés */
   --accent-2-soft: color-mix(in srgb, var(--accent-2) 10%, var(--bg));
   --shadow-1: 0 1px 2px rgb(15 27 45 / .06), 0 4px 14px rgb(15 27 45 / .06);
   --shadow-2: 0 2px 4px rgb(15 27 45 / .08), 0 14px 32px rgb(15 27 45 / .12);
@@ -1403,7 +1407,7 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 .atelier-toc::-webkit-scrollbar { display: none; }
 .atelier-toc .tag { flex: none; padding: 6px 14px; border-radius: 999px; font: 600 0.88rem var(--font-head); background: transparent; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
 .atelier-toc .tag:hover { background: var(--accent-soft); }
-.atelier-toc .tag.is-current { background: var(--accent); border-color: var(--accent); color: #fff; }
+.atelier-toc .tag.is-current { background: var(--accent); border-color: var(--accent); color: var(--c-bg); }
 @media (max-width: 720px) { .atelier-toc { top: 56px; } }
 
 /* Sections : rythme vertical régulier, bandeaux alternés, titres numérotés */
@@ -1468,6 +1472,11 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 .site-header { background-color: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.4) blur(10px); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .btn-utility { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; padding: 6px 14px; font: 600 0.88rem var(--font-head); transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease); }
+/* Lien d'évitement : invisible tant qu'il n'a pas le focus clavier */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 10px 16px; border-radius: 6px; background: var(--surface); color: var(--ink); border: 2px solid var(--accent); font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+/* Téléphones de 360 px : l'en-tête tient sur une ligne sans défilement horizontal */
+@media (max-width: 400px) { .header-inner { gap: 8px; } .header-actions { gap: 4px; } .btn-utility { padding: 6px 10px; } .brand { padding: 5px 8px 4px; } .brand strong { font-size: 1rem; } }
 .btn-utility.icon-btn { width: 40px; padding: 0; }
 .lang-toggle { gap: 2px; padding: 4px; }
 .lang-opt { padding: 4px 9px; border-radius: 999px; color: var(--ink-muted); }

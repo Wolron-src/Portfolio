@@ -81,7 +81,8 @@ function updateChrome(data, lang, routeName) {
     atelier: lang === 'en' ? 'Workshop' : 'Atelier',
     creations: lang === 'en' ? 'Creative work' : 'Créations',
     about: lang === 'en' ? 'Background' : 'Parcours',
-    contact: 'Contact'
+    contact: 'Contact',
+    skip: lang === 'en' ? 'Skip to content' : 'Aller au contenu'
   };
   // Libellés et attributs fixes de l'interface (en-tête, menu mobile, visionneuse)
   const en = lang === 'en';
@@ -129,6 +130,7 @@ function updateChrome(data, lang, routeName) {
     const target = el.dataset.route;
     const isActive = target === routeName || (target === 'projects' && routeName === 'projectDetail');
     el.classList.toggle('active', isActive);
+    if (isActive) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
 
   applyTheme(currentTheme);
@@ -156,11 +158,16 @@ function updateChrome(data, lang, routeName) {
   }
 }
 
+let searchFocus = null; // position du curseur dans la recherche de projets, gardée d'un affichage à l'autre
+
 function bindGlobalInteractions(route) {
   document.querySelectorAll('[data-lightbox-src]').forEach((el) => {
-    el.addEventListener('click', () => {
-      openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxCaption || '');
-    });
+    const open = () => openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxCaption || '');
+    // Ouvrable au clavier comme un bouton (Entrée ou Espace).
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 
   if (route.name === 'projects') {
@@ -175,13 +182,24 @@ function bindGlobalInteractions(route) {
       if (sk) merged.set('skill', sk);
       if (q) merged.set('q', q);
       const qs = merged.toString();
-      navigate(`/projets${qs ? `?${qs}` : ''}`);
+      const target = `#/projets${qs ? `?${qs}` : ''}`;
+      // Frappe dans la recherche : on remplace l'adresse (pas une entrée d'historique par mot tapé).
+      if ('q' in nextParams) location.replace(target); else navigate(target);
     };
 
+    // La page est réaffichée à chaque recherche : la case retrouve le focus et la position du curseur.
+    if (searchFocus && searchInput) {
+      searchInput.focus();
+      searchInput.setSelectionRange(searchFocus.start, searchFocus.end);
+    }
+    searchFocus = null;
     let timer;
     searchInput?.addEventListener('input', () => {
       clearTimeout(timer);
-      timer = setTimeout(() => updateQuery({ q: searchInput.value.trim() }), 180);
+      timer = setTimeout(() => {
+        searchFocus = { start: searchInput.selectionStart, end: searchInput.selectionEnd };
+        updateQuery({ q: searchInput.value });
+      }, 180);
     });
 
     skillSelect?.addEventListener('change', () => updateQuery({ skill: skillSelect.value }));
@@ -351,14 +369,20 @@ function render() {
 function setupShell() {
   // Bouton « Imprimer ce projet » (pages projet) : la mise en page papier est dans styles.css (@media print).
   document.addEventListener('click', (e) => { if (e.target.closest?.('[data-print]')) window.print(); });
+  // Lien d'évitement : le # de l'adresse sert au routeur, on déplace donc le focus sans changer d'adresse.
+  document.querySelector('[data-skip-link]')?.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('app').focus(); });
   const drawer = document.getElementById('mobile-drawer');
   const menuBtn = document.getElementById('mobile-menu-btn');
 
   const toggleDrawer = (open) => {
     if (!drawer) return;
+    const wasOpen = !drawer.classList.contains('hidden');
     drawer.classList.toggle('hidden', !open);
     drawer.setAttribute('aria-hidden', String(!open));
     menuBtn?.setAttribute('aria-expanded', String(open));
+    // Focus clavier : dans le menu à l'ouverture, rendu au bouton Menu à la fermeture.
+    if (open) drawer.querySelector('.mobile-link')?.focus();
+    else if (wasOpen) menuBtn?.focus();
   };
 
   menuBtn?.addEventListener('click', () => toggleDrawer(true));
@@ -381,13 +405,11 @@ function setupShell() {
   });
 
   document.addEventListener('keydown', (e) => {
+    // Visionneuse ouverte : le focus reste sur son bouton Fermer (seul élément actif).
+    if (e.key === 'Tab' && !document.getElementById('lightbox')?.classList.contains('hidden')) e.preventDefault();
     if (e.key === 'Escape') {
       closeLightbox();
       toggleDrawer(false);
-    }
-    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-      if (window.__ADMIN_PAGE__) navigate('/admin');
-      else window.location.href = './admin/';
     }
   });
 }

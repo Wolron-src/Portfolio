@@ -51,11 +51,18 @@ export function openLightbox(src, caption = '') {
   img.src = src;
   img.alt = caption || (document.documentElement.lang === 'en' ? 'Project image' : 'Image du projet');
   if (cap) cap.textContent = caption;
+  lightboxOpener = document.activeElement;
   box.classList.remove('hidden');
+  document.getElementById('lightbox-close')?.focus();
 }
+let lightboxOpener = null;
 
 export function closeLightbox() {
-  document.getElementById('lightbox')?.classList.add('hidden');
+  const box = document.getElementById('lightbox');
+  if (!box || box.classList.contains('hidden')) return;
+  box.classList.add('hidden');
+  lightboxOpener?.focus?.(); // le focus revient à l'image qui a ouvert la visionneuse
+  lightboxOpener = null;
 }
 
 // Vidéo d'aperçu d'un projet (survol des cartes) : champ previewVideo, sinon la première vidéo de la page du projet.
