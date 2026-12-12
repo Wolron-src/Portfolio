@@ -1,7 +1,7 @@
 {
   "heroTitle": "Concevoir une pièce, savoir la produire.",
   "heroTitleEn": "Designing the part, knowing how to make it.",
-  "heroEyebrow": "BUT GMP — IUT de Cachan · Alternant Ampere Energy",
+  "heroEyebrow": "BUT GMP, IUT de Cachan · Alternant Ampere Energy",
   "heroDescriptionFr": "Étudiant en Génie Mécanique et Productique à l'IUT de Cachan (Université Paris-Saclay) et alternant dessinateur projeteur mécatronicien chez Ampere Energy depuis septembre 2026, sur le Powertrain des véhicules électriques.",
   "heroDescriptionEn": "Mechanical and Production Engineering student at IUT de Cachan (Université Paris-Saclay) and mechatronics design apprentice at Ampere Energy since September 2026, working on electric vehicle powertrains.",
   "heroPhoto": "assets/photo-profil.jpg",
@@ -10,7 +10,7 @@
     "bureau-detude",
     "roboguide"
   ],
-  "heroEyebrowEn": "B.Tech GMP — IUT de Cachan · Apprentice at Ampere Energy",
+  "heroEyebrowEn": "B.Tech GMP, IUT de Cachan · Apprentice at Ampere Energy",
   "nowFr": "Fabrication d'un levier de vitesse",
   "nowEn": "Building a gear shifter",
   "nowLink": "#/projets/sim-racing"

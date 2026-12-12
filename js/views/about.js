@@ -70,7 +70,7 @@ export function renderAboutView(data, lang) {
       <div class="container">
         <p class="page-eyebrow">${en ? 'Education · Experience' : 'Formation · Expériences'}</p>
         <h1>${en ? 'Background' : 'Parcours'}</h1>
-        <p>${escapeHtml(t(lang, profile.roleFr, profile.roleEn))} — ${escapeHtml(profile.school || '')}</p>
+        <p>${escapeHtml(t(lang, profile.roleFr, profile.roleEn))}, ${escapeHtml(profile.school || '')}</p>
       </div>
     </section>
 

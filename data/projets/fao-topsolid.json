@@ -1,9 +1,9 @@
 {
   "id": "fao-topsolid",
   "slug": "fao-topsolid",
-  "title": "FAO TopSolid — Tournage & Fraisage CN",
+  "title": "FAO TopSolid : tournage et fraisage CN",
   "category": "Usinage & FAO",
-  "year": "2025 — 2026",
+  "year": "2025-2026",
   "status": "Académique",
   "featured": true,
   "visible": true,
@@ -84,7 +84,7 @@
   "relatedExperienceIds": [
     "exp-bony"
   ],
-  "titleEn": "TopSolid CAM — CNC Turning & Milling",
+  "titleEn": "TopSolid CAM: CNC turning and milling",
   "categoryEn": "Machining & CAM",
   "statusEn": "Academic"
 }

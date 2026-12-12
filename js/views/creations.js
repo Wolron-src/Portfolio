@@ -10,13 +10,13 @@ function renderItem(it) {
   return `
     <figure class="art-card">
       <img src="${escapeHtml(it.image)}" alt="${escapeHtml(label)}" loading="lazy"${it.width && it.height ? ` width="${Number(it.width)}" height="${Number(it.height)}"` : ''}
-        data-lightbox-src="${escapeHtml(it.image)}" data-lightbox-caption="${escapeHtml([it.title, it.caption].filter(Boolean).join(' — '))}"
+        data-lightbox-src="${escapeHtml(it.image)}" data-lightbox-caption="${escapeHtml([it.title, it.caption].filter(Boolean).join(', '))}"
         onerror="this.closest('figure').remove()" />
       ${(it.more || []).length ? `
         <div class="art-more">
           ${it.more.map((m) => `
             <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.caption || label)}" loading="lazy"${m.width && m.height ? ` width="${Number(m.width)}" height="${Number(m.height)}"` : ''}
-              data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml([it.title, m.caption].filter(Boolean).join(' — '))}"
+              data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml([it.title, m.caption].filter(Boolean).join(', '))}"
               onerror="this.remove()" />`).join('')}
         </div>` : ''}
       ${it.title || it.caption ? `

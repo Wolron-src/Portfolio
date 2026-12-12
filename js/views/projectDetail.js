@@ -280,10 +280,10 @@ export function renderProjectDetailView(data, lang, slug) {
             ${(relatedEdu.length || relatedExp.length) ? `
               <ul class="clean-list">
                 ${relatedEdu.map((ed) => `
-                  <li><a href="#/parcours" class="text-link">${escapeHtml(ed.title)}</a> — ${escapeHtml(ed.institution || '')} (${escapeHtml(ed.period)})</li>
+                  <li><a href="#/parcours" class="text-link">${escapeHtml(ed.title)}</a>, ${escapeHtml(ed.institution || '')} (${escapeHtml(ed.period)})</li>
                 `).join('')}
                 ${relatedExp.map((ex) => `
-                  <li><a href="#/parcours" class="text-link">${escapeHtml(ex.title)}</a> — ${escapeHtml(ex.company || '')} (${escapeHtml(ex.period)})</li>
+                  <li><a href="#/parcours" class="text-link">${escapeHtml(ex.title)}</a>, ${escapeHtml(ex.company || '')} (${escapeHtml(ex.period)})</li>
                 `).join('')}
               </ul>
             ` : `<p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">${lang === 'en' ? 'Personal initiative.' : 'Projet personnel indépendant.'}</p>`}

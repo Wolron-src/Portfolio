@@ -1,9 +1,10 @@
 {
   "id": "imprimante-3d-ender-3",
   "slug": "imprimante-3d-ender-3",
-  "title": "Imprimante 3D — Creality Ender 3 & Voron v2.4",
+  "title": "Imprimante 3D : Creality Ender 3 et Voron v2.4",
   "category": "Fabrication Additive",
-  "year": "2018 — Présent",
+  "year": "Depuis 2018",
+  "yearEn": "Since 2018",
   "status": "Actif / Documenté",
   "featured": true,
   "visible": true,
@@ -81,7 +82,7 @@
       "heading": "Raspberry Pi 3 et écran TFT50",
       "src": "assets/projects/ender-3/TFT50.png",
       "caption": "Écran tactile BigTreeTech TFT50 sous KlipperScreen monté sur l'imprimante",
-      "body": "Remplacement du petit écran LCD d'origine, avec une molette, par un bel écran tactile TFT50.\n\nQuant à la Raspberry Pi, il s'agit d'un ordinateur de la taille d'une carte de crédit : grâce à lui, il a été possible de rajouter KlipperScreen pour contrôler l'imprimante à partir de l'écran tactile.\n\nDe plus, on a pu mettre l'imprimante sur le réseau de la maison, permettant de la contrôler à distance depuis un ordinateur voire un téléphone !",
+      "body": "Remplacement du petit écran LCD d'origine, avec une molette, par un bel écran tactile TFT50.\n\nQuant à la Raspberry Pi, il s'agit d'un ordinateur de la taille d'une carte de crédit : grâce à elle, il a été possible de rajouter KlipperScreen pour contrôler l'imprimante à partir de l'écran tactile.\n\nDe plus, on a pu mettre l'imprimante sur le réseau de la maison, permettant de la contrôler à distance depuis un ordinateur voire un téléphone !",
       "headingEn": "Raspberry Pi 3 and TFT50 screen",
       "captionEn": "BigTreeTech TFT50 touchscreen running KlipperScreen, mounted on the printer",
       "bodyEn": "The small original LCD screen with its dial has been replaced by a nice TFT50 touchscreen.\n\nAs for the Raspberry Pi, it is a credit-card-sized computer: thanks to it, KlipperScreen could be added to control the printer from the touchscreen.\n\nIt also made it possible to put the printer on the home network, so it can be controlled remotely from a computer or even a phone!",
@@ -135,8 +136,8 @@
       "poster": "",
       "caption": "Modèle interactif « 3D Benchy Boat Free » par Henjo, sur Sketchfab",
       "captionEn": "Interactive model “3D Benchy Boat Free” by Henjo, on Sketchfab",
-      "body": "Avec les modifications apportées, une phase de test est nécessaire pour garantir la qualité des impressions.\n\nQuoi de plus emblématique pour l'impression 3D que le modèle du Benchy Boat ?\n\nLe Benchy Boat est un modèle qui permet d'identifier toutes les erreurs possibles en impression 3D, telles que la sous-extrusion, la sur-extrusion, le décalage Z, etc.\n\nJe vous propose également un modèle interactif qui permet de visualiser en détail les caractéristiques du Benchy Boat.\n\nJe vous encourage vivement à visiter le site du projet, où vous trouverez des explications approfondies sur les aspects ainsi que des informations sur les compétitions d'impression les plus rapides.",
-      "bodyEn": "With the modifications made, a test phase is needed to guarantee print quality.\n\nWhat could be more emblematic of 3D printing than the Benchy Boat model?\n\nThe Benchy Boat is a model that reveals every possible 3D printing error, such as under-extrusion, over-extrusion, Z offset, and so on.\n\nI also offer an interactive model that lets you explore the Benchy Boat's features in detail.\n\nI strongly encourage you to visit the project website, where you will find in-depth explanations of its features as well as information about the fastest printing competitions.",
+      "body": "Pour valider ces modifications, j'ai imprimé le Benchy, le modèle de test de référence en impression 3D : il fait ressortir la plupart des défauts (sous-extrusion, sur-extrusion, décalage en Z…).\n\nLe modèle 3D interactif permet de l'examiner en détail, et le site du projet explique chaque point de contrôle.",
+      "bodyEn": "To validate these modifications, I printed the Benchy, the reference test model in 3D printing: it brings out most defects (under-extrusion, over-extrusion, Z offset…).\n\nThe interactive 3D model lets you examine it in detail, and the project website explains each checkpoint.",
       "links": [
         {
           "label": "Lien vers le projet Benchy",
@@ -210,31 +211,31 @@
   ],
   "deliverables": [
     {
-      "label": "Projet Klipper — Documentation officielle",
+      "label": "Documentation officielle de Klipper",
       "url": "https://www.klipper3d.org/",
       "kind": "LIEN",
-      "labelEn": "Klipper project — Official documentation",
+      "labelEn": "Official Klipper documentation",
       "kindEn": "LINK"
     },
     {
-      "label": "Raspberry Pi — Site officiel",
+      "label": "Site officiel de Raspberry Pi",
       "url": "https://www.raspberrypi.com/",
       "kind": "LIEN",
-      "labelEn": "Raspberry Pi — Official website",
+      "labelEn": "Official Raspberry Pi website",
       "kindEn": "LINK"
     },
     {
-      "label": "BigTreeTech — Écran TFT50",
+      "label": "Écran BigTreeTech TFT50",
       "url": "https://bigtree-tech.com/fr",
       "kind": "LIEN",
-      "labelEn": "BigTreeTech — TFT50 screen",
+      "labelEn": "BigTreeTech TFT50 screen",
       "kindEn": "LINK"
     },
     {
-      "label": "3DBenchy — Modèle de test et calibration",
+      "label": "3DBenchy, modèle de test et de calibration",
       "url": "https://www.3dbenchy.com",
       "kind": "LIEN",
-      "labelEn": "3DBenchy — Test and calibration model",
+      "labelEn": "3DBenchy, test and calibration model",
       "kindEn": "LINK"
     }
   ],
@@ -247,7 +248,7 @@
     "edu-but-gmp"
   ],
   "relatedExperienceIds": [],
-  "titleEn": "3D Printer — Creality Ender 3 & Voron v2.4",
+  "titleEn": "3D printer: Creality Ender 3 and Voron v2.4",
   "categoryEn": "Additive Manufacturing",
   "statusEn": "Active / Documented",
   "coverCaptionEn": "BLTouch probe fitted on the Ender 3 print head"

@@ -3,7 +3,7 @@
     "name": "Grégory Jousse",
     "roleFr": "Alternant dessinateur projeteur mécatronicien · Étudiant BUT GMP",
     "roleEn": "Mechatronics Design Apprentice · B.Tech GMP Student",
-    "school": "IUT de Cachan — Université Paris-Saclay",
+    "school": "IUT de Cachan, Université Paris-Saclay",
     "company": "Ampere Energy",
     "location": "Île-de-France, France",
     "availabilityFr": "En alternance chez Ampere Energy de septembre 2026 à septembre 2028",
@@ -138,8 +138,8 @@
       {
         "nameFr": "Fiabilité et respect des délais",
         "nameEn": "Reliability and meeting deadlines",
-        "proofFr": "Cinq dossiers de définition rendus pendant le BUT, chacun pour une échéance fixée. En stage chez Périgny Garden, je répondais du bon fonctionnement de tout le parc de machines motorisées de l'entreprise.",
-        "proofEn": "Five design dossiers delivered during my degree, each to a set deadline. During my internship at Périgny Garden, I was responsible for keeping the company's whole fleet of powered machines in working order.",
+        "proofFr": "Cinq dossiers de définition rendus pendant le BUT, chacun pour une échéance fixée. En stage chez Périgny Garden, j'assurais à la fois la mise en rayon et l'entretien du matériel à l'atelier.",
+        "proofEn": "Five design dossiers delivered during my degree, each to a set deadline. During my internship at Périgny Garden, I handled both shelf stocking and equipment servicing in the workshop.",
         "links": [
           {
             "label": "Bureaux d'études",
@@ -204,25 +204,6 @@
             "href": "#/projets/glados-home"
           }
         ]
-      },
-      {
-        "nameFr": "Capacité à recevoir des critiques",
-        "nameEn": "Receptiveness to feedback",
-        "proofFr": "Je préfère être précis sur mon niveau : ma page Atelier liste aussi ce que je ne sais pas encore faire, et face à une alarme machine que je ne comprends pas, je fais appel au professeur. Sur le projet GIMX, mes erreurs, comme une soudure ratée qui a détruit une carte, sont devenues des leçons.",
-        "proofEn": "I prefer to be precise about my level: my Workshop page also lists what I cannot do yet, and when a machine alarm is beyond me, I call on the teacher. On the GIMX project, my mistakes, such as a bad solder joint that killed a board, became lessons.",
-        "links": [
-          {
-            "label": "Atelier : où j'en suis",
-            "labelEn": "Workshop: where I stand",
-            "href": "#/atelier",
-            "scroll": "atelier-niveau"
-          },
-          {
-            "label": "GIMX : les difficultés",
-            "labelEn": "GIMX: the difficulties",
-            "href": "#/projets/sim-racing"
-          }
-        ]
       }
     ],
     "certifications": [
@@ -239,8 +220,8 @@
     {
       "id": "edu-but-gmp",
       "period": "Depuis 2025",
-      "title": "BUT Génie Mécanique et Productique (GMP) — parcours SNRV",
-      "institution": "IUT de Cachan — Université Paris-Saclay",
+      "title": "BUT Génie Mécanique et Productique (GMP), parcours SNRV",
+      "institution": "IUT de Cachan, Université Paris-Saclay",
       "descriptionFr": "Cursus universitaire et technologique centré sur la conception mécanique (bureau d'étude CAO), la fabrication sur machines-outils à commande numérique (tours, fraiseuses), la métrologie et l'automatisation robotisée.",
       "descriptionEn": "Engineering program focused on mechanical CAD design, CNC machining (lathes and mills), metrology, and robotic automation.",
       "tags": [
@@ -254,7 +235,7 @@
         "roboguide",
         "imprimante-3d-ender-3"
       ],
-      "titleEn": "B.Tech in Mechanical and Production Engineering (GMP) — SNRV track",
+      "titleEn": "B.Tech in Mechanical and Production Engineering (GMP), SNRV track",
       "periodEn": "Since 2025",
       "logos": [
         "assets/logos/iut-cachan.png"
@@ -263,9 +244,9 @@
     },
     {
       "id": "edu-sti2d",
-      "period": "2023 - 2025",
+      "period": "2023-2025",
       "title": "Baccalauréat STI2D, option ITEC",
-      "institution": "Lycée Christophe Colomb — Sucy-en-Brie",
+      "institution": "Lycée Christophe Colomb, Sucy-en-Brie",
       "descriptionFr": "Mention : félicitations du jury. Ingénierie des systèmes, innovation technologique et éco-conception, prototypage rapide.",
       "descriptionEn": "Honours: congratulations of the jury. Systems engineering, technological innovation and eco-design, rapid prototyping.",
       "tags": [
@@ -276,12 +257,12 @@
         "imprimante-3d-ender-3"
       ],
       "titleEn": "STI2D Technological Baccalaureate, ITEC option",
-      "periodEn": "2023 – 2025",
+      "periodEn": "2023-2025",
       "logos": [
         "assets/logos/lycee-christophe-colomb.png"
       ],
       "website": "https://www.lycee-christophecolomb94.com/",
-      "institutionEn": "Lycée Christophe Colomb (high school) — Sucy-en-Brie"
+      "institutionEn": "Lycée Christophe Colomb (high school), Sucy-en-Brie"
     }
   ],
   "experiences": [
@@ -311,14 +292,14 @@
       "id": "exp-perigny",
       "period": "Juillet 2021",
       "periodEn": "July 2021",
-      "title": "Stage — Responsable de l'atelier de maintenance",
-      "titleEn": "Internship — Maintenance workshop lead",
-      "company": "Périgny Garden — Périgny-sur-Yerres",
+      "title": "Stage : vente et atelier de maintenance",
+      "titleEn": "Internship: sales floor and maintenance workshop",
+      "company": "Périgny Garden, Périgny-sur-Yerres",
       "logos": [
         "assets/logos/perigny-garden.png"
       ],
-      "descriptionFr": "Durant cette expérience de terrain, j'étais responsable de l'atelier de maintenance. Ma mission principale consistait à assurer le bon fonctionnement, l'entretien et la remise en état de l'ensemble du parc de machines motorisées de l'entreprise (outils thermiques et électriques).",
-      "descriptionEn": "During this hands-on experience, I was in charge of the maintenance workshop. My main mission was to keep the company's entire fleet of powered machines (combustion and electric tools) running, serviced and refurbished.",
+      "descriptionFr": "Mise en rayon et étiquetage des produits, entretien des plantes, et travail à l'atelier mécanique : entretien et réparation du matériel motorisé de la jardinerie (outils thermiques et électriques).",
+      "descriptionEn": "Stocking shelves and labelling products, looking after the plants, and work in the mechanical workshop: servicing and repairing the garden centre's powered equipment (combustion and electric tools).",
       "tags": [],
       "relatedProjectIds": [],
       "website": "https://jardinerie-perignygarden.fr/"
@@ -329,15 +310,15 @@
       "periodEn": "June 2020",
       "title": "Stage de découverte",
       "titleEn": "Discovery internship",
-      "company": "Ateliers Bony — Brie-Comte-Robert",
+      "company": "Ateliers Bony, Brie-Comte-Robert",
       "logos": [
         {
           "src": "assets/logos/ateliers-bony.png",
           "bg": "dark"
         }
       ],
-      "descriptionFr": "Cette première immersion au sein des Ateliers Bony a marqué mes premiers pas dans le monde professionnel et technique. Elle m'a permis de découvrir de l'intérieur les réalités d'un environnement opérationnel, de comprendre l'importance du respect des consignes de sécurité, des processus de fabrication ou d'organisation, et d'observer comment s'articulent les différentes étapes d'une activité technique.",
-      "descriptionEn": "This first immersion at Ateliers Bony marked my first steps into the professional and technical world. It let me discover from the inside the realities of an operational environment, understand the importance of safety rules and of manufacturing and organisational processes, and observe how the different stages of a technical activity fit together.",
+      "descriptionFr": "Stage de découverte de troisième. J'ai observé l'utilisation des machines dans l'atelier et l'organisation de l'équipe entre la découpe, l'assemblage et la finition. Pour des raisons de sécurité, je n'avais pas le droit d'utiliser les machines.",
+      "descriptionEn": "Year-10 discovery placement. I watched how the machines were used in the workshop and how the team was organised between cutting, assembly and finishing. For safety reasons, I was not allowed to operate the machines.",
       "tags": [],
       "relatedProjectIds": [],
       "website": "https://www.ateliersbony.fr/"

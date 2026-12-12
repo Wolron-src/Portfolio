@@ -1,6 +1,6 @@
 {
-  "introFr": "Concevoir une pièce, c'est une chose ; la fabriquer en est une autre. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine : régler les outils, prendre les origines, programmer en conversationnel et choisir les conditions de coupe.",
-  "introEn": "Designing a part is one thing; making it is another. This page presents the machines I work on at the IUT, and what I can do at the machine: setting tools, taking work offsets, conversational programming and choosing cutting data.",
+  "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine : régler les outils, prendre les origines, programmer en conversationnel et choisir les conditions de coupe.",
+  "introEn": "In my B.Tech GMP, part of my hours are spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine: setting tools, taking work offsets, conversational programming and choosing cutting data.",
   "machines": [
     {
       "id": "haas-umc500",
@@ -170,8 +170,8 @@
   "level": {
     "title": "Où j'en suis",
     "titleEn": "Where I stand",
-    "intro": "Je préfère être précis sur mon niveau : voici ce que je fais seul aujourd'hui, et ce que je ne maîtrise pas encore.",
-    "introEn": "I prefer to be precise about my level: here is what I do on my own today, and what I have not mastered yet.",
+    "intro": "Ce que je fais seul aujourd'hui, et ce que je ne maîtrise pas encore.",
+    "introEn": "What I do on my own today, and what I have not mastered yet.",
     "can": [
       "Premier réglage des jauges outils sur banc de mesure",
       "Saisie de la table d'outils et corrections d'usure",

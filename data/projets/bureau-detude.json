@@ -1,7 +1,7 @@
 {
   "id": "bureau-detude",
   "slug": "bureau-detude",
-  "title": "Bureaux d'études — Dossiers CAO",
+  "title": "Bureaux d'études : dossiers CAO",
   "category": "Bureau d'Étude / CAO",
   "year": "2025",
   "status": "Terminé",
@@ -43,7 +43,7 @@
   "relatedExperienceIds": [
     "exp-bony"
   ],
-  "titleEn": "Engineering design projects — CAD dossiers",
+  "titleEn": "Engineering design projects: CAD dossiers",
   "statusEn": "Completed",
   "categoryEn": "Design office / CAD"
 }

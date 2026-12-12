@@ -3,12 +3,12 @@
   "slug": "glados-home",
   "title": "Glados-Home",
   "category": "Robotique & Domotique",
-  "year": "2024 — 2025",
+  "year": "2024-2025",
   "status": "En cours",
   "featured": false,
   "visible": true,
   "coverImage": "assets/projects/glados-home/cover.jpg",
-  "coverCaption": "GLaDOS face à Chell — Portal 2 (capture du jeu, © Valve). L'inspiration du projet.",
+  "coverCaption": "GLaDOS face à Chell, Portal 2 (capture du jeu, © Valve). L'inspiration du projet.",
   "summaryFr": "Recréer GLaDOS, l'IA des jeux Portal, en assistant vocal domotique : une voix de synthèse entraînée avec Piper-TTS, une intégration Home Assistant, puis un bras articulé motorisé inspiré du personnage.",
   "summaryEn": "Recreating GLaDOS, the AI from the Portal games, as a home-automation voice assistant: a synthetic voice trained with Piper-TTS, a Home Assistant integration, then a motorised articulated arm inspired by the character.",
   "tags": [
@@ -21,8 +21,8 @@
     {
       "label": "Voix",
       "labelEn": "Voice",
-      "value": "Piper-TTS (WSL) — modèle entraîné sur une base française",
-      "valueEn": "Piper-TTS (WSL) — model trained from a French base voice"
+      "value": "Piper-TTS (WSL) : modèle entraîné sur une base française",
+      "valueEn": "Piper-TTS (WSL): model trained from a French base voice"
     },
     {
       "label": "Domotique",
@@ -48,13 +48,13 @@
       "type": "text",
       "heading": "Pourquoi GLaDOS ?",
       "headingEn": "Why GLaDOS?",
-      "body": "Portal et Portal 2 font partie de mes jeux préférés. Au-delà de l'humour et des énigmes, c'est GLaDOS qui m'a marqué : une immense machine suspendue au plafond, dont la tête se déplace au bout d'une chaîne d'articulations, avec des mouvements à la fois mécaniques et étonnamment expressifs.\n\nEn observant ces articulations, je me suis demandé comment on pourrait réellement concevoir, motoriser et piloter un tel mécanisme. Cette curiosité a beaucoup compté dans mon choix de me tourner vers la mécanique.\n\nGlados-Home est ma façon de relier tout ça : redonner vie au personnage sous la forme d'un assistant vocal pour la maison, d'abord par la voix et la domotique, puis par un vrai bras articulé.",
-      "bodyEn": "Portal and Portal 2 are among my favourite games. Beyond the humour and the puzzles, GLaDOS is what struck me: a huge machine hanging from the ceiling, its head moving at the end of a chain of joints, with motions that are both mechanical and surprisingly expressive.\n\nWatching those joints, I wondered how such a mechanism could actually be designed, motorised and controlled. That curiosity played a big part in my decision to study mechanical engineering.\n\nGlados-Home is my way of bringing all of this together: bringing the character to life as a home voice assistant, first through the voice and home automation, then through a real articulated arm."
+      "body": "Portal et Portal 2 font partie de mes jeux préférés. Dans ces jeux, c'est GLaDOS qui m'a marqué : une immense machine suspendue au plafond, dont la tête se déplace au bout d'une chaîne d'articulations, avec des mouvements mécaniques mais très expressifs.\n\nEn observant ces articulations, je me suis demandé comment on pourrait réellement concevoir, motoriser et piloter un tel mécanisme. Cette curiosité a beaucoup compté dans mon choix de me tourner vers la mécanique.\n\nGlados-Home relie tout ça : un assistant vocal pour la maison inspiré du personnage, d'abord par la voix et la domotique, puis par un vrai bras articulé.",
+      "bodyEn": "Portal and Portal 2 are among my favourite games. In these games, GLaDOS is what struck me: a huge machine hanging from the ceiling, its head moving at the end of a chain of joints, with mechanical yet very expressive motions.\n\nWatching those joints, I wondered how such a mechanism could actually be designed, motorised and controlled. That curiosity played a big part in my decision to study mechanical engineering.\n\nGlados-Home brings all of this together: a home voice assistant inspired by the character, first through the voice and home automation, then through a real articulated arm."
     },
     {
       "type": "text",
-      "heading": "I — Création de la voix",
-      "headingEn": "I — Creating the voice",
+      "heading": "I : création de la voix",
+      "headingEn": "I: creating the voice",
       "body": "Première étape : faire parler l'assistant avec la voix de GLaDOS. Plutôt que d'utiliser des extraits audio figés, j'ai entraîné un modèle de synthèse vocale capable de prononcer n'importe quelle phrase.\n\nLa voix a été créée à partir de mes propres copies des jeux, pour un usage strictement personnel : le modèle n'est pas diffusé.",
       "bodyEn": "First step: making the assistant speak with GLaDOS's voice. Rather than playing back fixed audio clips, I trained a text-to-speech model able to say any sentence.\n\nThe voice was built from my own copies of the games, for strictly personal use: the model is not distributed."
     },
@@ -95,8 +95,8 @@
     },
     {
       "type": "text",
-      "heading": "II — Home Assistant (en cours)",
-      "headingEn": "II — Home Assistant (in progress)",
+      "heading": "II : Home Assistant (en cours)",
+      "headingEn": "II: Home Assistant (in progress)",
       "body": "Deuxième étape : donner un « cerveau » domotique à l'assistant. Home Assistant tourne dans une machine virtuelle sous Hyper-V, ce qui permet de l'héberger sur mon PC sans matériel dédié et de tester sans risque.",
       "bodyEn": "Second step: giving the assistant a home-automation \"brain\". Home Assistant runs in a Hyper-V virtual machine, so it is hosted on my PC without dedicated hardware and can be tested safely."
     },
@@ -137,8 +137,8 @@
     },
     {
       "type": "text",
-      "heading": "III — Partie physique (en préparation)",
-      "headingEn": "III — Physical build (in preparation)",
+      "heading": "III : partie physique (en préparation)",
+      "headingEn": "III: physical build (in preparation)",
       "body": "Dernière étape, et la plus mécanique : donner un corps à GLaDOS. Le projet se découpe en deux sous-ensembles, le bras qui porte et déplace la tête, et la tête elle-même qui doit pouvoir s'orienter de façon expressive.\n\nLe bras : imaginer une chaîne d'articulations suspendue, en tenant compte de la masse en porte-à-faux, du couple nécessaire à chaque articulation, du passage des câbles et de la fabrication des pièces (impression 3D en priorité).\n\nLa tête : une piste sérieuse est la plateforme de Stewart (ou plateforme de Gough-Stewart), un mécanisme parallèle à 6 actionneurs qui permet d'orienter (tangage, roulis, lacet) et de déplacer légèrement une plateforme dans un volume compact. La version à actionneurs rotatifs, que l'on peut manipuler ci-dessous, se motorise avec de simples moteurs rotatifs plutôt qu'avec des vérins.",
       "bodyEn": "The last and most mechanical step: giving GLaDOS a body. The build splits into two sub-assemblies: the arm, which carries and moves the head, and the head itself, which must be able to orient itself expressively.\n\nThe arm: designing a suspended chain of joints, taking into account the overhanging mass, the torque needed at each joint, cable routing and how the parts are made (3D printing first).\n\nThe head: a serious option is the Stewart platform (Gough-Stewart platform), a parallel mechanism with 6 actuators that can orient (pitch, roll, yaw) and slightly move a platform within a compact volume. The rotary-actuator version, which you can play with below, is driven by simple rotary motors instead of linear actuators."
     },
@@ -221,22 +221,22 @@
   ],
   "deliverables": [
     {
-      "label": "Piper — synthèse vocale locale (dépôt officiel)",
-      "labelEn": "Piper — local text-to-speech (official repository)",
+      "label": "Dépôt officiel de Piper, synthèse vocale locale",
+      "labelEn": "Official Piper repository, local text-to-speech",
       "url": "https://github.com/rhasspy/piper",
       "kind": "LIEN",
       "kindEn": "LINK"
     },
     {
-      "label": "Home Assistant — Site officiel",
-      "labelEn": "Home Assistant — Official website",
+      "label": "Site officiel de Home Assistant",
+      "labelEn": "Official Home Assistant website",
       "url": "https://www.home-assistant.io/",
       "kind": "LIEN",
       "kindEn": "LINK"
     },
     {
-      "label": "Plateforme de Stewart à actionneurs rotatifs — Exemple interactif",
-      "labelEn": "Rotary-actuator Stewart platform — Interactive example",
+      "label": "Exemple interactif de plateforme de Stewart à actionneurs rotatifs",
+      "labelEn": "Interactive example of a rotary-actuator Stewart platform",
       "url": "https://motionplatform.eu/1/",
       "kind": "LIEN",
       "kindEn": "LINK"
@@ -250,5 +250,5 @@
   "relatedExperienceIds": [],
   "categoryEn": "Robotics & Home automation",
   "statusEn": "In progress",
-  "coverCaptionEn": "GLaDOS facing Chell — Portal 2 (in-game screenshot, © Valve). The project's inspiration."
+  "coverCaptionEn": "GLaDOS facing Chell, Portal 2 (in-game screenshot, © Valve). The project's inspiration."
 }
