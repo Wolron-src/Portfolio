@@ -27,6 +27,7 @@ Aperçu en local : `python -m http.server 8000`, puis http://localhost:8000.
 | `js/dataFiles.js` | `splitData` / `loadSplit` : découpe et réassemble le contenu en fichiers `data/*.json`. |
 | `js/utils.js` | `escapeHtml`, `t(lang, fr, en)`, `localize`, `splitParagraphs`, `sectionCounter`, lightbox, toast, vignettes. |
 | `js/ux.js` | Après chaque rendu : sommaire latéral et numéros des sections des pages projet, barre de lecture, restauration du défilement, mode `?demo`. |
+| `js/freshness.js` | Onglet resté ouvert pendant une publication : compare la version (ETag / Last-Modified) des fichiers chargés avec le serveur, au plus toutes les 2 min, et recharge la page à la navigation suivante s'ils ont changé. Inactif sur l'admin. |
 | `js/carousel.js` | Carrousel (accueil, bureaux d'études). |
 | `js/codeBlock.js` | Bloc « texte + fenêtre de code » (coloration maison). |
 | `js/views/*.js` | Une vue par page : `home`, `about` (parcours), `projects` (liste), `projectDetail`, `be` (bureaux d'études), `atelier`, `creations`, `contact`, `maintenance`, `notFound`, `admin`, `adminBe`, `adminGraph`. |

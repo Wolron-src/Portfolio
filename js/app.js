@@ -19,6 +19,7 @@ import { renderMaintenanceView } from './views/maintenance.js';
 import { renderAdminView, bindAdminEvents } from './views/admin.js';
 import { renderNotFoundView } from './views/notFound.js';
 import { initUx, afterRender, restoreScroll, transitionRender } from './ux.js';
+import { watchForUpdates, updateReady } from './freshness.js';
 
 const THEME_KEY = 'gj_theme';
 // Thème : choix enregistré du visiteur, sinon réglage clair/sombre du système (voir aussi js/theme-init.js).
@@ -412,8 +413,10 @@ function setupShell() {
     document.getElementById('reload-btn').addEventListener('click', () => location.reload());
     return;
   }
-  window.addEventListener('hashchange', () => transitionRender(render));
+  // Nouvelle version publiée pendant que l'onglet était ouvert : on recharge au lieu d'afficher l'ancienne.
+  window.addEventListener('hashchange', () => (updateReady() ? location.reload() : transitionRender(render)));
   render();
+  watchForUpdates();
   // Réponse tardive de GitHub (maintenance en direct) : on ne réaffiche que si le site doit passer en maintenance.
   store.lateLiveMaintenance?.then((live) => {
     store.liveMaintenance = live;
