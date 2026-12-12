@@ -26,12 +26,12 @@ Aperçu en local : `python -m http.server 8000`, puis http://localhost:8000.
 | `js/store.js` | État : données publiées, brouillon admin (localStorage), langue, publication GitHub (`publishToGithub`), téléversement. |
 | `js/dataFiles.js` | `splitData` / `loadSplit` : découpe et réassemble le contenu en fichiers `data/*.json`. |
 | `js/utils.js` | `escapeHtml`, `t(lang, fr, en)`, `localize`, `splitParagraphs`, `sectionCounter`, lightbox, toast, vignettes. |
-| `js/ux.js` | Après chaque rendu : sommaire latéral et numéros des sections des pages projet, barre de lecture, restauration du défilement, mode `?demo`. |
+| `js/ux.js` | Après chaque rendu : sommaire latéral et numéros des sections des pages projet, barre de lecture, restauration du défilement, transition entre pages. |
 | `js/freshness.js` | Onglet resté ouvert pendant une publication : compare la version (ETag / Last-Modified) des fichiers chargés avec le serveur, au plus toutes les 2 min, et recharge la page à la navigation suivante s'ils ont changé. Inactif sur l'admin. |
 | `js/carousel.js` | Carrousel (accueil, bureaux d'études). |
 | `js/codeBlock.js` | Bloc « texte + fenêtre de code » (coloration maison). |
 | `js/views/*.js` | Une vue par page : `home`, `about` (parcours), `projects` (liste), `projectDetail`, `be` (bureaux d'études), `atelier`, `creations`, `contact`, `maintenance`, `notFound`, `admin`, `adminBe`, `adminGraph`. |
-| `js/views/shaft.js`, `stewart.js` | Démos interactives en SVG (tournage FAO, plateforme de Stewart), montées par `app.js`. |
+| `js/views/shaft.js`, `stewart.js` | Démos en SVG : tournage FAO (animation seule, sans interaction) et plateforme de Stewart (interactive), montées par `app.js`. |
 | `js/auth.js` | Session admin : jeton GitHub chiffré (AES-GCM, PBKDF2), dépôt cible `REPO`. |
 | `js/liveMaintenance.js` | Mode maintenance « en direct » par une issue GitHub, **sans commit**. Le site public n'attend la réponse de GitHub que 0,8 s après ses données ; une réponse tardive qui active la maintenance déclenche un nouvel affichage (fin de `bootstrap` dans `app.js`). |
 | `js/translate.js` | Traduction FR → EN dans l'admin, avec glossaire imposé. |
@@ -69,12 +69,12 @@ Conventions :
 
 ## Pièges
 
-1. **`styles.css` est fait de couches successives.** Un premier nettoyage (déc. 2026) a retiré les déclarations mortes et fusionné les doublons sans risque, mais une soixantaine de sélecteurs (`.btn`, `.hero`, `.brand`…) restent définis à plusieurs endroits, souvent dans des `@media` ou des sections « v2 » plus bas. Avant de modifier un sélecteur, chercher **toutes** ses occurrences (`grep -n "\.selecteur" styles.css`) : la dernière règle de même spécificité l'emporte. Corriger la règle existante plutôt qu'en ajouter une qui la contredit.
+1. **`styles.css` est fait de couches successives.** Deux nettoyages (déc. 2026) ont retiré les déclarations mortes et fusionné tous les doublons qui pouvaient l'être sans changer le rendu. Il reste 57 sélecteurs (`.btn`, `.timeline-card`, `.brand`…) définis à plusieurs endroits, souvent dans des `@media` ou des sections « v2 » plus bas, parce que l'ordre des règles y compte (par exemple `.btn` puis `.btn-primary`). Avant de modifier un sélecteur, chercher **toutes** ses occurrences (`grep -n "\.selecteur" styles.css`) : la dernière règle de même spécificité l'emporte. Corriger la règle existante plutôt qu'en ajouter une qui la contredit.
 2. **Deux coquilles HTML** : `index.html` et `admin/index.html` dupliquent l'en-tête et les menus. Les modifier ensemble.
 3. **CSP de l'admin** : `admin/index.html` n'autorise que des scripts en ligne précis, identifiés par leur empreinte `sha256-…`. Modifier un script en ligne ou un attribut `on…=` de cette page oblige à recalculer l'empreinte, sinon le script est bloqué.
 4. **Toujours échapper** les données insérées dans le HTML avec `escapeHtml()`. Le contenu vient de JSON modifiable depuis l'admin.
 5. **Pas de copie de secours du contenu** : si `data/` ne se charge pas (site ouvert par double-clic, hors ligne), `app.js` affiche « Contenu indisponible ». Toujours passer par un serveur local.
-6. **Mode `?demo`** : l'animation en test (transitions entre pages) ne s'active qu'avec `?demo` dans l'adresse (`demoOn()` dans `ux.js`, classe CSS `.demo-anim`).
+6. **Transition entre pages** : `transitionRender()` dans `ux.js` (API View Transitions, fin de `styles.css`). Pas de transition pour un simple filtre ni avec le réglage « réduire les animations ». Il n'y a plus de mode `?demo` (retiré en déc. 2026).
 7. **Numéros de section** : sur les pages autres que projet, ils sont produits par `sectionCounter()` (`num()` dans les vues) ; sur les pages projet, par `mountReaderToc()` dans `ux.js`, pour rester alignés sur le sommaire. Pas de compteur CSS.
 8. **Flèches** : un seul style, le chevron CSS `<span class="chev" aria-hidden="true"></span>` (`chev-l` à gauche, `chev-ne` pour un lien externe). Pas de caractères →, ←, ↗.
 9. **Accessibilité vérifiée (déc. 2026)** : tous les textes ont un contraste ≥ 4,5:1 en thème clair et sombre (`--ink-muted` à 68 %, `--accent-2` clair `#9E4508`). Ne pas éclaircir ces couleurs ni écrire de couleur en dur sans vérifier le contraste dans les deux thèmes. Zones cliquables ≥ 24 px, lien « Aller au contenu » (`.skip-link`), pas de défilement horizontal dès 360 px. Focus clavier géré : menu mobile (focus dans le menu, rendu au bouton), visionneuse d'images (ouvrable au clavier, focus rendu à l'image), recherche de projets (la page est réaffichée à chaque frappe : le focus et le curseur sont restaurés, l'adresse est remplacée sans créer d'entrée d'historique). Menu actif marqué `aria-current="page"`.
@@ -83,7 +83,7 @@ Conventions :
 
 - Répondre en **français**.
 - **Ne pas commiter ni pousser** sans demande explicite : c'est lui qui publie.
-- Changement visuel ou animation notable : d'abord une **démo** (une seule page, ou derrière `?demo`), puis attendre sa validation avant de l'étendre à tout le site.
+- Changement visuel ou animation notable : d'abord une **démo** (sur une seule page), puis attendre sa validation avant de l'étendre à tout le site.
 - Design **sobre** : pas de pastilles lumineuses, d'effets voyants, de détournement du défilement ni de détails qui font « site généré par IA ».
   Concrètement (déc. 2026) : cartes à coins arrondis **sans ombre**, au survol seule la bordure change (pas de soulèvement ni de zoom d'image) ; petites lignes au-dessus des titres en **minuscules orange** (`--accent-2`), jamais en majuscules espacées ; pas de verre flouté (`backdrop-filter`) ; pas de chiffres animés ni d'apparition des blocs au défilement ; pas de pilules : boutons à coins de 6 px (`--radius-sm`), étiquettes et badges à 4 px (seul le badge de langage des fenêtres de code reste arrondi).
 - Mode maintenance : passe par l'issue GitHub (`liveMaintenance.js`), **jamais** par un commit.

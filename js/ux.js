@@ -2,26 +2,13 @@
 //  - retour en arrière intelligent : chaque page de l'historique retrouve sa position de lecture ;
 //  - barre de progression de lecture (pages projet) ;
 //  - sommaire latéral des pages projet, avec la section en cours surlignée ;
-//  - compteurs animés (rapides au début, ralentis sur la fin) ;
 //  - aperçu vidéo au survol des cartes projet (chargé seulement au survol) ;
 //  - animations coûteuses mises en pause hors de l'écran ;
-//  - MODE DÉMO (?demo dans l'adresse) : apparition douce des blocs et transitions entre pages,
-//    en test avant validation. Sans ?demo, le site public n'est pas concerné.
+//  - transition courte entre pages (fondu du contenu, image du projet qui glisse vers sa page).
 // Tout respecte le réglage « réduire les animations » de l'appareil.
 
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Mode démo ----------
-const DEMO_KEY = 'gj_demo_anim';
-(() => {
-  const q = new URLSearchParams(location.search);
-  if (!q.has('demo')) return;
-  try {
-    if (q.get('demo') === 'off') sessionStorage.removeItem(DEMO_KEY);
-    else sessionStorage.setItem(DEMO_KEY, '1');
-  } catch (_) {}
-})();
-export const demoOn = () => { try { return sessionStorage.getItem(DEMO_KEY) === '1'; } catch (_) { return false; } };
 
 // ---------- Retour en arrière intelligent ----------
 // La position est enregistrée dans l'entrée d'historique courante (history.state) :
@@ -136,7 +123,7 @@ function bindPreviews() {
   });
 }
 
-// ---------- DÉMO : transition entre pages ----------
+// ---------- Transition entre pages ----------
 // Fondu court du contenu (l'en-tête ne bouge pas) ; l'image d'un projet cliqué « glisse » vers la page du projet.
 let morphFrom = null;
 let lastHashPath = location.hash.split('?')[0];
@@ -145,7 +132,7 @@ export function transitionRender(render) {
   const path = location.hash.split('?')[0].replace(/^#\/be\/.*/, '#/be');
   const samePage = path === lastHashPath || (path.startsWith('#/projets/bureau-detude') && lastHashPath.startsWith('#/projets/bureau-detude'));
   lastHashPath = path;
-  if (samePage || !demoOn() || reduceMotion() || !document.startViewTransition) { render(); return; }
+  if (samePage || reduceMotion() || !document.startViewTransition) { render(); return; }
   const vt = document.startViewTransition(() => {
     render();
     if (morphFrom) {
@@ -161,7 +148,6 @@ export function transitionRender(render) {
 }
 function bindMorphSource() {
   document.addEventListener('click', (e) => {
-    if (!demoOn()) return;
     const a = e.target.closest?.('a[href^="#/projets/"]');
     const img = a?.closest('.project-card, .featured-lead')?.querySelector('.project-thumb img');
     morphFrom = null;
@@ -188,7 +174,6 @@ export function initUx() {
   window.addEventListener('resize', updateProgress, { passive: true });
   bindPreviews();
   bindMorphSource();
-  if (demoOn()) document.documentElement.classList.add('demo-anim');
 }
 
 export function afterRender(app, lang) {

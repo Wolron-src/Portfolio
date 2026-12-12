@@ -1,12 +1,11 @@
-// Arbre étagé paramétrique : deux poignées modifient le diamètre et la longueur du tronçon central,
-// les cotes, la masse, les trajectoires de tournage (style FAO) et le temps d'usinage se recalculent.
+// Arbre étagé : mise en plan cotée, trajectoires de tournage (style FAO), masse et temps d'usinage calculés.
+// Démonstration non interactive : l'outil rejoue l'usinage en boucle.
 // Phase 10 : brut serré dans le mandrin à gauche, outil à charioter venant de la droite.
 // Seul le côté droit (Ø central + Ø16 + face) est accessible ; le Ø20 est usiné en reprise (phase 20).
 // Dessin en SVG, sans dépendance. L'outil est animé (une seule transform par image, pause hors écran).
 const S = 5.2;            // px par mm
 const X0 = 46, CY = 150;  // origine et axe
 const A = { d: 20, l: 30 }, C = { d: 16, l: 26 };
-const LIM = { d: [26, 44], l: [22, 50] };
 const CH = 1.5;           // chanfrein, mm
 
 // Hypothèses d'usinage (tournage, acier C45, plaquette carbure)
@@ -28,8 +27,8 @@ const CUT = {
 const ANIM = { rapid: 260, rough: 95, finish: 60, pauseEnd: 1800 };
 
 const TXT = {
-  fr: { hint: 'Faites glisser les deux points bleus : les cotes, la masse, les trajectoires d’usinage et le temps de cycle se recalculent.', mat: 'Matière', matV: 'Acier C45', mass: 'Masse', len: 'Longueur', time: 'Temps phase 10 estimé', bar: 'Brut', passes: 'Passes d’ébauche', gripD: 'Diamètre du tronçon central', gripL: 'Longueur du tronçon central', unit: 'mm', kg: 'kg', dec: ',', toggle: 'Trajectoires', play: 'Simulation', lRough: 'Ébauche', lFinish: 'Finition', lRapid: 'Rapide', lStock: 'Brut', lJaw: 'Mors', reprise: 'Reprise phase 20', hyp: 'Phase 10 : brut serré dans le mandrin, outil venant de la droite : seul le côté droit est accessible, le Ø20 et la face gauche sont usinés en reprise (phase 20, non comptée). Hypothèses : plaquette carbure ; ébauche Vc 200 m/min, f 0,25 mm/tr, ap 2 mm ; finition Vc 250 m/min, f 0,1 mm/tr ; N max 3000 tr/min ; rapide 10 m/min ; hors temps de montage. Une seule moitié est tracée (symétrie de révolution).' },
-  en: { hint: 'Drag the two blue dots: dimensions, mass, toolpaths and cycle time update live.', mat: 'Material', matV: 'C45 steel', mass: 'Mass', len: 'Length', time: 'Est. op. 10 time', bar: 'Stock', passes: 'Roughing passes', gripD: 'Centre section diameter', gripL: 'Centre section length', unit: 'mm', kg: 'kg', dec: '.', toggle: 'Toolpaths', play: 'Simulation', lRough: 'Roughing', lFinish: 'Finishing', lRapid: 'Rapid', lStock: 'Stock', lJaw: 'Jaws', reprise: 'Op. 20 (re-chuck)', hyp: 'Op. 10: stock held in the chuck, tool coming from the right: only the right-hand side is reachable; the Ø20 and the left face are turned after re-chucking (op. 20, not counted). Assumptions: carbide insert; roughing Vc 200 m/min, f 0.25 mm/rev, ap 2 mm; finishing Vc 250 m/min, f 0.1 mm/rev; max 3000 rpm; rapid 10 m/min; setup time excluded. Only one half is drawn (axial symmetry).' }
+  fr: { mat: 'Matière', matV: 'Acier C45', mass: 'Masse', len: 'Longueur', time: 'Temps phase 10 estimé', bar: 'Brut', passes: 'Passes d’ébauche', unit: 'mm', kg: 'kg', dec: ',', lRough: 'Ébauche', lFinish: 'Finition', lRapid: 'Rapide', lStock: 'Brut', lJaw: 'Mors', reprise: 'Reprise phase 20', hyp: 'Phase 10 : brut serré dans le mandrin, outil venant de la droite : seul le côté droit est accessible, le Ø20 et la face gauche sont usinés en reprise (phase 20, non comptée). Hypothèses : plaquette carbure ; ébauche Vc 200 m/min, f 0,25 mm/tr, ap 2 mm ; finition Vc 250 m/min, f 0,1 mm/tr ; N max 3000 tr/min ; rapide 10 m/min ; hors temps de montage. Une seule moitié est tracée (symétrie de révolution).' },
+  en: { mat: 'Material', matV: 'C45 steel', mass: 'Mass', len: 'Length', time: 'Est. op. 10 time', bar: 'Stock', passes: 'Roughing passes', unit: 'mm', kg: 'kg', dec: '.', lRough: 'Roughing', lFinish: 'Finishing', lRapid: 'Rapid', lStock: 'Stock', lJaw: 'Jaws', reprise: 'Op. 20 (re-chuck)', hyp: 'Op. 10: stock held in the chuck, tool coming from the right: only the right-hand side is reachable; the Ø20 and the left face are turned after re-chucking (op. 20, not counted). Assumptions: carbide insert; roughing Vc 200 m/min, f 0.25 mm/rev, ap 2 mm; finishing Vc 250 m/min, f 0.1 mm/rev; max 3000 rpm; rapid 10 m/min; setup time excluded. Only one half is drawn (axial symmetry).' }
 };
 
 const fmt = (n, dec, p = 0) => n.toFixed(p).replace('.', dec);
@@ -43,26 +42,11 @@ export function renderShaft(lang) {
   const t = TXT[lang === 'en' ? 'en' : 'fr'];
   return `
     <figure class="hero-drawing shaft" id="shaft" data-lang="${lang === 'en' ? 'en' : 'fr'}">
-      <div class="shaft-top">
-        <p class="hint">${t.hint}</p>
-        <div class="tp-controls">
-          <label class="tp-toggle"><input type="checkbox" id="sh-tp" checked /> ${t.toggle}</label>
-          <label class="tp-toggle"><input type="checkbox" id="sh-play" checked /> ${t.play}</label>
-        </div>
-      </div>
       <svg viewBox="0 0 640 350" role="group" aria-label="${lang === 'en' ? 'Stepped shaft drawing with turning toolpaths' : 'Mise en plan d’un arbre étagé avec trajectoires de tournage'}">
         <g id="sh-dyn"></g>
         <g id="sh-tool" class="tool" aria-hidden="true">
           <polygon class="tool-holder" points="7,-13 15,-4 30,-4 30,-46 16,-46 7,-24"/>
           <polygon class="tool-insert" points="0,0 15,-4 7,-13"/>
-        </g>
-        <g id="sh-grips">
-          <g class="grip" id="sh-gd" tabindex="0" role="slider" aria-label="${t.gripD}" aria-orientation="vertical">
-            <circle class="pulse" r="14"/><circle class="halo" r="26"/><circle class="dot" r="11"/><circle r="30" fill="transparent"/>
-          </g>
-          <g class="grip" id="sh-gl" tabindex="0" role="slider" aria-label="${t.gripL}" aria-orientation="horizontal">
-            <circle class="halo" r="26"/><circle class="dot" r="11"/><circle r="30" fill="transparent"/>
-          </g>
         </g>
       </svg>
       <div class="tp-legend" aria-hidden="true">
@@ -166,16 +150,11 @@ export function mountShaft() {
   const root = document.getElementById('shaft');
   if (!root) return;
   const t = TXT[root.dataset.lang];
-  const svg = root.querySelector('svg');
   const dyn = root.querySelector('#sh-dyn');
   const tool = root.querySelector('#sh-tool');
-  const gd = root.querySelector('#sh-gd');
-  const gl = root.querySelector('#sh-gl');
-  const tpToggle = root.querySelector('#sh-tp');
-  const playToggle = root.querySelector('#sh-play');
   const st = { d: 36, l: 36 };
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) playToggle.checked = false;
+  // Avec « réduire les animations », on montre les trajectoires complètes, sans outil animé.
+  const playing = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   const arrow = (x, y, dir) => {   // pointe en (x,y), dir : 'l','r','u','d'
     const a = 9, b = 3.2;
@@ -326,13 +305,11 @@ export function mountShaft() {
   }
   // Simulation active : trace progressive + matière ; sinon trajectoires complètes statiques.
   function applyMode() {
-    const playing = playToggle.checked;
     root.classList.toggle('sim-on', playing);
-    if (!playing && sim) { resetSim(); els.material?.setAttribute('d', ''); }
   }
   function schedule() {
-    const on = playToggle.checked && tpToggle.checked && visible && root.isConnected;
-    tool.style.display = tpToggle.checked ? '' : 'none';
+    const on = playing && visible && root.isConnected;
+    tool.style.display = playing ? '' : 'none';
     if (on && !raf) raf = requestAnimationFrame(frame);
     if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
@@ -355,16 +332,15 @@ export function mountShaft() {
     const yb = CY + rB;
     const total = A.l + l + C.l;
     const tp = computeToolpaths(d, l);
-    const showTp = tpToggle.checked;
     dyn.innerHTML = `
-      ${showTp ? toolpathSvg(tp) : ''}
+      ${toolpathSvg(tp)}
       <path class="outline" d="${top} ${bot}"/>
       <line class="edge" x1="${X0 + c}" y1="${CY - rA}" x2="${X0 + c}" y2="${CY + rA}"/>
       <line class="edge" x1="${xc - c}" y1="${CY - rC}" x2="${xc - c}" y2="${CY + rC}"/>
-      ${showTp ? `<g class="toolpaths"><g id="sh-trail"><path class="tp-rapid" d=""/><path class="tp-rough" d=""/><path class="tp-finish" d=""/><line class="tp-current" x1="0" y1="0" x2="0" y2="0"/></g><g class="tp-static">${tp.moves.filter((m) => m.kind === 'finish').map((m) => {
+      <g class="toolpaths"><g id="sh-trail"><path class="tp-rapid" d=""/><path class="tp-rough" d=""/><path class="tp-finish" d=""/><line class="tp-current" x1="0" y1="0" x2="0" y2="0"/></g><g class="tp-static">${tp.moves.filter((m) => m.kind === 'finish').map((m) => {
         const [x1, y1] = px(m.a), [x2, y2] = px(m.b);
         return `<line class="tp-finish" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
-      }).join('')}</g></g>` : ''}
+      }).join('')}</g></g>
       <line class="axis" x1="${X0 - 20}" y1="${CY}" x2="${xc + 20}" y2="${CY}"/>
       ${vdim(X0 + A.l * S / 2 - 14, rA, `Ø${A.d} h6`)}
       ${vdim((xa + xb) / 2 - 8, rB, `Ø${d}`)}
@@ -373,10 +349,6 @@ export function mountShaft() {
       ${hdim(xa, xb, yb + 40, yb, l)}
       ${hdim(xb, xc, yb + 40, CY + rC, C.l)}
       ${hdim(X0, xc, yb + 78, CY + rA, total)}`;
-    gd.setAttribute('transform', `translate(${(xa + xb) / 2 + 40} ${CY - rB})`);
-    gl.setAttribute('transform', `translate(${xb} ${CY + rB})`);
-    gd.setAttribute('aria-valuemin', LIM.d[0]); gd.setAttribute('aria-valuemax', LIM.d[1]); gd.setAttribute('aria-valuenow', d); gd.setAttribute('aria-valuetext', `Ø${d} ${t.unit}`);
-    gl.setAttribute('aria-valuemin', LIM.l[0]); gl.setAttribute('aria-valuemax', LIM.l[1]); gl.setAttribute('aria-valuenow', l); gl.setAttribute('aria-valuetext', `${l} ${t.unit}`);
     const vol = Math.PI / 4 * (A.d ** 2 * A.l + d ** 2 * l + C.d ** 2 * C.l);   // mm³
     const kg = vol * 7.85e-6;
     root.querySelector('#sh-len').textContent = `${total} ${t.unit}`;
@@ -388,28 +360,6 @@ export function mountShaft() {
     schedule();
   }
 
-  const clamp = (v, [a, b]) => Math.max(a, Math.min(b, Math.round(v)));
-  const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-
-  // Pendant un glissement, on ne redessine qu'une fois par image.
-  let pending = false;
-  const redraw = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; draw(); }); };
-
-  gd.addEventListener('pointerdown', (e) => { e.preventDefault(); gd.setPointerCapture(e.pointerId); gd.classList.add('drag'); root.querySelector('.pulse')?.remove(); });
-  gd.addEventListener('pointermove', (e) => { if (!gd.classList.contains('drag')) return; const v = clamp(2 * (CY - toSvg(e).y) / S, LIM.d); if (v !== st.d) { st.d = v; redraw(); } });
-  gl.addEventListener('pointerdown', (e) => { e.preventDefault(); gl.setPointerCapture(e.pointerId); gl.classList.add('drag'); root.querySelector('.pulse')?.remove(); });
-  gl.addEventListener('pointermove', (e) => { if (!gl.classList.contains('drag')) return; const v = clamp((toSvg(e).x - (X0 + A.l * S)) / S, LIM.l); if (v !== st.l) { st.l = v; redraw(); } });
-  [gd, gl].forEach((g) => { ['pointerup', 'pointercancel'].forEach((ev) => g.addEventListener(ev, () => g.classList.remove('drag'))); });
-
-  const keys = (g, key, lim) => g.addEventListener('keydown', (e) => {
-    const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
-    if (step) { st[key] = clamp(st[key] + step, lim); draw(); e.preventDefault(); }
-    else if (e.key === 'Home') { st[key] = lim[0]; draw(); e.preventDefault(); }
-    else if (e.key === 'End') { st[key] = lim[1]; draw(); e.preventDefault(); }
-  });
-  keys(gd, 'd', LIM.d); keys(gl, 'l', LIM.l);
-  tpToggle.addEventListener('change', () => { root.classList.toggle('tp-off', !tpToggle.checked); draw(); });
-  playToggle.addEventListener('change', () => { t0 = null; applyMode(); if (playToggle.checked) resetSim(); else placeTool(path[0]?.a || [0, 0]); schedule(); });
   draw();
 }
 

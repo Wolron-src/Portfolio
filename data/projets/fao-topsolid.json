@@ -49,10 +49,10 @@
     },
     {
       "type": "fao-demo",
-      "heading": "Démonstration interactive : tournage d'un arbre étagé",
-      "headingEn": "Interactive demo: turning a stepped shaft",
-      "body": "Pour illustrer ces étapes, voici une petite FAO simplifiée que j'ai programmée pour ce portfolio. Le brut est serré à gauche dans le mandrin et l'outil arrive par la droite : seul le côté droit est accessible en phase 10, le Ø20 sera repris en phase 20.\n\nFaites glisser les points bleus pour modifier la pièce : le brut, les passes d'ébauche (vert), la finition (violet), les déplacements rapides (rouge) et le temps de cycle sont recalculés, puis l'outil rejoue l'usinage en enlevant la matière. Les conditions de coupe sont des valeurs courantes pour de l'acier C45 avec une plaquette carbure.",
-      "bodyEn": "To illustrate these steps, here is a small simplified CAM tool I programmed for this portfolio. The stock is held on the left in the chuck and the tool comes from the right: only the right-hand side is reachable in op. 10, the Ø20 is turned after re-chucking in op. 20.\n\nDrag the blue dots to change the part: stock, roughing passes (green), finishing (purple), rapid moves (red) and cycle time are recalculated, then the tool replays the machining and removes the material. Cutting data are typical values for C45 steel with a carbide insert."
+      "heading": "Démonstration : tournage d'un arbre étagé",
+      "headingEn": "Demo: turning a stepped shaft",
+      "body": "Pour illustrer ces étapes, voici une petite FAO simplifiée que j'ai programmée pour ce portfolio. Le brut est serré à gauche dans le mandrin et l'outil arrive par la droite : seul le côté droit est accessible en phase 10, le Ø20 sera repris en phase 20.\n\nÀ partir de la pièce, le programme calcule le brut, les passes d'ébauche (vert), la finition (violet), les déplacements rapides (rouge) et le temps de cycle, puis l'outil rejoue l'usinage en enlevant la matière. Les conditions de coupe sont des valeurs courantes pour de l'acier C45 avec une plaquette carbure.",
+      "bodyEn": "To illustrate these steps, here is a small simplified CAM tool I programmed for this portfolio. The stock is held on the left in the chuck and the tool comes from the right: only the right-hand side is reachable in op. 10, the Ø20 is turned after re-chucking in op. 20.\n\nFrom the part, the program works out the stock, roughing passes (green), finishing (purple), rapid moves (red) and cycle time, then the tool replays the machining and removes the material. Cutting data are typical values for C45 steel with a carbide insert."
     },
     {
       "type": "text",

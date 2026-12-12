@@ -52,18 +52,20 @@ export function renderAboutView(data, lang) {
   const soft = (profile.softSkills || []).filter((s) => s.visible !== false);
   const certs = (profile.certifications || []).filter((c) => c && c.name && c.visible !== false);
 
-  const rawBlock = (cat, list) => {
-    const clickable = cat === 'Logiciels';
-    return `
+  // Chaque compétence mène à ce qui la montre : les projets qui la portent en étiquette, ou les machines de l'Atelier.
+  const projectTags = new Set((data.projects || []).filter((p) => p.visible !== false).flatMap((p) => p.tags || []));
+  const skillHref = (cat, name) => (projectTags.has(name) ? `#/projets?skill=${encodeURIComponent(name)}`
+    : cat === 'Machines' ? '#/atelier?section=atelier-machines' : '');
+  const rawBlock = (cat, list) => `
       <div class="skill-group">
         <h3>${escapeHtml(catLabel(cat))}</h3>
         ${cat === 'Savoir-faire'
           ? `<ul class="skill-list">${list.map((s) => `<li>${escapeHtml(s.name)}</li>`).join('')}</ul>`
-          : `<div class="tag-row">${list.map((s) => clickable
-              ? `<a href="#/projets?skill=${encodeURIComponent(s.name)}" class="tag">${escapeHtml(s.name)}</a>`
-              : `<span class="tag">${escapeHtml(s.name)}</span>`).join('')}</div>`}
+          : `<div class="tag-row">${list.map((s) => {
+              const href = skillHref(cat, s.name);
+              return href ? `<a href="${href}" class="tag">${escapeHtml(s.name)}</a>` : `<span class="tag">${escapeHtml(s.name)}</span>`;
+            }).join('')}</div>`}
       </div>`;
-  };
 
   return `
     <section class="page-header">
