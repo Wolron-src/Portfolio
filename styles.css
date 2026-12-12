@@ -1500,7 +1500,7 @@ body::before {
     linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
     linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
   background-position: -1px -1px;
   -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 45%, transparent 100%);
   mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, #000 45%, transparent 100%);
