@@ -99,29 +99,6 @@ function mountReaderToc(app, lang) {
   sections.forEach(({ s }) => tocSpy.observe(s));
 }
 
-// ---------- Compteurs animés ----------
-const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)); // très rapide au début, ralentit sur la fin
-function mountCounters(app) {
-  const els = [...app.querySelectorAll('[data-count]')];
-  if (!els.length) return;
-  if (reduceMotion() || !('IntersectionObserver' in window)) return; // valeur finale affichée telle quelle
-  const run = (el) => {
-    const end = Number(el.dataset.count) || 0;
-    const dur = 1400;
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur);
-      el.textContent = String(Math.round(end * easeOutExpo(p)));
-      if (p < 1 && el.isConnected) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { io.unobserve(en.target); run(en.target); }
-  }), { threshold: 0.6 });
-  els.forEach((el) => { el.textContent = '0'; io.observe(el); });
-}
-
 // ---------- Animations en boucle : seulement à l'écran ----------
 let loopSpy = null;
 function pauseOffscreenLoops(app) {
@@ -244,7 +221,6 @@ export function initUx() {
 
 export function afterRender(app, lang) {
   mountReaderToc(app, lang);
-  mountCounters(app);
   pauseOffscreenLoops(app);
   mountReveal(app);
   updateProgress();

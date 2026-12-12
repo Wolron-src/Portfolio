@@ -20,11 +20,6 @@ export function renderAtelierView(data, lang) {
   const metro = a.metrology;
   const metroList = (metro && metro.equipment) || [];
   const num = sectionCounter();
-  const stats = [
-    [machines.length, en ? 'CNC machines' : 'machines CN'],
-    [metroList.length, en ? 'metrology tools' : 'moyens de métrologie'],
-    [skills.length, en ? 'hands-on skills' : 'savoir-faire'],
-  ].filter(([v]) => v);
 
   return `
     <section class="page-header">
@@ -32,7 +27,6 @@ export function renderAtelierView(data, lang) {
         <p class="page-eyebrow">${en ? 'Machining · Metrology' : 'Usinage · Métrologie'}</p>
         <h1>${en ? 'Workshop' : 'Atelier'}</h1>
         <p>${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
-        ${stats.length ? `<dl class="page-stats">${stats.map(([v, l]) => `<div><dt>${l}</dt><dd data-count="${v}">${v}</dd></div>`).join('')}</dl>` : ''}
         <nav class="atelier-toc" id="atelier-toc" aria-label="${en ? 'On this page' : 'Sur cette page'}">
           ${machines.length ? `<a href="#/atelier" data-scroll="atelier-machines" class="tag">${en ? 'Machines' : 'Machines'}</a>` : ''}
           ${metro && (metro.equipment || []).length ? `<a href="#/atelier" data-scroll="atelier-metrologie" class="tag">${en ? 'Metrology' : 'Métrologie'}</a>` : ''}

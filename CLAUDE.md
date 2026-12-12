@@ -85,6 +85,7 @@ Conventions :
 - **Ne pas commiter ni pousser** sans demande explicite : c'est lui qui publie.
 - Changement visuel ou animation notable : d'abord une **démo** (une seule page, ou derrière `?demo`), puis attendre sa validation avant de l'étendre à tout le site.
 - Design **sobre** : pas de pastilles lumineuses, d'effets voyants, de détournement du défilement ni de détails qui font « site généré par IA ».
+  Concrètement (déc. 2026) : cartes à coins arrondis **sans ombre**, au survol seule la bordure change (pas de soulèvement ni de zoom d'image) ; petites lignes au-dessus des titres en **minuscules orange** (`--accent-2`), jamais en majuscules espacées ; pas de verre flouté (`backdrop-filter`) ; pas de chiffres animés ; pas de pilules : boutons à coins de 6 px (`--radius-sm`), étiquettes et badges à 4 px (seul le badge de langage des fenêtres de code reste arrondi).
 - Mode maintenance : passe par l'issue GitHub (`liveMaintenance.js`), **jamais** par un commit.
 - Ne jamais publier l'adresse e-mail Ampere sans son autorisation.
 - L'impression 3D est un loisir (page Créations) ; ne jamais la mélanger avec les pièces usinées (page Atelier).
