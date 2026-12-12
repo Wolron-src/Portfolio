@@ -24,7 +24,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="hero-intro">
           <div class="hero-main">
-          ${data.profile?.availabilityFr ? `<p class="hero-status"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(t(lang, data.profile.availabilityFr, data.profile.availabilityEn))}</p>` : ''}
+          ${data.profile?.availabilityFr ? `<p class="hero-status">${escapeHtml(t(lang, data.profile.availabilityFr, data.profile.availabilityEn))}</p>` : ''}
           <h1 class="hero-name">${escapeHtml(data.profile?.name || 'Grégory Jousse')}</h1>
           <div class="hero-copy">
             <h2 class="hero-title">${escapeHtml(t(lang, data.site?.heroTitle, data.site?.heroTitleEn))}</h2>
@@ -48,13 +48,13 @@ export function renderHomeView(data, lang) {
       <div class="container">
         ${data.site?.nowFr ? `
           <a class="now-strip" href="${escapeHtml(data.site.nowLink || '#/projets')}">
-            <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>${lang === 'en' ? 'Right now' : 'En ce moment'}</span>
+            <span class="now-label">${lang === 'en' ? 'Right now' : 'En ce moment'}</span>
             <span class="now-text">${escapeHtml(t(lang, data.site.nowFr, data.site.nowEn))}</span>
-            <svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>` : ''}
         <div class="section-head">
           <h2>${num()}${lang === 'en' ? 'Featured projects' : 'Projets mis en avant'}</h2>
-          <a href="#/projets" class="link-pill">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#/projets" class="link-pill">${lang === 'en' ? 'All projects' : 'Voir tous les projets'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
 
         ${featured.length ? `
@@ -95,7 +95,7 @@ export function renderHomeView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${num()}${lang === 'en' ? 'Current position & Education' : 'Situation actuelle & Formation'}</h2>
-          <a href="#/parcours" class="link-pill">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#/parcours" class="link-pill">${lang === 'en' ? 'Full background' : 'Voir tout le parcours'}<svg class="pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
 
         <div class="grid-2">

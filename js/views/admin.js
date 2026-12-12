@@ -413,7 +413,7 @@ function renderProjectEditor(data, project) {
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
         <h2 style="margin:0;font-size:1.3rem;">${isNew ? 'Nouveau projet' : `Éditer : ${escapeHtml(p.title)}`}</h2>
-        <button type="button" id="cancel-edit-project" class="btn btn-ghost btn-sm">&larr; Retour</button>
+        <button type="button" id="cancel-edit-project" class="btn btn-ghost btn-sm"><span class="chev chev-l" aria-hidden="true"></span> Retour</button>
       </div>
 
       <form id="admin-project-form" data-project-id="${escapeHtml(p.id)}" data-is-new="${isNew ? '1' : '0'}" style="display:grid;gap:16px;">

@@ -88,7 +88,7 @@ export function renderProjectsView(data, lang, query = {}) {
                   </div>
                   <div style="margin-top:auto;padding-top:8px;">
                     <a href="#/projets/${encodeURIComponent(project.slug)}" class="text-link">
-                      ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'} &rarr;
+                      ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'} <span class="chev" aria-hidden="true"></span>
                     </a>
                   </div>
                 </div>

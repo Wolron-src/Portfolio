@@ -73,11 +73,14 @@ function mountReaderToc(app, lang) {
   if (!nav) return;
   const sections = [...app.querySelectorAll('.reader-main > .reader-section')]
     .map((s) => ({ s, h: s.querySelector('h2') })).filter(({ h }) => h && h.textContent.trim());
+  // Numéros « 01 » à gauche des titres, alignés sur ceux du sommaire ; le texte reste lu sans le numéro.
+  sections.forEach(({ h }, i) => h.querySelector('.section-num') || h.insertAdjacentHTML('afterbegin', `<span class="section-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`));
+  const title = (h) => [...h.childNodes].filter((n) => !n.classList?.contains('section-num')).map((n) => n.textContent).join('').trim();
   if (sections.length < 3) { nav.closest('.reader-aside')?.remove(); app.querySelector('.reader')?.classList.remove('has-toc'); return; }
-  sections.forEach(({ s, h }, i) => { s.id = s.id || `section-${i + 1}-${slug(h.textContent)}`; });
+  sections.forEach(({ s, h }, i) => { s.id = s.id || `section-${i + 1}-${slug(title(h))}`; });
   nav.innerHTML = `
     <p class="reader-toc-title">${lang === 'en' ? 'On this page' : 'Sur cette page'}</p>
-    <ol>${sections.map(({ s, h }, i) => `<li><a href="#" data-toc="${s.id}"><span class="toc-num">${String(i + 1).padStart(2, '0')}</span><span>${h.textContent.trim().replace(/</g, '&lt;')}</span></a></li>`).join('')}</ol>`;
+    <ol>${sections.map(({ s, h }, i) => `<li><a href="#" data-toc="${s.id}"><span class="toc-num">${String(i + 1).padStart(2, '0')}</span><span>${title(h).replace(/</g, '&lt;')}</span></a></li>`).join('')}</ol>`;
   const links = [...nav.querySelectorAll('[data-toc]')];
   links.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault(); // le # de l'adresse sert au routeur : on défile sans le toucher
@@ -124,7 +127,7 @@ let loopSpy = null;
 function pauseOffscreenLoops(app) {
   loopSpy?.disconnect();
   if (!('IntersectionObserver' in window)) return;
-  const els = app.querySelectorAll('.now-pulse, .skeleton');
+  const els = app.querySelectorAll('.skeleton');
   if (!els.length) return;
   loopSpy = new IntersectionObserver((entries) => entries.forEach((en) => {
     en.target.style.animationPlayState = en.isIntersecting ? 'running' : 'paused';

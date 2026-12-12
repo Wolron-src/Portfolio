@@ -11,8 +11,8 @@ export function carouselControls(titles, lang) {
   const en = lang === 'en';
   return `
     <div class="carousel-controls">
-      <button type="button" class="carousel-btn carousel-arrow carousel-prev" data-carousel="prev" aria-label="${en ? 'Previous' : 'Précédent'}">&#8592;</button>
-      <button type="button" class="carousel-btn carousel-arrow carousel-next" data-carousel="next" aria-label="${en ? 'Next' : 'Suivant'}">&#8594;</button>
+      <button type="button" class="carousel-btn carousel-arrow carousel-prev" data-carousel="prev" aria-label="${en ? 'Previous' : 'Précédent'}"><span class="chev chev-l" aria-hidden="true"></span></button>
+      <button type="button" class="carousel-btn carousel-arrow carousel-next" data-carousel="next" aria-label="${en ? 'Next' : 'Suivant'}"><span class="chev" aria-hidden="true"></span></button>
       <div class="carousel-bar">
         <div class="carousel-dots">
           ${titles.map((title, i) => `<button type="button" class="carousel-dot" data-carousel-go="${i}" aria-label="${escapeHtml(title)}"><span class="carousel-progress"></span></button>`).join('')}

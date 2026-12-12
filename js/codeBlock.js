@@ -31,7 +31,7 @@ export function renderCodeWindow(block, lang) {
   return `
     <figure class="code-window" data-code-src="${escapeHtml(block.src || '')}" data-code-lang="${escapeHtml(block.codeLang || '')}">
       <div class="code-titlebar">
-        <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        
         <span class="code-name">${escapeHtml(name)}</span>
         ${block.codeLang ? `<span class="code-lang">${escapeHtml(block.codeLang)}</span>` : ''}
         <button type="button" class="code-copy" data-code-copy hidden>${en ? 'Copy' : 'Copier'}</button>

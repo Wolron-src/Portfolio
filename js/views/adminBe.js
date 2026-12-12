@@ -53,7 +53,7 @@ function renderForm(b) {
     <form id="admin-be-form" class="panel" style="display:grid;gap:16px;" data-be-id="${escapeHtml(b.id || '')}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h2 style="margin:0;font-size:1.2rem;">${b.id ? 'Éditer : ' + escapeHtml(b.title || '') : 'Nouveau bureau d’études'}</h2>
-        <button type="button" class="btn btn-ghost btn-sm" data-be-cancel>&larr; Retour</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-be-cancel><span class="chev chev-l" aria-hidden="true"></span> Retour</button>
       </div>
       <div class="form-grid">
         ${input('be-code', 'Repère (ex. BE1)', b.code)}

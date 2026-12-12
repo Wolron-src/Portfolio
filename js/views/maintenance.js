@@ -19,7 +19,7 @@ export function renderMaintenanceView(data, lang) {
         ${m.showContact ? `
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             ${email ? `<a href="mailto:${escapeHtml(email)}" class="btn btn-primary btn-sm">${lang === 'en' ? 'Contact by email' : 'Contacter par email'}</a>` : ''}
-            ${data.contact?.linkedin ? `<a href="${escapeHtml(data.contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn &rarr;</a>` : ''}
+            ${data.contact?.linkedin ? `<a href="${escapeHtml(data.contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn <span class="chev" aria-hidden="true"></span></a>` : ''}
           </div>
         ` : ''}
       </section>

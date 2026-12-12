@@ -31,13 +31,15 @@ export function splitData(d) {
 
 export async function loadSplit(getJson) {
   const idx = await getJson('data/index.json');
-  const [site, home, parcours, contact] = await Promise.all(
-    ['site', 'accueil', 'parcours', 'contact'].map((n) => getJson(`data/${n}.json`))
-  );
-  const projects = await Promise.all((idx.projets || []).map((id) => getJson(`data/projets/${id}.json`)));
-  const bes = await Promise.all((idx.be || []).map((id) => getJson(`data/be/${id}.json`)));
-  const atelier = await getJson('data/atelier.json').catch(() => ({}));
-  const creations = await getJson('data/creations.json').catch(() => ({}));
+  // Tout le reste en une seule vague de requêtes parallèles.
+  const all = (list) => Promise.all(list);
+  const [[site, home, parcours, contact], projects, bes, atelier, creations] = await all([
+    all(['site', 'accueil', 'parcours', 'contact'].map((n) => getJson(`data/${n}.json`))),
+    all((idx.projets || []).map((id) => getJson(`data/projets/${id}.json`))),
+    all((idx.be || []).map((id) => getJson(`data/be/${id}.json`))),
+    getJson('data/atelier.json').catch(() => ({})),
+    getJson('data/creations.json').catch(() => ({}))
+  ]);
   return {
     version: idx.version,
     updatedAt: idx.updatedAt,

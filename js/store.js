@@ -1,4 +1,3 @@
-import { FALLBACK_DATA } from './fallbackData.js';
 import { splitData, loadSplit } from './dataFiles.js';
 import { REPO, getToken, isUnlocked } from './auth.js';
 import { readLiveMaintenance, setLiveMaintenance } from './liveMaintenance.js';
@@ -36,21 +35,23 @@ export const store = {
 
   async init() {
     const getJson = async (path) => {
-      const res = await fetch(`./${path}?t=${Date.now()}`, { cache: 'no-store' });
+      // no-cache : le navigateur redemande toujours au serveur, qui répond 304 (quelques octets) si rien n'a changé.
+      const res = await fetch(`./${path}`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`${path} : HTTP ${res.status}`);
       return res.json();
     };
     // Maintenance en direct (issue GitHub, voir liveMaintenance.js), lue en parallèle des données.
     const livePromise = readLiveMaintenance();
-    try {
-      this.publishedData = await loadSplit(getJson);
-    } catch (err) {
-      console.warn('Chargement des fichiers de données indisponible (mode fichier local ?), utilisation de FALLBACK_DATA :', err);
-      this.publishedData = structuredClone(FALLBACK_DATA);
-    }
+    this.publishedData = await loadSplit(getJson); // en cas d'échec, app.js affiche un message d'erreur
     this.publishedFiles = splitData(this.publishedData);
     this.fileMaintenance = structuredClone(this.publishedData.site?.maintenance || {});
-    this.liveMaintenance = await livePromise;
+    // Le site public n'attend GitHub que 0,8 s de plus que ses données ; une réponse tardive est appliquée
+    // par app.js (lateLiveMaintenance). L'admin attend toujours la réponse : il affiche l'état exact.
+    const LATE = Symbol('late');
+    const live = window.__ADMIN_PAGE__ ? await livePromise
+      : await Promise.race([livePromise, new Promise((r) => setTimeout(() => r(LATE), 800))]);
+    this.lateLiveMaintenance = live === LATE ? livePromise : null;
+    this.liveMaintenance = live === LATE ? null : live;
     this.applyLiveMaintenance();
 
     const rawDraft = localStorage.getItem(DRAFT_KEY);

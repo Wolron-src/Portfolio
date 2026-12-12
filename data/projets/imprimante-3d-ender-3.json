@@ -246,9 +246,7 @@
     "edu-sti2d",
     "edu-but-gmp"
   ],
-  "relatedExperienceIds": [
-    "exp-garden"
-  ],
+  "relatedExperienceIds": [],
   "titleEn": "3D Printer — Creality Ender 3 & Voron v2.4",
   "categoryEn": "Additive Manufacturing",
   "statusEn": "Active / Documented",

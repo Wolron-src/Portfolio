@@ -1,0 +1,97 @@
+# Portfolio de Grégory Jousse : guide pour les IA
+
+Ce fichier est la référence pour toute IA qui travaille sur ce dépôt. Claude Code le charge automatiquement ; les autres outils y sont renvoyés par `AGENTS.md`. Lis-le en entier avant de modifier quoi que ce soit, puis ouvre seulement les fichiers dont la tâche a besoin. `README.md` s'adresse au propriétaire (hébergement, jeton, utilisation de l'admin).
+
+**Garde ce fichier à jour** : toute modification qui ajoute une page, un type de bloc, un fichier ou une convention met à jour `CLAUDE.md` dans le même changement.
+
+## En bref
+
+- Site **statique** : HTML + CSS + JavaScript natif (modules ES). **Aucun build, aucune dépendance npm, aucun test automatisé.** On modifie un fichier, il est servi tel quel.
+- Hébergement : Cloudflare Pages (et GitHub Pages) depuis la branche `main`. Un `git push` publie le site.
+- Application d'une seule page avec routage par hash (`#/projets/<slug>`). Tout le HTML des pages est produit en JS, dans `js/views/*.js`, par des fonctions qui renvoient une chaîne.
+- Contenu **bilingue FR / EN**, stocké en JSON dans `data/`. Le site lit ces fichiers au chargement.
+- Une page d'administration séparée (`/admin/`) modifie le contenu et le publie par l'API GitHub, avec un jeton personnel.
+
+Aperçu en local : `python -m http.server 8000`, puis http://localhost:8000.
+
+## Carte des fichiers
+
+| Chemin | Rôle |
+| --- | --- |
+| `index.html` | Coquille du site public : en-tête, navigation, pied de page, squelette de chargement. |
+| `admin/index.html` | Même coquille pour l'admin, avec une CSP stricte dans une balise meta (voir Pièges). |
+| `styles.css` | **Toute** la feuille de style (~1 800 lignes, un seul fichier). |
+| `js/app.js` | Point d'entrée : thème, en-tête et pied traduits, `render()` qui choisit la vue selon la route, puis montage des composants interactifs. |
+| `js/router.js` | `parseRoute()` : hash → `{ name, params, query }`. |
+| `js/store.js` | État : données publiées, brouillon admin (localStorage), langue, publication GitHub (`publishToGithub`), téléversement. |
+| `js/dataFiles.js` | `splitData` / `loadSplit` : découpe et réassemble le contenu en fichiers `data/*.json`. |
+| `js/utils.js` | `escapeHtml`, `t(lang, fr, en)`, `localize`, `splitParagraphs`, `sectionCounter`, lightbox, toast, vignettes. |
+| `js/ux.js` | Après chaque rendu : sommaire latéral et numéros des sections des pages projet, barre de lecture, restauration du défilement, mode `?demo`. |
+| `js/carousel.js` | Carrousel (accueil, bureaux d'études). |
+| `js/codeBlock.js` | Bloc « texte + fenêtre de code » (coloration maison). |
+| `js/views/*.js` | Une vue par page : `home`, `about` (parcours), `projects` (liste), `projectDetail`, `be` (bureaux d'études), `atelier`, `creations`, `contact`, `maintenance`, `notFound`, `admin`, `adminBe`, `adminGraph`. |
+| `js/views/shaft.js`, `stewart.js` | Démos interactives en SVG (tournage FAO, plateforme de Stewart), montées par `app.js`. |
+| `js/auth.js` | Session admin : jeton GitHub chiffré (AES-GCM, PBKDF2), dépôt cible `REPO`. |
+| `js/liveMaintenance.js` | Mode maintenance « en direct » par une issue GitHub, **sans commit**. Le site public n'attend la réponse de GitHub que 0,8 s après ses données ; une réponse tardive qui active la maintenance déclenche un nouvel affichage (fin de `bootstrap` dans `app.js`). |
+| `js/translate.js` | Traduction FR → EN dans l'admin, avec glossaire imposé. |
+| `js/vendor/model-viewer.min.js` | Bibliothèque tierce minifiée (visionneuse 3D). Ne jamais la modifier ni la lire. |
+| `sw.js` | Service worker « réseau d'abord » : les visiteurs reçoivent toujours la dernière version. |
+| `tools/check-data.mjs` | Vérification du contenu de `data/` (voir « Vérifier une modification »). À compléter si un type de bloc ou un champ de liaison est ajouté. |
+| `_headers` | En-têtes Cloudflare : CSP du site public, cache. |
+| `assets/` | Images, vidéos, modèles 3D, PDF, polices. `assets/uploads/` reçoit les fichiers envoyés depuis l'admin. |
+
+## Le contenu (`data/`)
+
+| Fichier | Contenu |
+| --- | --- |
+| `data/index.json` | **Ordre et liste** des projets (`projets`) et des bureaux d'études (`be`), par identifiant. |
+| `data/projets/<id>.json` | Une page projet. |
+| `data/be/<id>.json` | Une fiche de bureau d'études. |
+| `data/accueil.json` | Accueil : titre, description, photo, projets mis en avant (`featuredIds`), bandeau « En ce moment » (`nowFr`, `nowEn`, `nowLink`). |
+| `data/parcours.json` | `profile`, `education`, `experiences`. |
+| `data/site.json` | Réglages globaux : nom, sous-titre, thème, glossaire, maintenance. |
+| `data/contact.json`, `atelier.json`, `creations.json` | Contenu de ces pages. |
+
+Conventions :
+- **Bilingue** : un champ `xxx` (ou `xxxFr`) en français et son jumeau `xxxEn` en anglais. `localize()` remplace automatiquement `xxx` par `xxxEn` quand la langue est EN et que la traduction existe. Toute nouvelle donnée textuelle doit avoir sa version `En`.
+- **Ajouter un projet** : créer `data/projets/<id>.json` **et** ajouter `<id>` dans `data/index.json` ; sinon le projet n'apparaît pas. `visible: false` le masque sans le supprimer.
+- **Blocs d'une page projet** (`blocks[]`, champ `type`) : `text`, `figure`, `video`, `gallery`, `checklist`, `model3d`, `subproject`, `code`, `fao-demo`, `stewart-demo`. Rendu dans `renderBlock()` de `js/views/projectDetail.js`, éditeur dans `renderBlockEditorCard()` / `renderBlockEnglish()` de `js/views/admin.js`.
+- Paragraphes : texte séparé par une ligne vide (`splitParagraphs`).
+
+## Recettes
+
+- **Changer un texte ou une image du site** : modifier le JSON de `data/` concerné, jamais le code. Seuls les libellés d'interface (boutons, titres fixes) sont dans `js/views/*.js`, sous la forme `lang === 'en' ? '…' : '…'`.
+- **Changer l'apparence** : `styles.css`. Lire d'abord « Pièges », point 1.
+- **Nouveau type de bloc** : 1) son rendu dans `renderBlock()` (`projectDetail.js`) ; 2) son libellé, ses champs FR et EN et son bouton « + » dans `admin.js` ; 3) ses styles ; 4) son nom dans `BLOCK_TYPES` de `tools/check-data.mjs`. Si le bloc est interactif, ajouter son `mountXxx()` dans `render()` de `app.js`, comme `mountShaft`.
+- **Nouvelle page** : route dans `router.js`, `case` dans `render()` et titre dans `pageTitle()` (`app.js`), vue dans `js/views/`, liens de navigation dans **les trois menus** (bureau, mobile, pied de page) **des deux fichiers** `index.html` et `admin/index.html`, libellé EN dans `labels` de `updateChrome()` (`app.js`).
+- **Nouveau service externe** (iframe, API, CDN) : l'autoriser dans la CSP de `_headers` **et** dans celle de `admin/index.html`, sinon le navigateur le bloque.
+
+## Pièges
+
+1. **`styles.css` est fait de couches successives.** Des sections « Mise en page v2 », « extension à toutes les pages »… redéfinissent plus bas des règles écrites plus haut. Avant de modifier un sélecteur, chercher **toutes** ses occurrences (`grep -n "\.selecteur" styles.css`) : la dernière règle l'emporte. Corriger la règle existante plutôt qu'en ajouter une qui la contredit.
+2. **Deux coquilles HTML** : `index.html` et `admin/index.html` dupliquent l'en-tête et les menus. Les modifier ensemble.
+3. **CSP de l'admin** : `admin/index.html` n'autorise que des scripts en ligne précis, identifiés par leur empreinte `sha256-…`. Modifier un script en ligne ou un attribut `on…=` de cette page oblige à recalculer l'empreinte, sinon le script est bloqué.
+4. **Toujours échapper** les données insérées dans le HTML avec `escapeHtml()`. Le contenu vient de JSON modifiable depuis l'admin.
+5. **Pas de copie de secours du contenu** : si `data/` ne se charge pas (site ouvert par double-clic, hors ligne), `app.js` affiche « Contenu indisponible ». Toujours passer par un serveur local.
+6. **Mode `?demo`** : les animations en test (apparition douce, transitions entre pages) ne s'activent qu'avec `?demo` dans l'adresse (`demoOn()` dans `ux.js`, classe CSS `.demo-anim`).
+7. **Numéros de section** : sur les pages autres que projet, ils sont produits par `sectionCounter()` (`num()` dans les vues) ; sur les pages projet, par `mountReaderToc()` dans `ux.js`, pour rester alignés sur le sommaire. Pas de compteur CSS.
+8. **Flèches** : un seul style, le chevron CSS `<span class="chev" aria-hidden="true"></span>` (`chev-l` à gauche, `chev-ne` pour un lien externe). Pas de caractères →, ←, ↗.
+
+## Règles de travail avec Grégory
+
+- Répondre en **français**.
+- **Ne pas commiter ni pousser** sans demande explicite : c'est lui qui publie.
+- Changement visuel ou animation notable : d'abord une **démo** (une seule page, ou derrière `?demo`), puis attendre sa validation avant de l'étendre à tout le site.
+- Design **sobre** : pas de pastilles lumineuses, d'effets voyants, de détournement du défilement ni de détails qui font « site généré par IA ».
+- Mode maintenance : passe par l'issue GitHub (`liveMaintenance.js`), **jamais** par un commit.
+- Ne jamais publier l'adresse e-mail Ampere sans son autorisation.
+- L'impression 3D est un loisir (page Créations) ; ne jamais la mélanger avec les pièces usinées (page Atelier).
+- Liste des tâches en cours : fichier Excel `Portfolio - medias a fournir.xlsx`, onglet « À faire (prochaine session) », hors du dépôt, sur son PC.
+
+## Vérifier une modification
+
+Il n'y a pas de tests. Au minimum :
+- `node tools/check-data.mjs` après toute modification de `data/` : les ERREURS (projet non listé, lien vers un élément inexistant, type de bloc inconnu) sont à corriger ; les ATTENTIONS (média pas encore déposé, traduction anglaise manquante) sont connues et ne bloquent pas ;
+- `node --check js/<fichier>.js` pour chaque fichier JS modifié (syntaxe) ;
+- `python -m http.server 8000`, puis ouvrir la page concernée en FR **et** en EN, en thème clair **et** sombre, et sur mobile si la mise en page change ;
+- vérifier la console du navigateur (erreurs, CSP bloquée).

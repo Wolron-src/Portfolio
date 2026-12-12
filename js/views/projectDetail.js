@@ -5,7 +5,7 @@ import { renderCodeWindow } from '../codeBlock.js';
 import { renderNotFoundView } from './notFound.js';
 
 function renderLinks(block) {
-  return (block.links || []).length ? `<p class="block-links">${block.links.map((l) => `<a class="text-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)} &#8599;</a>`).join(' · ')}</p>` : '';
+  return (block.links || []).length ? `<p class="block-links">${block.links.map((l) => `<a class="text-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)} <span class="chev chev-ne" aria-hidden="true"></span></a>`).join(' · ')}</p>` : '';
 }
 
 function renderBlock(block, lang) {
@@ -68,7 +68,7 @@ function renderBlock(block, lang) {
         ${renderLinks(block)}
         ${/sketchfab\.com|skfb\.ly/i.test(block.src || '') ? (() => {
           const uid = (String(block.src).match(/([0-9a-f]{32})(?:[/?#]|$)/i) || [])[1];
-          const open = `<a class="btn btn-secondary" href="${escapeHtml(block.src)}" target="_blank" rel="noopener noreferrer">Sketchfab &#8599;</a>`;
+          const open = `<a class="btn btn-secondary" href="${escapeHtml(block.src)}" target="_blank" rel="noopener noreferrer">Sketchfab <span class="chev chev-ne" aria-hidden="true"></span></a>`;
           return uid ? `
           <div class="model-wrap sketchfab-wrap">
             <iframe class="sketchfab-frame" title="${escapeHtml(block.caption || block.heading || '3D')}" src="https://sketchfab.com/models/${uid}/embed?autospin=0.4&autostart=0&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
@@ -133,7 +133,7 @@ function renderBlock(block, lang) {
                     <span class="kind-pill">${escapeHtml(f.kind || 'DOC')}</span>
                     <strong>${escapeHtml(f.label)}</strong>
                   </div>
-                  <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="text-link">${lang === 'en' ? 'Open' : 'Ouvrir'} &rarr;</a>
+                  <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="text-link">${lang === 'en' ? 'Open' : 'Ouvrir'} <span class="chev" aria-hidden="true"></span></a>
                 </div>
               `).join('')}
             </div>
@@ -216,7 +216,7 @@ export function renderProjectDetailView(data, lang, slug) {
     <article class="reader has-toc">
       <aside class="reader-aside" aria-label="${lang === 'en' ? 'Table of contents' : 'Sommaire'}"><nav class="reader-toc" id="reader-toc"></nav></aside>
       <div class="reader-main">
-      <a href="#/projets" class="breadcrumb">&larr; ${lang === 'en' ? 'All projects' : 'Tous les projets'}</a>
+      <a href="#/projets" class="breadcrumb"><span class="chev chev-l" aria-hidden="true"></span> ${lang === 'en' ? 'All projects' : 'Tous les projets'}</a>
 
       <div class="meta-line">
         ${escapeHtml(project.category || '')}${project.year ? ` · ${escapeHtml(project.year)}` : ''}${project.status ? ` · ${escapeHtml(project.status)}` : ''}
@@ -264,7 +264,7 @@ export function renderProjectDetailView(data, lang, slug) {
                   <strong>${escapeHtml(deliv.label)}</strong>
                 </div>
                 <a href="${escapeHtml(deliv.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
-                  ${lang === 'en' ? 'Open' : 'Ouvrir'} &rarr;
+                  ${lang === 'en' ? 'Open' : 'Ouvrir'} <span class="chev" aria-hidden="true"></span>
                 </a>
               </div>
             `).join('')}
@@ -311,10 +311,10 @@ export function renderProjectDetailView(data, lang, slug) {
 
       <nav class="prev-next" aria-label="${lang === 'en' ? 'Project navigation' : 'Navigation entre projets'}">
         <div>
-          ${prevProject ? `<a href="#/projets/${encodeURIComponent(prevProject.slug)}" class="text-link">&larr; ${escapeHtml(prevProject.title)}</a>` : ''}
+          ${prevProject ? `<a href="#/projets/${encodeURIComponent(prevProject.slug)}" class="text-link"><span class="chev chev-l" aria-hidden="true"></span> ${escapeHtml(prevProject.title)}</a>` : ''}
         </div>
         <div style="text-align:right;">
-          ${nextProject ? `<a href="#/projets/${encodeURIComponent(nextProject.slug)}" class="text-link">${escapeHtml(nextProject.title)} &rarr;</a>` : ''}
+          ${nextProject ? `<a href="#/projets/${encodeURIComponent(nextProject.slug)}" class="text-link">${escapeHtml(nextProject.title)} <span class="chev" aria-hidden="true"></span></a>` : ''}
         </div>
       </nav>
       </div>

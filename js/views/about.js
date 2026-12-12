@@ -111,7 +111,7 @@ export function renderAboutView(data, lang) {
               ${t(lang, s.proofFr, s.proofEn) ? `<p>${escapeHtml(t(lang, s.proofFr, s.proofEn))}</p>` : ''}
               ${(s.links || []).length ? `
                 <ul class="soft-links" aria-label="${en ? 'Examples in this portfolio' : 'Exemples dans ce portfolio'}">
-                  ${s.links.map((l) => `<li><a href="${escapeHtml(l.href)}${l.scroll ? `?section=${encodeURIComponent(l.scroll)}` : ''}" class="text-link">${escapeHtml(l.label)} &rarr;</a></li>`).join('')}
+                  ${s.links.map((l) => `<li><a href="${escapeHtml(l.href)}${l.scroll ? `?section=${encodeURIComponent(l.scroll)}` : ''}" class="text-link">${escapeHtml(l.label)} <span class="chev" aria-hidden="true"></span></a></li>`).join('')}
                 </ul>` : ''}
             </div>`).join('')}
         </div>
@@ -127,7 +127,7 @@ export function renderAboutView(data, lang) {
             <li class="cert-item">
               <span class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 13.8 7 21l5-2.6 5 2.6-1.5-7.2M9.6 9l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <div>
-                <strong>${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(en ? (c.nameEn || c.name) : c.name)} &#8599;</a>` : escapeHtml(en ? (c.nameEn || c.name) : c.name)}</strong>
+                <strong>${c.url ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(en ? (c.nameEn || c.name) : c.name)} <span class="chev chev-ne" aria-hidden="true"></span></a>` : escapeHtml(en ? (c.nameEn || c.name) : c.name)}</strong>
                 <span class="meta-line">${[c.issuer, c.year].filter(Boolean).map(escapeHtml).join(' · ')}</span>
               </div>
             </li>`).join('')}

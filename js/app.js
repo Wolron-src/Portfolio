@@ -397,7 +397,27 @@ function setupShell() {
   fetch('assets/cv/CV-Gregory-Jousse.pdf', { method: 'HEAD', cache: 'no-store' })
     .then((r) => { if (r.ok && !/html/.test(r.headers.get('content-type') || '')) document.documentElement.classList.add('has-cv'); })
     .catch(() => {});
-  await store.init();
+  try {
+    await store.init();
+  } catch (err) {
+    console.error('Chargement du contenu (data/) impossible :', err);
+    const en = (localStorage.getItem('gj_portfolio_lang_v1') || 'fr') === 'en';
+    document.getElementById('app').innerHTML = `
+      <section class="section"><div class="container">
+        <h1>${en ? 'Content unavailable' : 'Contenu indisponible'}</h1>
+        <p>${en ? 'The page could not load its content. Check your connection, then reload.' : 'La page n’a pas pu charger son contenu. Vérifiez la connexion, puis rechargez la page.'}</p>
+        <p>${en ? 'Opening the file directly does not work: use a local server (python -m http.server 8000).' : 'Ouvrir le fichier directement ne fonctionne pas : passez par un serveur local (python -m http.server 8000).'}</p>
+        <button type="button" class="btn btn-primary" id="reload-btn">${en ? 'Reload' : 'Recharger'}</button>
+      </div></section>`;
+    document.getElementById('reload-btn').addEventListener('click', () => location.reload());
+    return;
+  }
   window.addEventListener('hashchange', () => transitionRender(render));
   render();
+  // Réponse tardive de GitHub (maintenance en direct) : on ne réaffiche que si le site doit passer en maintenance.
+  store.lateLiveMaintenance?.then((live) => {
+    store.liveMaintenance = live;
+    store.applyLiveMaintenance();
+    if (live?.enabled) render();
+  });
 })();

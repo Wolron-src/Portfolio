@@ -27,7 +27,7 @@ export function renderBeView(data, lang, id, project = {}) {
   return `
     <section class="page-header">
       <div class="container">
-        <a href="#/projets" class="breadcrumb">&larr; ${en ? 'All projects' : 'Tous les projets'}</a>
+        <a href="#/projets" class="breadcrumb"><span class="chev chev-l" aria-hidden="true"></span> ${en ? 'All projects' : 'Tous les projets'}</a>
         <p class="page-eyebrow">${en ? 'CAD · Engineering design' : 'CAO · Bureaux d’études'}</p>
         <h1>${escapeHtml(project.title || (en ? 'Engineering design projects' : 'Bureaux d’études'))}</h1>
         <p>${escapeHtml(t(lang, project.summaryFr, project.summaryEn))}</p>

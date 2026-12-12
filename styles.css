@@ -1413,8 +1413,7 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 [id^="atelier-"] { scroll-margin-top: 140px; }
 .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 32px; }
 .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-.section-num { display: block; margin-bottom: 10px; font: 700 0.85rem/1 var(--font-head); letter-spacing: .12em; color: var(--accent-2); }
-.section-num::after { content: ''; display: inline-block; vertical-align: middle; width: 32px; height: 2px; margin-left: 10px; background: currentColor; }
+.section-num { margin-right: .5em; font-variant-numeric: tabular-nums; color: var(--accent-2); }
 .atelier-level-intro { font-size: 1.05rem; margin-top: -16px; margin-bottom: 28px; }
 
 /* Cartes machines / métrologie : relief au survol, fond « papier calque » */
@@ -1660,9 +1659,6 @@ body::before {
 @media (max-width: 900px) { .code-split { grid-template-columns: 1fr; } }
 .code-window { --code-bg: #0d1626; --code-ink: #d6e2f3; margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: var(--code-bg); color: var(--code-ink); box-shadow: var(--shadow-2); position: sticky; top: 76px; }
 .code-titlebar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: color-mix(in srgb, var(--code-bg) 80%, #fff 6%); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--font-mono); font-size: 0.78rem; }
-.code-dots { display: inline-flex; gap: 6px; }
-.code-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
-.code-dots i:nth-child(1) { background: #ff6159; } .code-dots i:nth-child(2) { background: #ffbd2e; } .code-dots i:nth-child(3) { background: #28c941; }
 .code-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(214, 226, 243, 0.85); }
 .code-lang { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: rgba(214, 226, 243, 0.7); font-size: 0.7rem; letter-spacing: 0.06em; }
 .code-copy { border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: var(--code-ink); border-radius: 6px; padding: 3px 10px; font: inherit; cursor: pointer; }
@@ -1685,16 +1681,17 @@ body::before {
 
 /* ================= Accueil : statut (alternance) et « En ce moment » ================= */
 .hero-status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 6px 14px 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.9rem; font-weight: 600; color: var(--ink-secondary); }
-.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #2fb36d; box-shadow: 0 0 0 3px color-mix(in srgb, #2fb36d 25%, transparent); flex: none; }
 .now-strip { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--border); border-left: 4px solid var(--accent-2); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-1); color: var(--ink); text-decoration: none; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
 .now-strip:hover, .now-strip:focus-visible { text-decoration: none; border-color: var(--accent-2); box-shadow: var(--shadow-2); }
 .now-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
-.now-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); animation: now-pulse 2s var(--ease) infinite; }
-@keyframes now-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
 .now-text { flex: 1; min-width: 0; font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; }
 .now-strip .pill-arrow { color: var(--accent-2); transition: transform .2s var(--ease); }
 .now-strip:hover .pill-arrow { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) { .now-pulse { animation: none; } }
+
+/* Flèches : simple chevron à angle droit (pas de trait horizontal) */
+.chev { display: inline-block; width: .42em; height: .42em; border: solid currentColor; border-width: .13em .13em 0 0; transform: rotate(45deg); vertical-align: .1em; margin: 0 .1em 0 .2em; }
+.chev-l { transform: rotate(-135deg); margin: 0 .2em 0 .1em; }
+.chev-ne { transform: none; vertical-align: .3em; }
 
 /* ================= Atelier : pièces produites ================= */
 .atelier-parts-intro { max-width: var(--measure); margin: -12px 0 24px; color: var(--ink-secondary); }
@@ -1730,11 +1727,9 @@ body::before {
 .read-progress[hidden] { display: none; }
 
 /* ================= Pages projet : vraies séparations + sommaire latéral ================= */
-.reader-main { min-width: 0; counter-reset: rsec; }
-.reader-main > .reader-section { counter-increment: rsec; position: relative; border-top: 1px solid var(--border-strong); padding-top: clamp(40px, 5vw, 64px); margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: 80px; }
+.reader-main { min-width: 0; }
+.reader-main > .reader-section { position: relative; border-top: 1px solid var(--border-strong); padding-top: clamp(40px, 5vw, 64px); margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: 80px; }
 .reader-main > .reader-section::before { content: ""; position: absolute; top: -2px; left: 0; width: 72px; height: 3px; border-radius: 2px; background: var(--accent); }
-.reader-main > .reader-section > h2::before,
-.reader-main > .reader-section > .subproject-box > h2::before { content: counter(rsec, decimal-leading-zero); display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
 .reader-aside { display: none; }
 @media (min-width: 1280px) {
   .reader.has-toc { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: clamp(32px, 3vw, 64px); align-items: start; }

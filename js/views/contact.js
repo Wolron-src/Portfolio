@@ -51,7 +51,7 @@ export function renderContactView(data, lang) {
                   <strong>Grégory Jousse</strong>
                 </div>
                 <a href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                  ${lang === 'en' ? 'Open profile' : 'Voir le profil'} &rarr;
+                  ${lang === 'en' ? 'Open profile' : 'Voir le profil'} <span class="chev" aria-hidden="true"></span>
                 </a>
               </div>
             ` : ''}
@@ -71,7 +71,7 @@ export function renderContactView(data, lang) {
                   <strong>${escapeHtml(contact.github)}</strong>
                 </div>
                 <a href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                  GitHub &rarr;
+                  GitHub <span class="chev" aria-hidden="true"></span>
                 </a>
               </div>
             ` : ''}
