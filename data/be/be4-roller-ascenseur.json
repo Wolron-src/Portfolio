@@ -5,7 +5,7 @@
   "title": "Roller d’ascenseur",
   "titleEn": "Elevator guide roller",
   "summary": "Dossier de définition d'un roller de guidage de cabine d'ascenseur : implantation dans la gaine, calcul de la charge sur les galets et de l'effort sur le ressort de suspension, écorché, éclatés, nomenclature, dessin d'ensemble et de définition, PDF 3D.",
-  "summaryEn": "Definition file for an elevator cabin guide roller: installation in the shaft, roller load and suspension spring force calculations, cutaway, exploded views, bill of materials, assembly and part drawings, 3D PDF.",
+  "summaryEn": "Design package for an elevator car guide roller: installation in the shaft, roller load and suspension spring force calculations, cutaway, exploded views, bill of materials, assembly and part drawings, 3D PDF.",
   "skills": [
     "Calcul des efforts",
     "Ressort de suspension",

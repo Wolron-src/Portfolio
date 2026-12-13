@@ -5,7 +5,7 @@
   "title": "Rainureuse « Triplex »",
   "titleEn": "“Triplex” slotting tool",
   "summary": "Dossier de définition d'une rainureuse : dessins de définition cotés, dessin d'ensemble repéré, écorché, éclaté, nomenclature et simulation du mécanisme sous SolidWorks.",
-  "summaryEn": "Definition file for a slotting tool: dimensioned part drawings, ID-tagged assembly drawing, cutaway, exploded view, bill of materials and mechanism simulation in SolidWorks.",
+  "summaryEn": "Design package for a slotting tool: dimensioned part drawings, ballooned assembly drawing, cutaway, exploded view, bill of materials and mechanism simulation in SolidWorks.",
   "skills": [
     "Dessin de définition",
     "Dessin d’ensemble",

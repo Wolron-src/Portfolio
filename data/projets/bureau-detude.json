@@ -10,7 +10,7 @@
   "coverImage": "assets/uploads/be4-roller-ascenseur-poster.png",
   "coverCaption": "",
   "summaryFr": "Cinq dossiers de définition réalisés pendant le BUT GMP : rainureuse Triplex, commande pneumatique de boîte de vitesses, testeur d'ampoule halogène, spin coater et roller d'ascenseur. Clique sur une icône pour ouvrir la fiche et le dossier PDF.",
-  "summaryEn": "Five definition dossiers completed during the BUT GMP: Triplex slotting tool, pneumatic gearbox actuator, halogen bulb tester, spin coater and elevator guide roller. Click an icon to open the sheet and the PDF dossier.",
+  "summaryEn": "Five design packages completed during the BUT GMP: Triplex slotting tool, pneumatic gearbox actuator, halogen bulb tester, spin coater and elevator guide roller. Click an icon to open the sheet and the PDF design package.",
   "tags": [
     "SolidWorks",
     "Word",
@@ -22,7 +22,7 @@
       "label": "Domaine",
       "value": "Conception mécanique & dossiers de définition",
       "labelEn": "Field",
-      "valueEn": "Mechanical design & definition files"
+      "valueEn": "Mechanical design & design packages"
     },
     {
       "label": "Livrables",
@@ -43,7 +43,7 @@
   "relatedExperienceIds": [
     "exp-bony"
   ],
-  "titleEn": "Engineering design projects: CAD dossiers",
+  "titleEn": "Engineering design projects: CAD design packages",
   "statusEn": "Completed",
-  "categoryEn": "Design office / CAD"
+  "categoryEn": "Engineering design / CAD"
 }

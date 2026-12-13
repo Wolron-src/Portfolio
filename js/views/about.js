@@ -30,7 +30,7 @@ export function renderAboutView(data, lang) {
               ${item.period ? `<div class="meta-line">${escapeHtml(t(lang, item.period, item.periodEn))}</div>` : ''}
               <h3>${escapeHtml(t(lang, item.title, item.titleEn))}</h3>
               <div class="timeline-place">${site
-                ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(place)}<span class="ext-icon" aria-hidden="true"> ↗</span></a>`
+                ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(place)}<span class="chev chev-ne" aria-hidden="true"></span></a>`
                 : escapeHtml(place)}</div>
               ${(t(lang, item.descriptionFr, item.descriptionEn)) ? `<p style="margin:0 0 12px;color:var(--ink-secondary);max-width:var(--measure);">${escapeHtml(t(lang, item.descriptionFr, item.descriptionEn))}</p>` : ''}
               ${linked.length ? `

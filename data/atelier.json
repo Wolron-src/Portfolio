@@ -1,6 +1,6 @@
 {
   "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine.",
-  "introEn": "In my B.Tech GMP, part of my hours are spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine.",
+  "introEn": "In my BUT GMP, part of my hours is spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine.",
   "machines": [
     {
       "id": "haas-umc500",
@@ -146,9 +146,9 @@
     {
       "id": "controle",
       "title": "Contrôle de spécifications",
-      "titleEn": "Specification inspection",
+      "titleEn": "Inspection against specifications",
       "body": "Contrôler une pièce, c'est d'abord lire correctement le dessin de définition : cotes tolérancées, tolérances géométriques, références. Il faut ensuite choisir le bon moyen de mesure, mettre la pièce en position, mesurer, puis conclure : la pièce est conforme ou non conforme.\n\nCe contrôle boucle avec l'usinage : un écart mesuré sur la pièce devient une correction d'usure ou un réglage pour la pièce suivante.",
-      "bodyEn": "Inspecting a part starts with reading the definition drawing correctly: toleranced dimensions, geometric tolerances, datums. You then choose the right measuring equipment, position the part, measure, and conclude: the part is compliant or not.\n\nInspection loops back into machining: a deviation measured on the part becomes a wear correction or an adjustment for the next part.",
+      "bodyEn": "Inspecting a part starts with reading the part drawing correctly: toleranced dimensions, geometric tolerances, datums. You then choose the right measuring equipment, position the part, measure, and conclude: the part is conforming or nonconforming.\n\nInspection loops back into machining: a deviation measured on the part becomes a wear correction or an adjustment for the next part.",
       "items": [
         "Lecture des spécifications : tolérances dimensionnelles, géométriques (planéité, parallélisme, perpendicularité, coaxialité…) et références",
         "Choix du moyen de mesure adapté à la tolérance à contrôler",
@@ -163,7 +163,7 @@
         "Measuring on a surface plate with a dial indicator, checking angles with a sine bar",
         "On the CMM: manual point probing, creating the specifications in the software, inspection and reporting of results",
         "3D scanning and comparison with the CAD model",
-        "Compliant / non-compliant conclusion and link with machining corrections"
+        "Conforming / nonconforming conclusion and link with machining corrections"
       ],
       "example": "Règle sinus : pour contrôler un angle de 30° avec une règle d'entraxe 100 mm, on place sous un des rouleaux une pile de cales étalons de hauteur h = 100 × sin 30° = 50,00 mm. La face à contrôler est alors parallèle au marbre : le comparateur, déplacé le long de la face, mesure directement l'écart d'angle.",
       "exampleEn": "Sine bar: to check a 30° angle with a 100 mm sine bar, a stack of gauge blocks of height h = 100 × sin 30° = 50.00 mm is placed under one roller. The face being checked is then parallel to the surface plate: the dial indicator, moved along the face, directly measures the angle deviation."
@@ -190,7 +190,7 @@
       "Setting the part origin (G54) by touching off or probing",
       "Conversational programming on the Somab and Diam 300 lathes",
       "Choosing and calculating cutting data",
-      "Specification inspection on a surface plate, with dial indicators and a sine bar",
+      "Inspection against specifications on a surface plate, with dial indicators and a sine bar",
       "CMM: manual probing, creating specifications in the software, inspection and results"
     ],
     "cannot": [
@@ -214,7 +214,7 @@
     "title": "La salle de métrologie",
     "titleEn": "The metrology room",
     "intro": "Une pièce n'est terminée que lorsqu'elle est contrôlée. L'atelier dispose d'une salle de métrologie où l'on vérifie que les pièces respectent les spécifications du dessin de définition.",
-    "introEn": "A part is only finished once it has been inspected. The workshop has a metrology room where parts are checked against the specifications of the definition drawing.",
+    "introEn": "A part is only finished once it has been inspected. The workshop has a metrology room where parts are checked against the specifications of the part drawing.",
     "equipment": [
       {
         "id": "mmt",

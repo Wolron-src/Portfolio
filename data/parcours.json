@@ -2,7 +2,7 @@
   "profile": {
     "name": "Grégory Jousse",
     "roleFr": "Alternant dessinateur projeteur mécatronicien · Étudiant BUT GMP",
-    "roleEn": "Mechatronics Design Apprentice · B.Tech GMP Student",
+    "roleEn": "Mechatronics Design Apprentice · BUT GMP Student",
     "school": "IUT de Cachan, Université Paris-Saclay",
     "company": "Ampere Energy",
     "location": "Île-de-France, France",
@@ -117,7 +117,8 @@
         "name": "Impression 3D (Ender 3 / Voron)",
         "category": "Loisirs techniques",
         "logo": "assets/logos/logiciels/creality.png",
-        "url": "https://www.creality.com/products/ender-3-3d-printer"
+        "url": "https://www.creality.com/products/ender-3-3d-printer",
+        "nameEn": "3D printing (Ender 3 / Voron)"
       },
       {
         "name": "Klipper & KlipperScreen",
@@ -135,7 +136,8 @@
         "name": "Raspberry Pi & Domotique",
         "category": "Loisirs techniques",
         "logo": "assets/logos/logiciels/raspberrypi.png",
-        "url": "https://www.raspberrypi.com/"
+        "url": "https://www.raspberrypi.com/",
+        "nameEn": "Raspberry Pi & home automation"
       }
     ],
     "softSkills": [
@@ -161,7 +163,7 @@
         "nameFr": "Fiabilité et respect des délais",
         "nameEn": "Reliability and meeting deadlines",
         "proofFr": "Cinq dossiers de définition rendus pendant le BUT, chacun pour une échéance fixée. En stage chez Périgny Garden, j'assurais à la fois la mise en rayon et l'entretien du matériel à l'atelier.",
-        "proofEn": "Five design dossiers delivered during my degree, each to a set deadline. During my internship at Périgny Garden, I handled both shelf stocking and equipment servicing in the workshop.",
+        "proofEn": "Five design packages delivered during my degree, each to a set deadline. During my internship at Périgny Garden, I handled both shelf stocking and equipment servicing in the workshop.",
         "links": [
           {
             "label": "Bureaux d'études",
@@ -179,8 +181,8 @@
       {
         "nameFr": "Débrouillardise",
         "nameEn": "Resourcefulness",
-        "proofFr": "Remettre à niveau une imprimante 3D de 2018 (Klipper, Raspberry Pi, BLTouch) ou faire reconnaître un volant par une console grâce à un logiciel libre : j'apprends en lisant la documentation et en essayant, comme lors de ma première utilisation de Linux.",
-        "proofEn": "Upgrading a 2018 3D printer (Klipper, Raspberry Pi, BLTouch) or getting a console to recognise a steering wheel with open-source software: I learn by reading the documentation and trying things out, as I did the first time I used Linux.",
+        "proofFr": "Remettre à niveau une imprimante 3D de 2018 (Klipper, Raspberry Pi, BL-Touch) ou faire reconnaître un volant par une console grâce à un logiciel libre : j'apprends en lisant la documentation et en essayant, comme lors de ma première utilisation de Linux.",
+        "proofEn": "Upgrading a 2018 3D printer (Klipper, Raspberry Pi, BL-Touch) or getting a console to recognise a steering wheel with open-source software: I learn by reading the documentation and trying things out, as I did the first time I used Linux.",
         "links": [
           {
             "label": "Imprimante 3D Ender 3",
@@ -257,7 +259,7 @@
         "roboguide",
         "imprimante-3d-ender-3"
       ],
-      "titleEn": "B.Tech in Mechanical and Production Engineering (GMP), SNRV track",
+      "titleEn": "BUT GMP, Mechanical and Production Engineering (equivalent to a Bachelor's degree), SNRV track",
       "periodEn": "Since 2025",
       "logos": [
         "assets/logos/iut-cachan.png"
@@ -270,7 +272,7 @@
       "title": "Baccalauréat STI2D, option ITEC",
       "institution": "Lycée Christophe Colomb, Sucy-en-Brie",
       "descriptionFr": "Mention : félicitations du jury. Ingénierie des systèmes, innovation technologique et éco-conception, prototypage rapide.",
-      "descriptionEn": "Honours: congratulations of the jury. Systems engineering, technological innovation and eco-design, rapid prototyping.",
+      "descriptionEn": "Highest honours (jury's commendation). Systems engineering, technological innovation and eco-design, rapid prototyping.",
       "tags": [
         "Impression 3D (Ender 3 / Voron)",
         "Raspberry Pi & Domotique"

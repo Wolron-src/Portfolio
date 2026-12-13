@@ -84,6 +84,7 @@ Conventions :
 ## Règles de travail avec Grégory
 
 - Répondre en **français**.
+- **Tout en français ET en anglais, dans le même changement** : chaque texte ajouté ou modifié (contenu de `data/`, libellé d'interface, `aria-label`, `title`, titre de page, nom de catégorie dans `CATEGORY_EN`) reçoit sa version anglaise tout de suite, jamais « plus tard ». Vérifier la page dans les deux langues.
 - **Ne pas commiter ni pousser** sans demande explicite : c'est lui qui publie.
 - Changement visuel ou animation notable : d'abord une **démo** (sur une seule page), puis attendre sa validation avant de l'étendre à tout le site.
 - Design **sobre** : pas de pastilles lumineuses, d'effets voyants, de détournement du défilement ni de détails qui font « site généré par IA ».

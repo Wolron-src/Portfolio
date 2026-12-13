@@ -113,7 +113,7 @@
     },
     {
       "fr": "dossier de définition",
-      "en": "definition dossier"
+      "en": "design package"
     },
     {
       "fr": "dessin d'ensemble",
@@ -160,7 +160,7 @@
       "en": "preliminary design"
     },
     {
-      "fr": "notice de calcul",
+      "fr": "notice de calculs",
       "en": "calculation sheet"
     },
     {
@@ -272,5 +272,5 @@
       "en": "engineering design project"
     }
   ],
-  "heroEyebrowEn": "B.Tech GMP, IUT de Cachan · Apprentice at Ampere Energy"
+  "heroEyebrowEn": "BUT GMP, IUT de Cachan · Apprentice at Ampere Energy"
 }
