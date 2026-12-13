@@ -343,7 +343,8 @@ function render() {
   lastPath = path;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountFeaturedCarousel();
-  if (route.query.section) {
+  // Lien vers une section (?section=) : seulement à la première visite, sinon le retour en arrière retrouve la position quittée.
+  if (route.query.section && typeof history.state?.scrollY !== 'number') {
     requestAnimationFrame(() => document.getElementById(route.query.section)?.scrollIntoView({ block: 'start' }));
   }
   mountCodeBlocks(app); // fenêtres de code des pages projet (fichier chargé s'il existe)
