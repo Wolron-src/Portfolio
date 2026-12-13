@@ -53,6 +53,7 @@ export function renderAtelierView(data, lang) {
                   ${m.axes ? `<div><dt>${en ? 'Axes' : 'Axes'}</dt><dd>${escapeHtml(m.axes)}</dd></div>` : ''}
                 </dl>
                 ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
+                ${/^https?:\/\//i.test(m.url || '') ? `<a href="${escapeHtml(m.url)}" class="text-link machine-link" target="_blank" rel="noopener noreferrer">${en ? 'Manufacturer website' : 'Site du fabricant'}<span class="chev chev-ne" aria-hidden="true"></span></a>` : ''}
               </div>
             </article>`).join('')}
         </div>

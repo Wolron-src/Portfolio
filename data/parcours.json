@@ -19,55 +19,69 @@
     "skills": [
       {
         "name": "SolidWorks",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/solidworks.png",
+        "url": "https://www.solidworks.com/"
       },
       {
         "name": "3DEXPERIENCE",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/3dexperience.png",
+        "url": "https://www.3ds.com/3dexperience"
       },
       {
         "name": "TopSolid",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/topsolid.png",
+        "url": "https://www.topsolid.com/"
       },
       {
         "name": "Roboguide",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/roboguide.png",
+        "url": "https://www.fanuc.eu/fr/fr/robots/accessoires/roboguide"
       },
       {
         "name": "Fusion 360",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/fusion360.svg",
+        "url": "https://www.autodesk.com/products/fusion-360/overview"
       },
       {
         "name": "Word",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/word.png",
+        "url": "https://www.microsoft.com/microsoft-365/word"
       },
       {
         "name": "PowerPoint",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/powerpoint.png",
+        "url": "https://www.microsoft.com/microsoft-365/powerpoint"
       },
       {
         "name": "Excel",
-        "category": "Logiciels"
+        "category": "Logiciels",
+        "logo": "assets/logos/logiciels/excel.png",
+        "url": "https://www.microsoft.com/microsoft-365/excel"
       },
       {
-        "name": "Jade 500",
-        "category": "Machines"
+        "name": "Fagor",
+        "category": "Commandes numériques",
+        "logo": "assets/logos/logiciels/fagor.png",
+        "url": "https://www.fagorautomation.com/"
       },
       {
-        "name": "Tour Somab",
-        "category": "Machines"
+        "name": "Siemens Sinumerik",
+        "category": "Commandes numériques",
+        "logo": "assets/logos/logiciels/siemens.png",
+        "url": "https://www.siemens.com/sinumerik"
       },
       {
-        "name": "Fraiseuse 3 axes Haas",
-        "category": "Machines"
-      },
-      {
-        "name": "UMC500 Haas 5 axes",
-        "category": "Machines"
-      },
-      {
-        "name": "Diam 300",
-        "category": "Machines"
+        "name": "Haas NGC",
+        "category": "Commandes numériques",
+        "logo": "assets/logos/logiciels/haas.png",
+        "url": "https://www.haascnc.com/"
       },
       {
         "name": "Programmation conversationnelle (tours Somab et Diam 300)",
@@ -101,19 +115,27 @@
       },
       {
         "name": "Impression 3D (Ender 3 / Voron)",
-        "category": "Fabrication additive & électronique"
+        "category": "Loisirs techniques",
+        "logo": "assets/logos/logiciels/creality.png",
+        "url": "https://www.creality.com/products/ender-3-3d-printer"
       },
       {
         "name": "Klipper & KlipperScreen",
-        "category": "Fabrication additive & électronique"
+        "category": "Loisirs techniques",
+        "logo": "assets/logos/logiciels/klipper.png",
+        "url": "https://www.klipper3d.org/"
       },
       {
         "name": "OrcaSlicer & Calibration",
-        "category": "Fabrication additive & électronique"
+        "category": "Loisirs techniques",
+        "logo": "assets/logos/logiciels/orcaslicer.png",
+        "url": "https://www.orcaslicer.com/"
       },
       {
         "name": "Raspberry Pi & Domotique",
-        "category": "Fabrication additive & électronique"
+        "category": "Loisirs techniques",
+        "logo": "assets/logos/logiciels/raspberrypi.png",
+        "url": "https://www.raspberrypi.com/"
       }
     ],
     "softSkills": [

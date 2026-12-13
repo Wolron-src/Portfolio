@@ -58,6 +58,8 @@ Conventions :
 - **Ajouter un projet** : créer `data/projets/<id>.json` **et** ajouter `<id>` dans `data/index.json` ; sinon le projet n'apparaît pas. `visible: false` le masque sans le supprimer.
 - **Blocs d'une page projet** (`blocks[]`, champ `type`) : `text`, `figure`, `video`, `gallery`, `checklist`, `model3d`, `subproject`, `code`, `fao-demo`, `stewart-demo`. Rendu dans `renderBlock()` de `js/views/projectDetail.js`, éditeur dans `renderBlockEditorCard()` / `renderBlockEnglish()` de `js/views/admin.js`.
 - Paragraphes : texte séparé par une ligne vide (`splitParagraphs`).
+- **Compétences** (`profile.skills` de `parcours.json`) : une compétence peut avoir `logo` (fichier dans `assets/logos/logiciels/`) et `url` (site officiel). Dès qu'une compétence d'une catégorie en a un, la catégorie s'affiche en liste (une ligne par élément, logo si la catégorie en a, lien vers le site) au lieu d'étiquettes. Un nom de catégorie nouveau doit être ajouté à `CATEGORY_EN` (`utils.js`). Les catégories `Logiciels` et `Savoir-faire` occupent 2 colonnes sur 3 (`.skill-group-wide`), `Commandes numériques` renvoie vers les machines de l'Atelier.
+- **Machines de l'Atelier** (`machines[]` de `atelier.json`) : champ facultatif `url` (site du fabricant), affiché en bas de la carte. Ces deux champs ne sont pas éditables dans l'admin, qui les conserve d'après le nom.
 
 ## Recettes
 
@@ -88,6 +90,7 @@ Conventions :
   Concrètement (déc. 2026) : cartes à coins arrondis **sans ombre**, au survol seule la bordure change (pas de soulèvement ni de zoom d'image) ; petites lignes au-dessus des titres en **minuscules orange** (`--accent-2`), jamais en majuscules espacées ; pas de verre flouté (`backdrop-filter`) ; pas de chiffres animés ni d'apparition des blocs au défilement ; pas de pilules : boutons à coins de 6 px (`--radius-sm`), étiquettes et badges à 4 px (seul le badge de langage des fenêtres de code reste arrondi).
 - Mode maintenance : passe par l'issue GitHub (`liveMaintenance.js`), **jamais** par un commit.
 - Ne jamais publier l'adresse e-mail Ampere sans son autorisation.
+- **Jamais de CV** (PDF ou page) sur le portfolio, ni de numéro de téléphone ou d'adresse postale : il ne veut pas que ces coordonnées circulent. Le CV a été retiré en déc. 2026, ne pas le rajouter.
 - L'impression 3D est un loisir (page Créations) ; ne jamais la mélanger avec les pièces usinées (page Atelier).
 - Liste des tâches en cours : fichier Excel `Portfolio - medias a fournir.xlsx`, onglet « À faire (prochaine session) », hors du dépôt, sur son PC.
 

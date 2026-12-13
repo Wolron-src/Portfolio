@@ -56,14 +56,6 @@ export function renderContactView(data, lang) {
               </div>
             ` : ''}
 
-            <div class="resource-item" data-cv>
-              <div>
-                <div class="meta-line">${lang === 'en' ? 'Résumé' : 'CV'}</div>
-                <strong>${lang === 'en' ? 'Résumé (PDF)' : 'Mon CV (PDF)'}</strong>
-              </div>
-              <a href="assets/cv/CV-Gregory-Jousse.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">${lang === 'en' ? 'Download' : 'Télécharger'}</a>
-            </div>
-
             ${contact.github ? `
               <div class="resource-item">
                 <div>

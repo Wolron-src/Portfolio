@@ -12,7 +12,8 @@
       "axesEn": "X · Y · Z + B · C (trunnion table)",
       "description": "Usinage de pièces complexes en une seule prise grâce aux deux axes rotatifs de la table.",
       "descriptionEn": "Machining complex parts in a single setup thanks to the table's two rotary axes.",
-      "image": "assets/atelier/haas-umc500.jpg"
+      "image": "assets/atelier/haas-umc500.jpg",
+      "url": "https://www.haascnc.com/machines/vertical-mills/universal-machines/models/umc-500.html"
     },
     {
       "id": "haas-3axes",
@@ -24,7 +25,8 @@
       "axes": "X · Y · Z",
       "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
       "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
-      "image": "assets/atelier/haas-3axes.jpg"
+      "image": "assets/atelier/haas-3axes.jpg",
+      "url": "https://www.haascnc.com/machines/vertical-mills.html"
     },
     {
       "id": "somab",
@@ -36,7 +38,8 @@
       "axes": "X · Z",
       "description": "Tournage de pièces de révolution, programmé en conversationnel au pied de la machine.",
       "descriptionEn": "Turning of rotational parts, programmed conversationally at the machine.",
-      "image": "assets/atelier/somab.jpg"
+      "image": "assets/atelier/somab.jpg",
+      "url": "https://www.somab.fr/"
     },
     {
       "id": "diam300",

@@ -32,7 +32,6 @@ export function renderHomeView(data, lang) {
             <div class="hero-actions">
               <a href="#/projets" class="btn btn-primary">${lang === 'en' ? 'See my projects' : 'Voir mes projets'}</a>
               <a href="#/parcours" class="btn btn-secondary">${lang === 'en' ? 'My background' : 'Mon parcours'}</a>
-              <a href="assets/cv/CV-Gregory-Jousse.pdf" class="btn btn-ghost" data-cv target="_blank" rel="noopener">${lang === 'en' ? 'Résumé (PDF)' : 'Mon CV (PDF)'}</a>
               <a href="#/contact" class="btn btn-ghost">${lang === 'en' ? 'Contact' : 'Me contacter'}</a>
             </div>
           </div>

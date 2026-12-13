@@ -90,7 +90,6 @@ function updateChrome(data, lang, routeName) {
     ['.brand', 'aria-label', en ? 'Grégory Jousse home page' : 'Accueil Grégory Jousse'],
     ['.nav-desktop', 'aria-label', en ? 'Main navigation' : 'Navigation principale'],
     ['#lang-toggle', 'title', en ? 'Passer en français' : 'Switch to English'],
-    ['#cv-link', 'aria-label', en ? 'Download my résumé (PDF)' : 'Télécharger mon CV (PDF)'],
     ['#mobile-menu-btn', 'text', 'Menu'],
     ['.mobile-panel', 'aria-label', en ? 'Mobile menu' : 'Menu mobile'],
     ['.mobile-panel-head strong', 'text', 'Navigation'],
@@ -109,7 +108,6 @@ function updateChrome(data, lang, routeName) {
     social.innerHTML = [
       c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : '',
       c.linkedin ? `<a href="${c.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : '',
-      `<a href="assets/cv/CV-Gregory-Jousse.pdf" target="_blank" rel="noopener" data-cv>${en ? 'Résumé (PDF)' : 'CV (PDF)'}</a>`,
     ].filter(Boolean).join('');
   }
 
@@ -417,9 +415,6 @@ function setupShell() {
 (async function bootstrap() {
   setupShell();
   initUx();
-  fetch('assets/cv/CV-Gregory-Jousse.pdf', { method: 'HEAD', cache: 'no-store' })
-    .then((r) => { if (r.ok && !/html/.test(r.headers.get('content-type') || '')) document.documentElement.classList.add('has-cv'); })
-    .catch(() => {});
   try {
     await store.init();
   } catch (err) {

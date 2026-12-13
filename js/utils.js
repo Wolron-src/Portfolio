@@ -110,9 +110,9 @@ export function localize(node, lang) {
 
 export const CATEGORY_EN = {
   'Logiciels': 'Software',
-  'Machines': 'Machines',
+  'Commandes numériques': 'CNC controls',
   'Savoir-faire': 'Know-how',
-  'Fabrication additive & électronique': 'Additive manufacturing & electronics'
+  'Loisirs techniques': 'Technical hobbies'
 };
 
 // Numérotation des titres de section (« 01 », « 02 »…), un compteur par page.

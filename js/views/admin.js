@@ -626,7 +626,7 @@ function renderProfileTab(data) {
             <textarea id="pr-bio-en" class="textarea">${escapeHtml((profile.bioEn || []).join('\n\n'))}</textarea>
           </div>
           <div class="form-field full">
-            <label for="pr-skills">Compétences brutes (1 par ligne : <code>Nom | Catégorie | Name EN</code>). Catégories : Logiciels, Machines, Savoir-faire…</label>
+            <label for="pr-skills">Compétences brutes (1 par ligne : <code>Nom | Catégorie | Name EN</code>). Catégories : Logiciels, Commandes numériques, Savoir-faire, Loisirs techniques…</label>
             <textarea id="pr-skills" class="textarea mono" style="min-height:160px;font-size:0.84rem;">${escapeHtml(skillsText)}</textarea>
           </div>
           <div class="form-field full">
@@ -1243,7 +1243,9 @@ export function bindAdminEvents(rerender) {
     next.profile.bioEn = document.getElementById('pr-bio-en').value.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
     next.profile.skills = document.getElementById('pr-skills').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
       const [name, category, nameEn] = line.split('|').map((x) => (x || '').trim());
-      return { name, nameEn: nameEn || '', category: category || 'Technique' };
+      // Logo et site officiel ne sont pas éditables ici : on garde ceux de la compétence du même nom.
+      const { logo, url } = (store.data.profile?.skills || []).find((s) => s.name === name) || {};
+      return { name, nameEn: nameEn || '', category: category || 'Technique', ...(logo ? { logo } : {}), ...(url ? { url } : {}) };
     });
     next.profile.softSkills = document.getElementById('pr-soft').value.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
       const [nameFr, nameEn, proofFr, proofEn] = line.split('|').map((x) => (x || '').trim());

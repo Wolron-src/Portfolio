@@ -688,6 +688,29 @@ a.tag:hover,
   margin: 0 0 12px;
 }
 
+/* Logiciels, machines, loisirs : une ligne par élément, logo éventuel + nom vers le site officiel */
+.software-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.software-link { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-weight: 500; transition: border-color .15s ease; }
+.software-link:has(img, .software-logo-empty) { padding-left: 5px; }
+a.software-link:hover { border-color: var(--accent); }
+/* Fond blanc fixe : les logos noirs (TopSolid, Autodesk) restent lisibles en thème sombre. */
+.software-link img, .software-logo-empty { flex: none; width: 28px; height: 28px; padding: 3px; box-sizing: content-box; object-fit: contain; background: #fff; border-radius: 4px; }
+.software-link .chev-ne { margin-left: auto; color: var(--ink-muted); }
+/* Logiciels et Savoir-faire sur 2 colonnes, Commandes numériques et Loisirs à leur droite */
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 24px; }
+.skill-group-wide { grid-column: span 2; }
+.skill-group-wide .software-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.skill-group-wide .software-link { min-height: 80px; gap: 16px; padding: 8px 14px 8px 8px; font-size: 1.1rem; }
+.skill-group-wide .software-link img, .skill-group-wide .software-logo-empty { width: 60px; height: 60px; padding: 4px; }
+@media (max-width: 900px) {
+  .skills-grid, .skill-group-wide .software-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .skills-grid, .skill-group-wide .software-list { grid-template-columns: 1fr; }
+  .skill-group-wide { grid-column: auto; }
+}
+.skill-group-more { display: inline-block; margin-top: 14px; font-size: 0.9rem; }
+
 /* Maintenance */
 .maintenance-wrap {
   min-height: 70vh;
@@ -938,7 +961,7 @@ a.tag:hover,
   }
 }
 
-/* ---- Identité fixe : nom encadré, toujours visible ---- */
+/* ---- Identité fixe : nom seul, toujours visible ---- */
 .header-inner { height: 56px; }
 .brand {
   flex-direction: row;
@@ -1002,7 +1025,6 @@ h2, h3 { letter-spacing: 0; }
 .btn-primary:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* Cartouche */
-.brand { border: 1.5px solid var(--ink); border-radius: 2px; background: transparent; padding: 6px 12px 5px; }
 .brand strong { white-space: nowrap; color: var(--ink); font-size: 1.12rem; font-weight: 700; letter-spacing: 0.01em; }
 .nav-link { font-size: 1.05rem; font-weight: 500; }
 .nav-link.active { font-weight: 600; color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; background: transparent; }
@@ -1195,7 +1217,8 @@ body.modal-open { overflow: hidden; }
               linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 20px 20px,
               linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 20px 20px, var(--surface-alt); }
 .machine-media img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform .5s var(--ease); }
-.machine-body { display: grid; align-content: start; padding: 20px 22px 24px; gap: 10px; }
+.machine-body { flex: 1; display: flex; flex-direction: column; padding: 20px 22px 24px; gap: 10px; }
+.machine-link { margin-top: auto; align-self: flex-start; font-size: 0.9rem; }
 .machine-body h3 { margin: 0; font-size: 1.3rem; line-height: 1.15; }
 .machine-body p { margin: 0; color: var(--ink-secondary); font-size: 0.94rem; }
 .machine-specs { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1286,14 +1309,11 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 10px 16px; border-radius: 6px; background: var(--surface); color: var(--ink); border: 2px solid var(--accent); font-weight: 600; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 /* Téléphones de 360 px : l'en-tête tient sur une ligne sans défilement horizontal */
-@media (max-width: 400px) { .header-inner { gap: 8px; } .header-actions { gap: 4px; } .btn-utility { padding: 6px 10px; } .brand { padding: 5px 8px 4px; } .brand strong { font-size: 1rem; } }
+@media (max-width: 400px) { .header-inner { gap: 8px; } .header-actions { gap: 4px; } .btn-utility { padding: 6px 10px; } .brand strong { font-size: 1rem; } }
 .btn-utility.icon-btn { width: 40px; padding: 0; }
 .lang-toggle { gap: 2px; padding: 4px; }
 .lang-opt { padding: 4px 9px; border-radius: 4px; color: var(--ink-muted); }
 .lang-opt.is-on { background: var(--ink); color: var(--bg); }
-#cv-link { border-color: var(--accent); color: var(--accent); }
-#cv-link:hover { background: var(--accent); color: #fff; }
-html:not(.has-cv) [data-cv] { display: none !important; }
 
 /* Titres : le focus programmatique (changement de page) ne dessine pas de cadre */
 h1[tabindex="-1"]:focus { outline: none; }
@@ -1359,7 +1379,6 @@ h1[tabindex="-1"]:focus { outline: none; }
   .project-card:hover, .btn:active { transform: none; }
 }
 
-@media (max-width: 640px) { #cv-link { display: none; } }
 
 /* ================= Page Créations ================= */
 .art-intro { margin: -8px 0 28px; }

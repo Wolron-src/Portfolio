@@ -52,19 +52,23 @@ export function renderAboutView(data, lang) {
   const soft = (profile.softSkills || []).filter((s) => s.visible !== false);
   const certs = (profile.certifications || []).filter((c) => c && c.name && c.visible !== false);
 
-  // Chaque compétence mène à ce qui la montre : les projets qui la portent en étiquette, ou les machines de l'Atelier.
-  const projectTags = new Set((data.projects || []).filter((p) => p.visible !== false).flatMap((p) => p.tags || []));
-  const skillHref = (cat, name) => (projectTags.has(name) ? `#/projets?skill=${encodeURIComponent(name)}`
-    : cat === 'Machines' ? '#/atelier?section=atelier-machines' : '');
+  // Une compétence avec site (url) devient un lien vers le site officiel ; le logo n'est réservé que si le groupe en a.
+  const linkItem = (s, withLogo) => {
+    const site = /^https?:\/\//i.test(s.url || '') ? s.url : '';
+    const label = `${withLogo ? (s.logo ? `<img src="${escapeHtml(s.logo)}" alt="" width="28" height="28" loading="lazy" />` : '<span class="software-logo-empty"></span>') : ''}<span>${escapeHtml(s.name)}</span>`;
+    return `<li>${site
+      ? `<a class="software-link" href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer" title="${en ? 'Official website' : 'Site officiel'}">${label}<span class="chev chev-ne" aria-hidden="true"></span></a>`
+      : `<span class="software-link">${label}</span>`}</li>`;
+  };
   const rawBlock = (cat, list) => `
-      <div class="skill-group">
+      <div class="skill-group${cat === 'Logiciels' || cat === 'Savoir-faire' ? ' skill-group-wide' : ''}">
         <h3>${escapeHtml(catLabel(cat))}</h3>
-        ${cat === 'Savoir-faire'
+        ${list.some((s) => s.logo || s.url)
+          ? `<ul class="software-list">${list.map((s) => linkItem(s, list.some((x) => x.logo))).join('')}</ul>`
+          : cat === 'Savoir-faire'
           ? `<ul class="skill-list">${list.map((s) => `<li>${escapeHtml(s.name)}</li>`).join('')}</ul>`
-          : `<div class="tag-row">${list.map((s) => {
-              const href = skillHref(cat, s.name);
-              return href ? `<a href="${href}" class="tag">${escapeHtml(s.name)}</a>` : `<span class="tag">${escapeHtml(s.name)}</span>`;
-            }).join('')}</div>`}
+          : `<div class="tag-row">${list.map((s) => `<span class="tag">${escapeHtml(s.name)}</span>`).join('')}</div>`}
+        ${cat === 'Commandes numériques' ? `<a href="#/atelier?section=atelier-machines" class="text-link skill-group-more">${en ? 'The machines are shown in the Workshop' : 'Les machines sont présentées dans l’Atelier'}<span class="chev" aria-hidden="true"></span></a>` : ''}
       </div>`;
 
   return `
@@ -141,9 +145,9 @@ export function renderAboutView(data, lang) {
       <div class="container">
         <div class="section-head">
           <h2>${num()}${en ? 'Technical skills' : 'Compétences techniques'}</h2>
-          <span class="meta-line">${en ? 'Click a software to filter projects' : 'Cliquez sur un logiciel pour filtrer les projets'}</span>
+          <span class="meta-line">${en ? 'Links lead to the official websites' : 'Les liens mènent aux sites officiels'}</span>
         </div>
-        <div class="grid-3">
+        <div class="skills-grid">
           ${Object.entries(skillGroups).map(([cat, list]) => rawBlock(cat, list)).join('')}
         </div>
       </div>
