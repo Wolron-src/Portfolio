@@ -1211,7 +1211,6 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 900px) { .be-slide { grid-template-columns: 1fr; } }
 
 /* ================= Page Atelier ================= */
-.atelier-toc { display: flex; gap: 8px; margin-top: 16px; position: sticky; top: 68px; z-index: 30; margin: 36px calc(-1 * clamp(18px, 4vw, 80px)) 0; padding: 12px clamp(18px, 4vw, 80px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; background: var(--bg); border-bottom: 1px solid var(--border); }
 .machine-card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; border-radius: 10px; transition: transform .25s var(--ease), border-color .25s var(--ease); }
 .machine-media { display: grid; place-items: center; border-bottom: 1px solid var(--border); overflow: hidden; aspect-ratio: 16 / 10; color: color-mix(in srgb, var(--accent) 70%, var(--bg)); background: radial-gradient(circle at 50% 45%, var(--surface) 0 30%, transparent 70%),
               linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 20px 20px,
@@ -1260,11 +1259,6 @@ img + .media-fallback, video + .media-fallback { display: none !important; }
 .page-header > .container > p:not(.page-eyebrow), .reader-lead { max-width: 60ch; margin-bottom: 32px; font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.75; }
 
 /* Sommaire collant, section en cours surlignée */
-.atelier-toc::-webkit-scrollbar { display: none; }
-.atelier-toc .tag { flex: none; padding: 6px 14px; border-radius: 4px; font: 600 0.88rem var(--font-head); background: transparent; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
-.atelier-toc .tag:hover { background: var(--accent-soft); }
-.atelier-toc .tag.is-current { background: var(--accent); border-color: var(--accent); color: var(--c-bg); }
-@media (max-width: 720px) { .atelier-toc { top: 56px; } }
 
 /* Sections : rythme vertical régulier, bandeaux alternés, titres numérotés */
 .section { padding: var(--sec-y) 0; }

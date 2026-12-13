@@ -6,7 +6,7 @@ import { mountShaft } from './views/shaft.js';
 import { mountCodeBlocks } from './codeBlock.js';
 import { mountStewart } from './views/stewart.js';
 import { mountCarousel } from './carousel.js';
-import { renderAtelierView, bindAtelier } from './views/atelier.js';
+import { renderAtelierView } from './views/atelier.js';
 import { renderCreationsView } from './views/creations.js';
 import { renderBeView, bindBe, visibleBes, BE_SLUG } from './views/be.js';
 import { ensureModelViewer } from './modelviewer.js';
@@ -343,7 +343,6 @@ function render() {
   lastPath = path;
   if (effectiveRoute === 'projectDetail') loadModelViewerIfNeeded();
   if (effectiveRoute === 'home') mountFeaturedCarousel();
-  if (effectiveRoute === 'atelier') bindAtelier();
   if (route.query.section) {
     requestAnimationFrame(() => document.getElementById(route.query.section)?.scrollIntoView({ block: 'start' }));
   }

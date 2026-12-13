@@ -1,6 +1,6 @@
 {
-  "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine : régler les outils, prendre les origines, programmer en conversationnel et choisir les conditions de coupe.",
-  "introEn": "In my B.Tech GMP, part of my hours are spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine: setting tools, taking work offsets, conversational programming and choosing cutting data.",
+  "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine.",
+  "introEn": "In my B.Tech GMP, part of my hours are spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine.",
   "machines": [
     {
       "id": "haas-umc500",

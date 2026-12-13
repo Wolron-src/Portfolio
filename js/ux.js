@@ -1,7 +1,7 @@
 // Confort de navigation, commun à toutes les pages publiques :
 //  - retour en arrière intelligent : chaque page de l'historique retrouve sa position de lecture ;
-//  - barre de progression de lecture (pages projet) ;
-//  - sommaire latéral des pages projet, avec la section en cours surlignée ;
+//  - barre de progression de lecture (pages projet et Atelier : toute page en .reader) ;
+//  - sommaire latéral de ces pages, avec la section en cours surlignée ;
 //  - aperçu vidéo au survol des cartes projet (chargé seulement au survol) ;
 //  - animations coûteuses mises en pause hors de l'écran ;
 //  - transition courte entre pages (fondu du contenu, image du projet qui glisse vers sa page).

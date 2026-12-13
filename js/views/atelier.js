@@ -1,6 +1,6 @@
 // Page « Atelier » : machines (et leur DCN), savoir-faire au pied de la machine, pièces usinées.
 // Contenu dans data/atelier.json (bilingue via les champs …En).
-import { escapeHtml, t, splitParagraphs, sectionCounter } from '../utils.js';
+import { escapeHtml, t, splitParagraphs } from '../utils.js';
 
 const GLYPH = `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
   <rect x="8" y="8" width="32" height="26" rx="2"/><path d="M14 40h20M24 34v6M16 16h10M16 22h16"/></svg>`;
@@ -19,28 +19,18 @@ export function renderAtelierView(data, lang) {
   const parts = (a.parts || []).filter((p) => p.visible !== false);
   const metro = a.metrology;
   const metroList = (metro && metro.equipment) || [];
-  const num = sectionCounter();
 
   return `
-    <section class="page-header">
-      <div class="container">
-        <p class="page-eyebrow">${en ? 'Machining · Metrology' : 'Usinage · Métrologie'}</p>
-        <h1>${en ? 'Workshop' : 'Atelier'}</h1>
-        <p>${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
-        <nav class="atelier-toc" id="atelier-toc" aria-label="${en ? 'On this page' : 'Sur cette page'}">
-          ${machines.length ? `<a href="#/atelier" data-scroll="atelier-machines" class="tag">${en ? 'Machines' : 'Machines'}</a>` : ''}
-          ${metro && (metro.equipment || []).length ? `<a href="#/atelier" data-scroll="atelier-metrologie" class="tag">${en ? 'Metrology' : 'Métrologie'}</a>` : ''}
-          ${skills.map((s) => `<a href="#/atelier" data-scroll="atelier-${escapeHtml(s.id)}" class="tag">${escapeHtml(s.title)}</a>`).join('')}
-          ${a.level ? `<a href="#/atelier" data-scroll="atelier-niveau" class="tag">${escapeHtml(a.level.title || '')}</a>` : ''}
-          <a href="#/atelier" data-scroll="atelier-pieces" class="tag">${en ? 'Parts produced' : 'Pièces produites'}</a>
-        </nav>
-      </div>
-    </section>
+    <article class="reader has-toc">
+      <aside class="reader-aside" aria-label="${en ? 'Table of contents' : 'Sommaire'}"><nav class="reader-toc" id="reader-toc"></nav></aside>
+      <div class="reader-main">
+      <div class="meta-line">${en ? 'Machining · Metrology' : 'Usinage · Métrologie'}</div>
+      <h1 class="reader-title">${en ? 'Workshop' : 'Atelier'}</h1>
+      <p class="reader-lead">${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
 
     ${machines.length ? `
-    <section class="section" id="atelier-machines">
-      <div class="container">
-        <div class="section-head"><h2>${num()}${en ? 'The machines' : 'Les machines'}</h2></div>
+    <section class="reader-section" id="atelier-machines">
+        <h2>${en ? 'The machines' : 'Les machines'}</h2>
         <div class="grid-3">
           ${machines.map((m) => `
             <article class="machine-card">
@@ -57,13 +47,11 @@ export function renderAtelierView(data, lang) {
               </div>
             </article>`).join('')}
         </div>
-      </div>
     </section>` : ''}
 
     ${metroList.length ? `
-    <section class="section section-band" id="atelier-metrologie">
-      <div class="container">
-        <div class="section-head"><h2>${num()}${escapeHtml(metro.title || '')}</h2></div>
+    <section class="reader-section" id="atelier-metrologie">
+        <h2>${escapeHtml(metro.title || '')}</h2>
         ${metro.intro ? `<p class="atelier-level-intro">${escapeHtml(metro.intro)}</p>` : ''}
         <div class="grid-3">
           ${metro.equipment.map((m) => `
@@ -75,13 +63,11 @@ export function renderAtelierView(data, lang) {
               </div>
             </article>`).join('')}
         </div>
-      </div>
     </section>` : ''}
 
     ${skills.length ? `
-    <section class="section" id="atelier-savoir-faire">
-      <div class="container">
-        <div class="section-head"><h2>${num()}${en ? 'Hands-on skills' : 'Savoir-faire'}</h2></div>
+    <section class="reader-section" id="atelier-savoir-faire">
+        <h2>${en ? 'Hands-on skills' : 'Savoir-faire'}</h2>
         <div class="atelier-skills">
           ${skills.map((s, i) => `
             <article class="atelier-skill" id="atelier-${escapeHtml(s.id)}">
@@ -94,13 +80,11 @@ export function renderAtelierView(data, lang) {
               </div>
             </article>`).join('')}
         </div>
-      </div>
     </section>` : ''}
 
     ${a.level ? `
-    <section class="section section-band" id="atelier-niveau">
-      <div class="container">
-        <div class="section-head"><h2>${num()}${escapeHtml(a.level.title || '')}</h2></div>
+    <section class="reader-section" id="atelier-niveau">
+        <h2>${escapeHtml(a.level.title || '')}</h2>
         ${a.level.intro ? `<p class="atelier-level-intro">${escapeHtml(a.level.intro)}</p>` : ''}
         <div class="grid-2">
           <div class="panel atelier-level atelier-level-can">
@@ -113,12 +97,10 @@ export function renderAtelierView(data, lang) {
           </div>
         </div>
         ${a.level.goal ? `<p class="atelier-goal">${escapeHtml(a.level.goal)}</p>` : ''}
-      </div>
     </section>` : ''}
 
-    <section class="section" id="atelier-pieces">
-      <div class="container">
-        <div class="section-head"><h2>${num()}${en ? 'Parts produced' : 'Pièces produites'}</h2></div>
+    <section class="reader-section" id="atelier-pieces">
+        <h2>${en ? 'Parts produced' : 'Pièces produites'}</h2>
         <p class="atelier-parts-intro">${en
           ? 'Parts I machined myself on machine tools (turning, milling), from the drawing to the finished part. My 3D-printed pieces are a hobby and are shown separately, under <a href="#/creations" class="text-link">Creations</a>.'
           : 'Des pièces que j’ai usinées moi-même sur machines-outils (tournage, fraisage), du plan à la pièce finie. Mes impressions 3D relèvent du loisir et sont présentées à part, dans <a href="#/creations" class="text-link">Créations</a>.'}</p>
@@ -146,27 +128,8 @@ export function renderAtelierView(data, lang) {
             <p>${en ? 'Photos of the parts I have machined, with material, tolerances and operations, will be added here.' : 'Les photos des pièces que j’ai usinées, avec la matière, les tolérances et les opérations réalisées, seront ajoutées ici.'}</p>
           </div>
         </div>`}
-      </div>
     </section>
+      </div>
+    </article>
   `;
-}
-
-// Liens du sommaire : défilement vers la section sans changer de route,
-// et repérage de la section en cours de lecture (classe is-current, mise en forme dans la nouvelle version).
-let spy;
-export function bindAtelier() {
-  const links = [...document.querySelectorAll('#atelier-toc [data-scroll]')];
-  links.forEach((el) => el.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById(el.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
-  spy?.disconnect();
-  if (!('IntersectionObserver' in window) || !links.length) return;
-  const targets = links.map((l) => document.getElementById(l.dataset.scroll)).filter(Boolean);
-  spy = new IntersectionObserver((entries) => {
-    const visible = entries.filter((en) => en.isIntersecting).map((en) => en.target.id);
-    if (!visible.length) return;
-    links.forEach((l) => l.classList.toggle('is-current', l.dataset.scroll === visible[0]));
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  targets.forEach((tg) => spy.observe(tg));
 }
