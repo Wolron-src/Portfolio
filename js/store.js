@@ -2,7 +2,6 @@ import { splitData, loadSplit } from './dataFiles.js';
 import { REPO, getToken, isUnlocked } from './auth.js';
 import { readLiveMaintenance, setLiveMaintenance } from './liveMaintenance.js';
 
-const DRAFT_KEY = 'gj_portfolio_draft_v1';
 const LANG_KEY = 'gj_portfolio_lang_v1';
 
 function utf8ToBase64(str) {
@@ -12,25 +11,15 @@ function utf8ToBase64(str) {
   return btoa(bin);
 }
 
-function arrayBufferToBase64(buffer) {
-  const bytes = new Uint8Array(buffer);
-  let bin = '';
-  for (let i = 0; i < bytes.byteLength; i++) {
-    bin += String.fromCharCode(bytes[i]);
-  }
-  return btoa(bin);
-}
-
 export const store = {
   publishedData: null,
   publishedFiles: new Map(),
   data: null,
-  hasDraft: false,
   lang: localStorage.getItem(LANG_KEY) || 'fr',
   // Vrai seulement si une session admin est ouverte dans cet onglet (jeton GitHub vérifié, voir auth.js).
   get isAdmin() { return isUnlocked(); },
 
-  // Les visiteurs (et le propriétaire hors connexion admin) voient toujours la version publiée, jamais un brouillon local.
+  // Les visiteurs voient toujours la version publiée ; l'admin voit ses modifications pas encore publiées.
   get viewData() { return this.isAdmin || window.__ADMIN_PAGE__ ? this.data : this.publishedData; },
 
   async init() {
@@ -54,19 +43,8 @@ export const store = {
     this.liveMaintenance = live === LATE ? null : live;
     this.applyLiveMaintenance();
 
-    const rawDraft = localStorage.getItem(DRAFT_KEY);
-    if (rawDraft) {
-      try {
-        this.data = JSON.parse(rawDraft);
-        this.hasDraft = true;
-      } catch {
-        this.data = structuredClone(this.publishedData);
-        this.hasDraft = false;
-      }
-    } else {
-      this.data = structuredClone(this.publishedData);
-      this.hasDraft = false;
-    }
+    this.data = structuredClone(this.publishedData);
+    localStorage.removeItem('gj_portfolio_draft_v1'); // ancien brouillon local, abandonné en déc. 2026
 
     if (!localStorage.getItem(LANG_KEY) && this.data?.site?.defaultLang) {
       this.lang = this.data.site.defaultLang;
@@ -88,57 +66,23 @@ export const store = {
     localStorage.setItem(LANG_KEY, this.lang);
   },
 
-  saveDraft(newData) {
-    this.data = structuredClone(newData);
-    this.data.updatedAt = new Date().toISOString();
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(this.data));
-    this.hasDraft = true;
+  // Fichiers de data/ modifiés dans l'admin et pas encore publiés.
+  // La maintenance publiée reste celle du fichier : l'état « en direct » (issue GitHub) n'est jamais commité.
+  pendingFiles() {
+    if (!this.data) return [];
+    const files = splitData({ ...this.data, site: { ...this.data.site, maintenance: this.fileMaintenance } });
+    const changed = [...files].filter(([path, txt]) => path !== 'data/index.json' && this.publishedFiles.get(path) !== txt);
+    const removed = [...this.publishedFiles.keys()].filter((path) => !files.has(path));
+    return [...changed.map(([path, txt]) => ({ path, txt })), ...removed.map((path) => ({ path, removed: true }))];
   },
 
-  discardDraft() {
-    localStorage.removeItem(DRAFT_KEY);
+  discardChanges() {
     this.data = structuredClone(this.publishedData);
-    this.hasDraft = false;
-  },
-
-  importJson(jsonText) {
-    const parsed = JSON.parse(jsonText);
-    if (!parsed || !parsed.site || !Array.isArray(parsed.projects)) {
-      throw new Error('Format JSON invalide : champs "site" et "projects" requis.');
-    }
-    this.saveDraft(parsed);
-  },
-
-  exportJson() {
-    return JSON.stringify(this.data, null, 2);
   },
 
   // Dépôt fixe (voir auth.js) ; le jeton ne vit qu'en mémoire, pendant la session admin.
   getGithubConfig() {
     return { ...REPO, token: getToken() };
-  },
-
-  async testGithubConnection(cfgInput) {
-    const cfg = cfgInput || this.getGithubConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      throw new Error('Renseignez owner, repo et token GitHub.');
-    }
-    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, {
-      headers: {
-        Authorization: `Bearer ${cfg.token}`,
-        Accept: 'application/vnd.github+json'
-      }
-    });
-    if (!res.ok) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody.message || `Erreur GitHub HTTP ${res.status}`);
-    }
-    const repoInfo = await res.json();
-    return {
-      fullName: repoInfo.full_name,
-      defaultBranch: repoInfo.default_branch,
-      permissions: repoInfo.permissions
-    };
   },
 
   async getGithubFileSha(cfg, path) {
@@ -201,23 +145,16 @@ export const store = {
     if (!cfg.owner || !cfg.repo || !cfg.token) {
       throw new Error('Configuration GitHub incomplète (Paramètres GitHub).');
     }
-    const next = splitData(this.data);
-    const changed = [...next].filter(([path, txt]) => this.publishedFiles.get(path) !== txt);
-    const removed = [...this.publishedFiles.keys()].filter((path) => !next.has(path));
-    // index.json en dernier : le site ne référence jamais un fichier pas encore publié.
-    changed.sort((x, y) => (x[0] === 'data/index.json') - (y[0] === 'data/index.json'));
-    for (const [path, txt] of changed) {
-      await this.commitFileToGithub(cfg, path, utf8ToBase64(txt), commitMessage);
-      this.publishedFiles.set(path, txt);
-    }
-    for (const path of removed) {
-      await this.deleteFileOnGithub(cfg, path, commitMessage);
-      this.publishedFiles.delete(path);
+    const pending = this.pendingFiles();
+    if (!pending.length) return 0;
+    for (const f of pending) {
+      if (f.removed) await this.deleteFileOnGithub(cfg, f.path, commitMessage);
+      else await this.commitFileToGithub(cfg, f.path, utf8ToBase64(f.txt), commitMessage);
+      if (f.removed) this.publishedFiles.delete(f.path); else this.publishedFiles.set(f.path, f.txt);
     }
     this.publishedData = structuredClone(this.data);
-    localStorage.removeItem(DRAFT_KEY);
-    this.hasDraft = false;
-    return true;
+    this.applyLiveMaintenance();
+    return pending.length;
   },
 
   // Active ou coupe la maintenance pour les visiteurs, immédiatement et sans aucun commit (issue GitHub).
@@ -226,18 +163,5 @@ export const store = {
     if (!token) throw new Error('Session admin verrouillée.');
     this.liveMaintenance = await setLiveMaintenance(token, fields);
     this.applyLiveMaintenance();
-  },
-
-  async uploadImageToGithub(file) {
-    const cfg = this.getGithubConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      throw new Error('Configurez d’abord votre token GitHub pour téléverser une image sur le dépôt.');
-    }
-    const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-    const targetPath = `assets/uploads/${safeName}`;
-    const buffer = await file.arrayBuffer();
-    const base64 = arrayBufferToBase64(buffer);
-    await this.commitFileToGithub(cfg, targetPath, base64, `Ajout média ${safeName}`);
-    return targetPath;
   }
 };

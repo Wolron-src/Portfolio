@@ -1,5 +1,5 @@
 import { store } from '../store.js';
-import { escapeHtml, showToast } from '../utils.js';
+import { escapeHtml } from '../utils.js';
 
 let selectedNodeKey = null;
 
@@ -123,7 +123,7 @@ export function renderAdminGraph(data) {
     <div class="obsidian-shell">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <strong style="font-size:1.05rem;">Graphe interne des interconnexions (mode Obsidian)</strong>
+          <strong style="font-size:1.05rem;">Graphe des liaisons</strong>
           <div style="font-size:0.84rem;color:#A1A1AA;">
             Cliquez sur un nœud pour inspecter ses liens. Sélectionnez un projet pour ajouter ou retirer des liaisons.
           </div>
@@ -176,7 +176,7 @@ export function renderAdminGraph(data) {
         <div style="background:#18191D;border:1px solid #2C2D35;border-radius:6px;padding:16px;display:grid;gap:12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <strong>Liaisons du projet : ${escapeHtml(selectedProj.title)}</strong>
-            <span style="font-size:0.8rem;color:#A1A1AA;">Les modifications s'enregistrent immédiatement en brouillon</span>
+            <span style="font-size:0.8rem;color:#A1A1AA;">Rien n'est en ligne avant « Publier »</span>
           </div>
 
           <div style="display:grid;gap:10px;">
@@ -257,7 +257,7 @@ export function bindAdminGraphEvents(rerender) {
       const kind = btn.dataset.toggleLink;
       const sourceId = btn.dataset.sourceId;
       const targetId = btn.dataset.targetId;
-      const next = structuredClone(store.data);
+      const next = store.data;
       const proj = next.projects.find((p) => p.id === sourceId);
       if (!proj) return;
 
@@ -280,9 +280,56 @@ export function bindAdminGraphEvents(rerender) {
         proj.tags = toggleInArray(proj.tags, targetId);
       }
 
-      store.saveDraft(next);
-      showToast('Liaison mise à jour.', 'success');
       rerender();
     });
   });
+}
+
+// Contrôles automatiques des liaisons : ce qui casse un lien (problèmes) et ce qui mérite un coup d'œil (remarques).
+export function linkIssues(data) {
+  const projects = data.projects || [];
+  const edu = data.education || [];
+  const exp = data.experiences || [];
+  const skills = (data.profile?.skills || []).map((s) => s.name);
+  const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  const problems = [];
+  const notes = [];
+  const unknown = (where, ids, known, what) => (ids || []).forEach((id) => { if (!known.has(id)) problems.push(`${where} : ${what} « ${id} » introuvable`); });
+  const projectIds = new Set(Object.keys(byId));
+  const ctx = [...edu.map((e) => ({ e, field: 'relatedEducationIds', what: 'Formation', the: 'la formation' })), ...exp.map((e) => ({ e, field: 'relatedExperienceIds', what: 'Expérience', the: "l'expérience" }))];
+
+  projects.forEach((p) => {
+    unknown(p.title, p.relatedProjectIds, projectIds, 'projet lié');
+    unknown(p.title, p.relatedEducationIds, new Set(edu.map((e) => e.id)), 'formation liée');
+    unknown(p.title, p.relatedExperienceIds, new Set(exp.map((e) => e.id)), 'expérience liée');
+    (p.tags || []).filter((t) => !skills.includes(t)).forEach((t) => notes.push(`${p.title} : l'étiquette « ${t} » n'est pas une compétence du Parcours`));
+    if (p.visible !== false && !(p.tags || []).some((t) => skills.includes(t))) notes.push(`${p.title} : aucune compétence liée`);
+  });
+  ctx.forEach(({ e, field, what, the }) => {
+    unknown(`${what} ${e.title}`, e.relatedProjectIds, projectIds, 'projet lié');
+    (e.relatedProjectIds || []).filter((id) => byId[id] && !(byId[id][field] || []).includes(e.id))
+      .forEach((id) => problems.push(`${what} ${e.title} cite ${byId[id].title}, qui ne la cite pas en retour`));
+    projects.filter((p) => (p[field] || []).includes(e.id) && !(e.relatedProjectIds || []).includes(p.id))
+      .forEach((p) => problems.push(`${p.title} cite ${the} ${e.title}, qui ne le cite pas en retour`));
+  });
+  const site = data.site || {};
+  unknown('Accueil (projets mis en avant)', site.featuredIds, projectIds, 'projet');
+  (site.featuredIds || []).filter((id) => byId[id]?.visible === false).forEach((id) => problems.push(`Accueil : le projet mis en avant ${byId[id].title} est masqué`));
+  if (site.nowLink?.startsWith('#/projets/') && !projects.some((p) => p.slug === decodeURIComponent(site.nowLink.slice(10)))) problems.push(`Accueil : le lien « En ce moment » vise un projet introuvable`);
+  const used = new Set(projects.flatMap((p) => p.tags || []));
+  const unused = skills.filter((s) => !used.has(s));
+  return { problems, notes, unused };
+}
+
+export function renderLinkChecks(data) {
+  const { problems, notes, unused } = linkIssues(data);
+  const list = (items) => `<ul class="clean-list" style="font-size:0.9rem;display:grid;gap:4px;">${items.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+  return `
+    <div class="panel" style="display:grid;gap:12px;margin-bottom:20px;">
+      <h2 style="margin:0;font-size:1.2rem;">Contrôles</h2>
+      ${problems.length ? `<div><strong>${problems.length} problème${problems.length > 1 ? 's' : ''}</strong>${list(problems)}</div>` : '<div>Aucun lien cassé ni liaison à sens unique.</div>'}
+      ${notes.length ? `<details><summary>${notes.length} remarque${notes.length > 1 ? 's' : ''}</summary>${list(notes)}</details>` : ''}
+      ${unused.length ? `<details><summary>${unused.length} compétence${unused.length > 1 ? 's' : ''} liée${unused.length > 1 ? 's' : ''} à aucun projet</summary><p style="margin:8px 0 0;font-size:0.9rem;color:var(--ink-secondary);">${escapeHtml(unused.join(', '))}</p></details>` : ''}
+    </div>
+  `;
 }

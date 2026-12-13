@@ -81,9 +81,7 @@
   "relatedEducationIds": [
     "edu-but-gmp"
   ],
-  "relatedExperienceIds": [
-    "exp-bony"
-  ],
+  "relatedExperienceIds": [],
   "titleEn": "TopSolid CAM: CNC turning and milling",
   "categoryEn": "Machining & CAM",
   "statusEn": "Academic"

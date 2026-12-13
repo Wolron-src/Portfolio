@@ -3,7 +3,7 @@
 Site portfolio statique et bilingue (FR / EN), administrable sans serveur, hébergé gratuitement.
 
 - **Site public** : Accueil, Projets (et une page par projet), Bureaux d'études, Atelier, Parcours, Créations, Contact.
-- **Administration** : page séparée `/admin/`, pour modifier le contenu et le publier sur GitHub.
+- **Administration** : page séparée `/admin/`, pour contrôler les liaisons, choisir les projets de l'accueil et mettre le site en maintenance.
 
 Pour les assistants IA et le détail technique (structure, format des données, conventions) : voir [CLAUDE.md](CLAUDE.md).
 
@@ -35,26 +35,15 @@ Après une modification du contenu, `node tools/check-data.mjs` signale les erre
 | `data/atelier.json`, `data/creations.json`, `data/contact.json` | Ces pages |
 | `data/site.json` | Réglages globaux : nom, thème, glossaire, maintenance |
 
-L'administration modifie ces fichiers ; à la publication, elle ne republie que ceux qui ont changé.
+Le contenu se modifie dans ces fichiers. L'administration ne touche qu'aux liaisons, à l'accueil (projets mis en avant, « En ce moment ») et, sans commit, à la maintenance.
 
 ---
 
 ## Hébergement
 
-### Cloudflare Pages (recommandé)
+GitHub Pages : **Settings → Pages → Build and deployment → Deploy from a branch**, branche `main`, dossier `/ (root)`. Le site est en ligne en une minute environ après chaque modification poussée, sur `https://wolron-src.github.io/Portfolio/`.
 
-Le dépôt GitHub reste la source : Cloudflare publie le site à chaque modification poussée sur `main`.
-
-1. Crée un compte gratuit sur cloudflare.com, puis **Workers & Pages → Create → Pages → Connect to Git** et choisis le dépôt.
-2. Réglages de build : preset *None*, commande de build vide, dossier de sortie `/` (racine).
-3. Le site est publié sur `https://<nom-du-projet>.pages.dev`.
-4. Le fichier `_headers` active les en-têtes de sécurité (CSP, anti-iframe). `robots.txt` et `noindex` écartent la page admin des moteurs de recherche.
-
-Chaque fichier doit faire moins de 25 Mo sur Cloudflare Pages : compresse les vidéos et les modèles 3D.
-
-### GitHub Pages (alternative)
-
-**Settings → Pages → Build and deployment → Deploy from a branch**, branche `main`, dossier `/ (root)`. Le site est en ligne en une minute environ sur `https://<pseudo>.github.io/<dépôt>/`.
+Le fichier `_headers` (en-têtes de sécurité) ne sert que sur Cloudflare Pages ; GitHub Pages l'ignore. La page admin garde sa propre politique de sécurité dans `admin/index.html`.
 
 ---
 
@@ -77,25 +66,14 @@ Jeton perdu, appareil perdu ou doute : **révoque le jeton sur GitHub**, il devi
 3. **Repository permissions** : **Contents** et **Issues** en **Read and write**, rien d'autre. *Issues* sert au mode maintenance en direct : le bouton de l'admin ouvre ou ferme l'issue `site-maintenance` du dépôt, sans aucun commit (voir `js/liveMaintenance.js`).
 4. Génère le jeton (`github_pat_...`) : il ne s'affiche qu'une fois.
 5. Ouvre `/admin/`, colle le jeton, choisis une phrase secrète (12 caractères minimum) pour le mémoriser chiffré sur cet appareil. Les fois suivantes, la phrase secrète suffit.
-6. À chaque modification, clique sur **Publier sur GitHub** : les fichiers de `data/` modifiés (et les fichiers téléversés dans `assets/uploads/`) sont commités, puis le site se met à jour.
-
-### Protéger la page avec Cloudflare Access (facultatif)
-
-1. Dashboard Cloudflare → **Zero Trust** → **Access** → **Applications** → **Add an application → Self-hosted**.
-2. Domaine : ton `*.pages.dev`, chemin : `admin`.
-3. Politique : *Allow*, règle *Emails* = ton adresse. Cloudflare envoie un code à usage unique à chaque connexion.
-4. Vérifie dans une fenêtre privée que `/admin/` demande bien le code et que le reste du site reste public.
-
-Les fichiers du site (dont le code de l'admin) restent publics : seule la page est verrouillée. La publication reste protégée par le jeton GitHub.
+6. Les modifications de l'admin restent dans l'onglet jusqu'à **Publier** : seuls les fichiers de `data/` modifiés sont commités, puis le site se met à jour. Rien n'est gardé dans le navigateur : fermer l'onglet ou se déconnecter abandonne ce qui n'est pas publié.
 
 ### Ce que permet l'admin
 
-- Accueil (dont les 3 projets mis en avant), projets, bureaux d'études, parcours et compétences : ajout, modification, réorganisation, masquage, suppression. L'Atelier, les Créations et le Contact se modifient directement dans leur fichier `data/`.
-- Graphe des liens entre projets, formations et expériences ; export / import JSON.
-- Blocs des pages projet : texte, image, galerie, vidéo, modèle 3D, sous-projet, liste, texte + fenêtre de code, démos interactives.
-- Traduction FR → EN à la saisie (bouton *Traduire*), avec un glossaire technique imposé. Le résultat est enregistré tel quel : le visiteur reçoit un texte fixe.
-- Apparence : palettes de couleurs (fond, texte, accent), le mode sombre en est déduit.
-- Mode maintenance immédiat, sans commit.
+- **Liaisons** : graphe des projets, formations, expériences et compétences ; un clic sur un projet ajoute ou retire ses liaisons (formation et expérience sont mises à jour des deux côtés). Les contrôles signalent les liens cassés, les liaisons à sens unique, les projets sans compétence et les compétences liées à aucun projet.
+- **Accueil** : les 3 projets mis en avant et le bandeau « En ce moment » (français et anglais obligatoires, lien vers une page du site).
+- **Maintenance** : mise en maintenance immédiate, sans commit.
+- **Accès** : verrouiller, changer la phrase secrète, oublier l'appareil.
 
 ---
 

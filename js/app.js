@@ -143,12 +143,6 @@ function updateChrome(data, lang, routeName) {
         <span><strong>Mode maintenance actif</strong> : aperçu administrateur</span>
         <a href="${adminHref}" class="btn btn-secondary btn-sm">Ouvrir Admin</a>
       `;
-    } else if (store.hasDraft && store.isAdmin) {
-      banner.classList.remove('hidden');
-      banner.innerHTML = `
-        <span><strong>Brouillon local actif</strong> : non encore publié sur GitHub</span>
-        <a href="${adminHref}" class="btn btn-secondary btn-sm">Publier</a>
-      `;
     } else {
       banner.classList.add('hidden');
       banner.innerHTML = '';

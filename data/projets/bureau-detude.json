@@ -40,9 +40,7 @@
   "relatedEducationIds": [
     "edu-but-gmp"
   ],
-  "relatedExperienceIds": [
-    "exp-bony"
-  ],
+  "relatedExperienceIds": [],
   "titleEn": "Engineering design projects: CAD design packages",
   "statusEn": "Completed",
   "categoryEn": "Engineering design / CAD"

@@ -777,28 +777,7 @@ a.software-link:hover { border-color: var(--accent); }
   color: var(--ink-secondary);
 }
 
-.admin-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.block-editor-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  display: grid;
-  gap: 10px;
-}
-
-/* Internal Obsidian Graph (Dark Mode inside Admin only) */
+/* Graphe des liaisons (admin) */
 .obsidian-shell {
   background: #111215;
   color: #E4E4E7;
@@ -1003,12 +982,6 @@ a.software-link:hover { border-color: var(--accent); }
 .soft-card h3 { margin: 0 0 4px; font-size: 1.02rem; }
 .soft-card p { margin: 0; color: var(--ink-secondary); font-size: 0.93rem; }
 
-/* ---- Admin : palettes ---- */
-.palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-.palette-card { text-align: left; cursor: pointer; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px; font: inherit; color: var(--ink); }
-.palette-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-.palette-swatches { display: flex; height: 34px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 8px; border: 1px solid var(--border); }
-.palette-swatches span { flex: 1; }
 .tr-btn { margin-top: 6px; }
 .tr-status { font-size: 0.78rem; color: var(--ink-muted); margin-left: 8px; }
 

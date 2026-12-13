@@ -7,16 +7,6 @@ export function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
-export function slugify(text = '') {
-  return String(text)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'projet';
-}
-
 export function t(lang, fr, en) {
   if (lang === 'en' && en && String(en).trim()) return en;
   return fr || en || '';
