@@ -76,7 +76,7 @@ export function renderHomeView(data, lang) {
                       </div>
                       <div>
                         <a href="#/projets/${encodeURIComponent(p.slug)}" class="text-link">
-                          ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'}
+                          ${lang === 'en' ? 'View project' : 'Consulter le dossier'}
                         </a>
                       </div>
                     </div>

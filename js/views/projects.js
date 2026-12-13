@@ -22,11 +22,11 @@ export function renderProjectsView(data, lang, query = {}) {
   return `
     <section class="page-header">
       <div class="container">
-        <p class="page-eyebrow">${lang === 'en' ? 'Technical dossiers' : 'Dossiers techniques'}</p>
+        <p class="page-eyebrow">${lang === 'en' ? 'Technical projects' : 'Dossiers techniques'}</p>
         <h1>${lang === 'en' ? 'Projects' : 'Projets'}</h1>
         <p>
           ${lang === 'en'
-            ? 'Academic engineering dossiers, CNC machining, robotics simulations, and personal mechatronics builds.'
+            ? 'Academic engineering projects (CAD, CAM, robotics) and personal builds in additive manufacturing and mechatronics.'
             : 'Dossiers techniques académiques (CAO, FAO, robotique) et réalisations personnelles en fabrication additive et mécatronique.'}
         </p>
       </div>
@@ -88,7 +88,7 @@ export function renderProjectsView(data, lang, query = {}) {
                   </div>
                   <div style="margin-top:auto;padding-top:8px;">
                     <a href="#/projets/${encodeURIComponent(project.slug)}" class="text-link">
-                      ${lang === 'en' ? 'Read dossier' : 'Consulter le dossier'} <span class="chev" aria-hidden="true"></span>
+                      ${lang === 'en' ? 'View project' : 'Consulter le dossier'} <span class="chev" aria-hidden="true"></span>
                     </a>
                   </div>
                 </div>
