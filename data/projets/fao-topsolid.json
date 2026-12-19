@@ -8,7 +8,8 @@
   "featured": true,
   "visible": true,
   "coverImage": "assets/projects/fao-topsolid/cover.jpg",
-  "coverCaption": "",
+  "coverCaption": "Image d'illustration : TopSolid",
+  "coverCaptionEn": "Illustrative image: TopSolid",
   "summaryFr": "Programmation FAO sous TopSolid sur tours et fraiseuses à commande numérique (Siemens, Fagor, Haas), dont un travail notable sur tour à broche motorisée (axes X, Z et C).",
   "summaryEn": "CAM programming in TopSolid for CNC lathes and mills (Siemens, Fagor, Haas), including a notable project on a live-tooling lathe (X, Z and C axes).",
   "tags": [

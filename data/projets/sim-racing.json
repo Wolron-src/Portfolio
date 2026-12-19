@@ -8,7 +8,8 @@
   "featured": false,
   "visible": true,
   "coverImage": "assets/projects/sim-racing/cover.jpg",
-  "coverCaption": "",
+  "coverCaption": "Image d'illustration : Sim-Lab",
+  "coverCaptionEn": "Illustrative image: Sim-Lab",
   "summaryFr": "Un projet qui évolue avec moi : d'abord un convertisseur GIMX (Raspberry Pi, Pro Micro, adaptateur UART) pour utiliser mon volant sur console, puis la conception d'un levier de vitesse dédié.",
   "summaryEn": "A project that grows with me: first a GIMX adapter (Raspberry Pi, Pro Micro, UART converter) to use my wheel on a console, then the design of a dedicated gear shifter.",
   "tags": [
