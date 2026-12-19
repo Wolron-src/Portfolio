@@ -213,16 +213,18 @@
       "id": "conversationnel",
       "title": "Programmation conversationnelle au pied de la machine",
       "titleEn": "Conversational programming at the machine",
-      "body": "Sur le tour Transmab 250 et la fraiseuse Diam 300, je programme directement à la commande numérique, sans passer par un logiciel de FAO : on choisit un cycle (dressage, chariotage, gorge, filetage…), on renseigne les cotes et les conditions de coupe dans des écrans guidés, et la commande génère les trajectoires.\n\nC'est la méthode idéale pour des pièces simples ou unitaires : rapide à mettre en place, et la simulation graphique permet de vérifier le programme avant d'usiner.",
-      "bodyEn": "On the Transmab 250 lathe and the Diam 300 mill, I program directly on the CNC control, without CAM software: you pick a cycle (facing, turning, grooving, threading…), fill in the dimensions and cutting data in guided screens, and the control generates the toolpaths.\n\nIt is the ideal method for simple or one-off parts: quick to set up, and the graphic simulation lets me check the program before cutting.",
+      "body": "Sur le tour Transmab 250 et la fraiseuse Diam 300, je programme directement à la commande numérique, sans passer par un logiciel de FAO : on choisit un cycle (dressage, chariotage, gorge ou filetage en tournage ; surfaçage, poche, contournage ou perçage en fraisage), on renseigne les cotes et les conditions de coupe dans des écrans guidés, et la commande génère les trajectoires.\n\nC'est la méthode idéale pour des pièces simples ou unitaires : rapide à mettre en place, et la simulation graphique permet de vérifier le programme avant d'usiner.",
+      "bodyEn": "On the Transmab 250 lathe and the Diam 300 mill, I program directly on the CNC control, without CAM software: you pick a cycle (facing, turning, grooving or threading on the lathe; face milling, pocketing, contouring or drilling on the mill), fill in the dimensions and cutting data in guided screens, and the control generates the toolpaths.\n\nIt is the ideal method for simple or one-off parts: quick to set up, and the graphic simulation lets me check the program before cutting.",
       "items": [
-        "Cycles de dressage, de chariotage, de gorge et de filetage",
+        "Tournage : cycles de dressage, de chariotage, de gorge et de filetage",
+        "Fraisage : cycles de surfaçage, de poche, de contournage et de perçage",
         "Saisie des cotes et des conditions de coupe dans les écrans de la commande",
         "Simulation graphique avant usinage",
         "Choix entre conversationnel et FAO selon la pièce"
       ],
       "itemsEn": [
-        "Facing, turning, grooving and threading cycles",
+        "Turning: facing, turning, grooving and threading cycles",
+        "Milling: face milling, pocketing, contouring and drilling cycles",
         "Entering dimensions and cutting data in the control's screens",
         "Graphic simulation before cutting",
         "Choosing between conversational programming and CAM depending on the part"
