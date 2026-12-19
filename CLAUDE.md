@@ -58,7 +58,7 @@ Conventions :
 - **Blocs d'une page projet** (`blocks[]`, champ `type`) : `text`, `figure`, `video`, `gallery`, `checklist`, `model3d`, `subproject`, `code`, `fao-demo`, `stewart-demo`. Rendu dans `renderBlock()` de `js/views/projectDetail.js`.
 - Paragraphes : texte séparé par une ligne vide (`splitParagraphs`).
 - **Compétences** (`profile.skills` de `parcours.json`) : une compétence peut avoir `logo` (fichier dans `assets/logos/logiciels/`) et `url` (site officiel). Dès qu'une compétence d'une catégorie en a un, la catégorie s'affiche en liste (une ligne par élément, logo si la catégorie en a, lien vers le site) au lieu d'étiquettes. Un nom de catégorie nouveau doit être ajouté à `CATEGORY_EN` (`utils.js`). Les catégories `Logiciels` et `Savoir-faire` occupent 2 colonnes sur 3 (`.skill-group-wide`), `Commandes numériques` renvoie vers les machines de l'Atelier.
-- **Machines de l'Atelier** (`machines[]` de `atelier.json`) : champ facultatif `url` (site du fabricant), affiché en bas de la carte.
+- **Machines de l'Atelier** (`machines[]` de `atelier.json`) : champ facultatif `url` (site du fabricant), affiché en bas de la carte. `count` (« × 4 ») indique le nombre d'exemplaires. `family: "tour"` range la machine dans « Les tours » ; sans ce champ, elle va dans « Les fraiseuses ». `more[]` (`image`, `caption`, `captionEn`) ajoute d'autres photos en vignettes sous la principale. Les coins tôlerie / fonderie / soudure (`forming`) et la métrologie (`metrology`) partagent le même format : `title`, `intro`, `equipment[]`. Photos dans `assets/atelier/` : 1600 px maximum, **sans métadonnées** (celles du téléphone contiennent la position GPS) ; les originaux restent dans `assets/ateliers/`, ignoré par git.
 
 ## Recettes
 

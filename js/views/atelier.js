@@ -11,14 +11,34 @@ const METRO_GLYPH = `<svg viewBox="0 0 48 48" width="44" height="44" fill="none"
 // Pictogramme affiché tant que la photo n'est pas déposée (masqué en CSS dès qu'une image le précède).
 const glyph = (svg) => `<span class="media-fallback">${svg}</span>`;
 
+// Photo principale d'une carte ; les autres (« more ») en vignettes dessous, comme dans Créations.
+const photo = (src, label) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}" loading="lazy" data-lightbox-src="${escapeHtml(src)}" data-lightbox-caption="${escapeHtml(label)}" onerror="this.remove()" />`;
+const photos = (m, svg) => `<div class="machine-media">${m.image ? photo(m.image, m.name) : ''}${glyph(svg)}</div>
+              ${(m.more || []).length ? `<div class="art-more">${m.more.map((x) => photo(x.image, [m.name, x.caption].filter(Boolean).join(', '))).join('')}</div>` : ''}`;
+
+// Section de cartes simples (tôlerie, métrologie) : { title, intro, equipment[] }.
+const equipmentSection = (id, group, svg) => (group?.equipment?.length ? `
+    <section class="reader-section" id="${id}">
+        <h2>${escapeHtml(group.title || '')}</h2>
+        ${group.intro ? `<p class="atelier-level-intro">${escapeHtml(group.intro)}</p>` : ''}
+        <div class="grid-3">
+          ${group.equipment.map((m) => `
+            <article class="machine-card">
+              ${photos(m, svg)}
+              <div class="machine-body">
+                <h3>${escapeHtml(m.name)}${m.count ? ` <span class="machine-count">${escapeHtml(m.count)}</span>` : ''}</h3>
+                ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
+              </div>
+            </article>`).join('')}
+        </div>
+    </section>` : '');
+
 export function renderAtelierView(data, lang) {
   const en = lang === 'en';
   const a = data.atelier || {};
   const machines = (a.machines || []).filter((m) => m.visible !== false);
   const skills = (a.skills || []).filter((s) => s.visible !== false);
   const parts = (a.parts || []).filter((p) => p.visible !== false);
-  const metro = a.metrology;
-  const metroList = (metro && metro.equipment) || [];
 
   return `
     <article class="reader has-toc">
@@ -28,16 +48,19 @@ export function renderAtelierView(data, lang) {
       <h1 class="reader-title">${en ? 'Workshop' : 'Atelier'}</h1>
       <p class="reader-lead">${escapeHtml(t(lang, a.introFr, a.introEn))}</p>
 
-    ${machines.length ? `
-    <section class="reader-section" id="atelier-machines">
-        <h2>${en ? 'The machines' : 'Les machines'}</h2>
+    ${[
+      ['atelier-machines', en ? 'Milling machines' : 'Les fraiseuses', machines.filter((m) => m.family !== 'tour')],
+      ['atelier-tours', en ? 'Lathes' : 'Les tours', machines.filter((m) => m.family === 'tour')]
+    ].map(([id, title, list]) => (list.length ? `
+    <section class="reader-section" id="${id}">
+        <h2>${title}</h2>
         <div class="grid-3">
-          ${machines.map((m) => `
+          ${list.map((m) => `
             <article class="machine-card">
-              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" onerror="this.remove()" />` : ''}${glyph(GLYPH)}</div>
+              ${photos(m, GLYPH)}
               <div class="machine-body">
                 ${m.type ? `<div class="meta-line">${escapeHtml(m.type)}</div>` : ''}
-                <h3>${escapeHtml(m.name)}</h3>
+                <h3>${escapeHtml(m.name)}${m.count ? ` <span class="machine-count">${escapeHtml(m.count)}</span>` : ''}</h3>
                 <dl class="machine-specs">
                   ${m.dcn ? `<div><dt>${en ? 'CNC control' : 'DCN'}</dt><dd>${escapeHtml(m.dcn)}</dd></div>` : ''}
                   ${m.axes ? `<div><dt>${en ? 'Axes' : 'Axes'}</dt><dd>${escapeHtml(m.axes)}</dd></div>` : ''}
@@ -47,23 +70,11 @@ export function renderAtelierView(data, lang) {
               </div>
             </article>`).join('')}
         </div>
-    </section>` : ''}
+    </section>` : '')).join('')}
 
-    ${metroList.length ? `
-    <section class="reader-section" id="atelier-metrologie">
-        <h2>${escapeHtml(metro.title || '')}</h2>
-        ${metro.intro ? `<p class="atelier-level-intro">${escapeHtml(metro.intro)}</p>` : ''}
-        <div class="grid-3">
-          ${metro.equipment.map((m) => `
-            <article class="machine-card">
-              <div class="machine-media">${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" data-lightbox-src="${escapeHtml(m.image)}" data-lightbox-caption="${escapeHtml(m.name)}" onerror="this.remove()" />` : ''}${glyph(METRO_GLYPH)}</div>
-              <div class="machine-body">
-                <h3>${escapeHtml(m.name)}${m.count ? ` <span class="machine-count">${escapeHtml(m.count)}</span>` : ''}</h3>
-                ${m.description ? `<p>${escapeHtml(m.description)}</p>` : ''}
-              </div>
-            </article>`).join('')}
-        </div>
-    </section>` : ''}
+    ${equipmentSection('atelier-tolerie', a.forming, GLYPH)}
+
+    ${equipmentSection('atelier-metrologie', a.metrology, METRO_GLYPH)}
 
     ${skills.length ? `
     <section class="reader-section" id="atelier-savoir-faire">
@@ -108,7 +119,7 @@ export function renderAtelierView(data, lang) {
         <div class="grid-3">
           ${parts.map((p) => `
             <article class="machine-card">
-              <div class="machine-media">${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" data-lightbox-src="${escapeHtml(p.image)}" data-lightbox-caption="${escapeHtml(p.name)}" onerror="this.remove()" />` : ''}${glyph(GLYPH)}</div>
+              ${photos(p, GLYPH)}
               <div class="machine-body">
                 ${p.machine ? `<div class="meta-line">${escapeHtml(p.machine)}</div>` : ''}
                 <h3>${escapeHtml(p.name)}</h3>

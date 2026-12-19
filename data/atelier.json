@@ -1,6 +1,6 @@
 {
-  "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines sur lesquelles je travaille à l'IUT, et ce que je sais faire au pied de la machine.",
-  "introEn": "In my BUT GMP, part of my hours is spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines I work on at the IUT, and what I can do at the machine.",
+  "introFr": "En BUT GMP, une partie de mes heures se passe en atelier : réglage des machines, usinage et contrôle des pièces. Cette page présente les machines de l'atelier de l'IUT, et ce que je sais faire au pied de la machine.",
+  "introEn": "In my BUT GMP, part of my hours is spent in the workshop: setting up machines, machining and inspecting parts. This page presents the machines in the IUT workshop, and what I can do at the machine.",
   "machines": [
     {
       "id": "haas-umc500",
@@ -13,55 +13,159 @@
       "description": "Usinage de pièces complexes en une seule prise grâce aux deux axes rotatifs de la table.",
       "descriptionEn": "Machining complex parts in a single setup thanks to the table's two rotary axes.",
       "image": "assets/atelier/haas-umc500.jpg",
-      "url": "https://www.haascnc.com/machines/vertical-mills/universal-machines/models/umc-500.html"
+      "url": "https://www.haascnc.com/machines/vertical-mills/universal-machines/models/umc-500.html",
+      "more": [
+        {
+          "image": "assets/atelier/haas-umc500-2.jpg",
+          "caption": "Vue rapprochée",
+          "captionEn": "Closer view"
+        },
+        {
+          "image": "assets/atelier/haas-umc500-3.jpg",
+          "caption": "Broche et table à tourillon",
+          "captionEn": "Spindle and trunnion table"
+        },
+        {
+          "image": "assets/atelier/haas-umc500-4.jpg",
+          "caption": "Commande numérique",
+          "captionEn": "CNC control"
+        }
+      ]
     },
     {
-      "id": "haas-3axes",
-      "name": "Fraiseuse Haas 3 axes",
-      "nameEn": "Haas 3-axis mill",
+      "id": "haas-vf1",
+      "name": "Haas VF-1",
       "type": "Centre d'usinage vertical",
       "typeEn": "Vertical machining centre",
       "dcn": "Haas NGC",
       "axes": "X · Y · Z",
       "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
       "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
-      "image": "assets/atelier/haas-3axes.jpg",
+      "image": "assets/atelier/haas-vf1.jpg",
       "url": "https://www.haascnc.com/machines/vertical-mills.html"
     },
     {
-      "id": "somab",
-      "name": "Tour Somab",
-      "nameEn": "Somab lathe",
+      "id": "haas-minimill",
+      "name": "Haas Mini Mill",
+      "type": "Centre d'usinage vertical",
+      "typeEn": "Vertical machining centre",
+      "dcn": "Haas NGC",
+      "axes": "X · Y · Z",
+      "description": "Fraisage 3 axes de petites pièces sur une machine compacte.",
+      "descriptionEn": "3-axis milling of small parts on a compact machine.",
+      "image": "assets/atelier/haas-minimill.jpg",
+      "url": "https://www.haascnc.com/machines/vertical-mills.html"
+    },
+    {
+      "id": "haas-minimill-2b",
+      "name": "Haas Mini Mill 2B",
+      "type": "Centre d'usinage vertical",
+      "typeEn": "Vertical machining centre",
+      "dcn": "Haas NGC",
+      "axes": "X · Y · Z",
+      "description": "Fraisage 3 axes de petites pièces sur une machine compacte.",
+      "descriptionEn": "3-axis milling of small parts on a compact machine.",
+      "image": "assets/atelier/haas-minimill-2b.jpg",
+      "url": "https://www.haascnc.com/machines/vertical-mills.html"
+    },
+    {
+      "id": "haas-st10",
+      "family": "tour",
+      "name": "Haas ST-10",
+      "type": "Tour à commande numérique",
+      "typeEn": "CNC lathe",
+      "dcn": "Haas NGC",
+      "axes": "X · Z",
+      "description": "Tournage de pièces de révolution.",
+      "descriptionEn": "Turning of rotational parts.",
+      "image": "assets/atelier/haas-st10.jpg",
+      "url": "https://www.haascnc.com/machines/lathes.html"
+    },
+    {
+      "id": "transmab250",
+      "family": "tour",
+      "name": "Somab Transmab 250",
+      "count": "× 4",
       "type": "Tour à commande numérique",
       "typeEn": "CNC lathe",
       "dcn": "Fagor",
       "axes": "X · Z",
       "description": "Tournage de pièces de révolution, programmé en conversationnel au pied de la machine.",
       "descriptionEn": "Turning of rotational parts, programmed conversationally at the machine.",
-      "image": "assets/atelier/somab.jpg",
+      "image": "assets/atelier/transmab250.jpg",
       "url": "https://www.somab.fr/"
     },
     {
       "id": "diam300",
-      "name": "Diam 300",
-      "type": "Tour à commande numérique",
-      "typeEn": "CNC lathe",
+      "name": "Somab Diam 300",
+      "type": "Fraiseuse à commande numérique",
+      "typeEn": "CNC milling machine",
       "dcn": "Fagor",
-      "axes": "X · Z",
-      "description": "Tournage, programmé en conversationnel au pied de la machine.",
-      "descriptionEn": "Turning, programmed conversationally at the machine.",
-      "image": "assets/atelier/diam300.jpg"
+      "axes": "X · Y · Z",
+      "description": "Fraisage, programmé en conversationnel au pied de la machine.",
+      "descriptionEn": "Milling, programmed conversationally at the machine.",
+      "image": "assets/atelier/diam300.jpg",
+      "url": "https://www.somab.fr/"
     },
     {
-      "id": "jade500",
-      "name": "Jade 500",
-      "type": "",
-      "dcn": "",
-      "axes": "",
-      "description": "",
-      "image": "assets/atelier/jade500.jpg"
+      "id": "diam400",
+      "name": "Somab Diam 400",
+      "type": "Fraiseuse à commande numérique",
+      "typeEn": "CNC milling machine",
+      "dcn": "Fagor",
+      "axes": "X · Y · Z",
+      "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
+      "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
+      "image": "assets/atelier/diam400.jpg",
+      "url": "https://www.somab.fr/"
+    },
+    {
+      "id": "cincinnati",
+      "name": "Cincinnati",
+      "type": "Centre d'usinage vertical",
+      "typeEn": "Vertical machining centre",
+      "dcn": "Num",
+      "axes": "X · Y · Z",
+      "description": "Fraisage, perçage et taraudage de pièces prismatiques.",
+      "descriptionEn": "Milling, drilling and tapping of prismatic parts.",
+      "image": "assets/atelier/cincinnati.jpg"
     }
   ],
+  "forming": {
+    "title": "Tôlerie, fonderie et soudure",
+    "titleEn": "Sheet metal, foundry and welding",
+    "intro": "Tout ne s'obtient pas par enlèvement de matière. Cisaillage, poinçonnage, pliage : l'atelier couvre aussi le travail de la tôle, complété par un espace fonderie et soudure.",
+    "introEn": "Not every part is made by removing material. Shearing, punching, bending: the workshop also covers sheet metal work, alongside a foundry and welding area.",
+    "equipment": [
+      {
+        "id": "cisailleuse",
+        "name": "Cisailleuse Bombled 2008",
+        "nameEn": "Bombled 2008 shear",
+        "count": "",
+        "description": "Coupe droite de la tôle entre deux lames, pour mettre les flans aux dimensions.",
+        "descriptionEn": "Straight cutting of sheet metal between two blades, to bring blanks to size.",
+        "image": "assets/atelier/cisailleuse-bombled.jpg"
+      },
+      {
+        "id": "poinconneuse",
+        "name": "Poinçonneuse Amada Promecam",
+        "nameEn": "Amada Promecam punch press",
+        "count": "",
+        "description": "Poinçonnage de trous et de découpes dans la tôle à plat.",
+        "descriptionEn": "Punching holes and cut-outs in flat sheet metal.",
+        "image": "assets/atelier/poinconneuse-amada.jpg"
+      },
+      {
+        "id": "plieuse",
+        "name": "Plieuse Colly",
+        "nameEn": "Colly press brake",
+        "count": "",
+        "description": "Pliage de la tôle entre un poinçon et une matrice, avec une commande Delem.",
+        "descriptionEn": "Bending sheet metal between a punch and a die, with a Delem control.",
+        "image": "assets/atelier/plieuse-colly.jpg"
+      }
+    ]
+  },
   "skills": [
     {
       "id": "jauges",
@@ -109,8 +213,8 @@
       "id": "conversationnel",
       "title": "Programmation conversationnelle au pied de la machine",
       "titleEn": "Conversational programming at the machine",
-      "body": "Sur les tours Somab et Diam 300, je programme directement à la commande numérique, sans passer par un logiciel de FAO : on choisit un cycle (dressage, chariotage, gorge, filetage…), on renseigne les cotes et les conditions de coupe dans des écrans guidés, et la commande génère les trajectoires.\n\nC'est la méthode idéale pour des pièces simples ou unitaires : rapide à mettre en place, et la simulation graphique permet de vérifier le programme avant d'usiner.",
-      "bodyEn": "On the Somab and Diam 300 lathes, I program directly on the CNC control, without CAM software: you pick a cycle (facing, turning, grooving, threading…), fill in the dimensions and cutting data in guided screens, and the control generates the toolpaths.\n\nIt is the ideal method for simple or one-off parts: quick to set up, and the graphic simulation lets me check the program before cutting.",
+      "body": "Sur le tour Transmab 250 et la fraiseuse Diam 300, je programme directement à la commande numérique, sans passer par un logiciel de FAO : on choisit un cycle (dressage, chariotage, gorge, filetage…), on renseigne les cotes et les conditions de coupe dans des écrans guidés, et la commande génère les trajectoires.\n\nC'est la méthode idéale pour des pièces simples ou unitaires : rapide à mettre en place, et la simulation graphique permet de vérifier le programme avant d'usiner.",
+      "bodyEn": "On the Transmab 250 lathe and the Diam 300 mill, I program directly on the CNC control, without CAM software: you pick a cycle (facing, turning, grooving, threading…), fill in the dimensions and cutting data in guided screens, and the control generates the toolpaths.\n\nIt is the ideal method for simple or one-off parts: quick to set up, and the graphic simulation lets me check the program before cutting.",
       "items": [
         "Cycles de dressage, de chariotage, de gorge et de filetage",
         "Saisie des cotes et des conditions de coupe dans les écrans de la commande",
@@ -179,7 +283,7 @@
       "Premier réglage des jauges outils sur banc de mesure",
       "Saisie de la table d'outils et corrections d'usure",
       "Prise d'origine pièce (G54) par accostage ou palpeur",
-      "Programmation conversationnelle sur les tours Somab et Diam 300",
+      "Programmation conversationnelle sur le tour Transmab 250 et la fraiseuse Diam 300",
       "Choix et calcul des conditions de coupe",
       "Contrôle de spécifications au marbre, au comparateur et à la règle sinus",
       "MMT : palpage manuel, création des spécifications dans le logiciel, contrôle et résultats"
@@ -188,7 +292,7 @@
       "Initial tool offset setting on a presetting bench",
       "Entering the tool table and wear corrections",
       "Setting the part origin (G54) by touching off or probing",
-      "Conversational programming on the Somab and Diam 300 lathes",
+      "Conversational programming on the Transmab 250 lathe and the Diam 300 mill",
       "Choosing and calculating cutting data",
       "Inspection against specifications on a surface plate, with dial indicators and a sine bar",
       "CMM: manual probing, creating specifications in the software, inspection and results"
@@ -223,7 +327,14 @@
         "count": "× 2",
         "description": "Palpage de points sur la pièce pour reconstruire les surfaces et contrôler les cotes et les tolérances géométriques.",
         "descriptionEn": "Probing points on the part to rebuild its surfaces and check dimensions and geometric tolerances.",
-        "image": "assets/atelier/mmt.jpg"
+        "image": "assets/atelier/mmt.jpg",
+        "more": [
+          {
+            "image": "assets/atelier/mmt-manuelle.jpg",
+            "caption": "MMT manuelle CE Johansson",
+            "captionEn": "CE Johansson manual CMM"
+          }
+        ]
       },
       {
         "id": "marbre",
@@ -232,7 +343,14 @@
         "count": "",
         "description": "Le marbre sert de surface de référence ; le comparateur mesure les écarts : planéité, parallélisme, hauteurs, faux-rond.",
         "descriptionEn": "The surface plate is the reference plane; the dial indicator measures deviations: flatness, parallelism, heights, runout.",
-        "image": "assets/atelier/marbre.jpg"
+        "image": "assets/atelier/marbre.jpg",
+        "more": [
+          {
+            "image": "assets/atelier/marbre-2.jpg",
+            "caption": "Comparateur sur support magnétique",
+            "captionEn": "Dial indicator on a magnetic stand"
+          }
+        ]
       },
       {
         "id": "sinus",
@@ -251,6 +369,15 @@
         "description": "Numérisation de la pièce en nuage de points, comparé au modèle CAO pour visualiser les écarts sur toute la surface.",
         "descriptionEn": "Digitising the part into a point cloud, compared with the CAD model to visualise deviations across the whole surface.",
         "image": "assets/atelier/scanner3d.jpg"
+      },
+      {
+        "id": "projecteur-profil",
+        "name": "Projecteur de profil Mitutoyo",
+        "nameEn": "Mitutoyo profile projector",
+        "count": "",
+        "description": "L'ombre agrandie de la pièce est projetée sur un écran : on y mesure des contours, des angles et des rayons sans contact.",
+        "descriptionEn": "The magnified shadow of the part is projected onto a screen, where contours, angles and radii are measured without contact.",
+        "image": "assets/atelier/projecteur-profil.jpg"
       }
     ]
   }

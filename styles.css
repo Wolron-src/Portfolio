@@ -1185,7 +1185,7 @@ body.modal-open { overflow: hidden; }
 
 /* ================= Page Atelier ================= */
 .machine-card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; border-radius: 10px; transition: transform .25s var(--ease), border-color .25s var(--ease); }
-.machine-media { display: grid; place-items: center; border-bottom: 1px solid var(--border); overflow: hidden; aspect-ratio: 16 / 10; color: color-mix(in srgb, var(--accent) 70%, var(--bg)); background: radial-gradient(circle at 50% 45%, var(--surface) 0 30%, transparent 70%),
+.machine-media { display: grid; place-items: center; border-bottom: 1px solid var(--border); overflow: hidden; aspect-ratio: 5 / 4; color: color-mix(in srgb, var(--accent) 70%, var(--bg)); background: radial-gradient(circle at 50% 45%, var(--surface) 0 30%, transparent 70%),
               linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 20px 20px,
               linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 20px 20px, var(--surface-alt); }
 .machine-media img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform .5s var(--ease); }
@@ -1372,7 +1372,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   .mobile-only { display: inline-flex; }
 }
 .art-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; padding: 6px 6px 0; }
-.art-more img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius) - 4px); }
+.art-more img { width: 100%; cursor: zoom-in; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius) - 4px); }
 .art-card:hover .art-more img { transform: none; }
 .art-more img:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .soft-card { padding: 18px 20px; border: 1px solid var(--border); border-top: 3px solid var(--accent-2); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
